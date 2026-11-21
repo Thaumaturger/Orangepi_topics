@@ -1,0 +1,7 @@
+[load] first layers [0, 33)  312.9 s  rss 10226 MiB
+[ctx] n_ctx 8192, n_batch 8192, n_seq_max 32, kv_unified 1, swa_full 0, kv f16, load dio, rss 14163 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[verify] rows 61  top1 agree 61/61  worst max_abs 0.000e+00  -> PASS
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 40.68 s  -> 25.17 t/s total, 0.787 t/s per seq  | busy A 90%  B 99%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 57.7 s | seq0 vs ref 32/32
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 40.70 s  -> 25.16 t/s total, 0.786 t/s per seq  | busy A 90%  B 99%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 57.7 s | seq0 vs ref 32/32
