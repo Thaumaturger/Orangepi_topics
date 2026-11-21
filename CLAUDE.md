@@ -31,7 +31,8 @@ node2 即先前記錄的「IP 曾為 192.168.137.31、放有 Qwen2.5-7B 與 Llam
 
 - SoC：CIX P1（CD8160）。CPU：8 × Cortex-A720（2.2–2.6 GHz，編號 0、1、6–11）+ 4 × Cortex-A520（1.8 GHz，編號 2–5）。
 - 記憶體：系統可見 30 GiB，開機後可用約 24 GiB。
-- GPU：Mali-G720，Vulkan 驅動不支援整數點積，**比 CPU 慢，不使用**。
+- GPU：Mali-G720-Immortalis（10 核），**實測比 CPU 慢，不使用**。31B 全放 GPU：prompt 0.86–0.88 t/s（CPU 15.58）、生成 0.91 t/s，有整數點積時 1.63 t/s（CPU 2.13）。驅動其實支援整數點積；Ubuntu 的 glslc 2023.8 太舊才被 llama.cpp 停用，新版 glslc 在 `~/opt/shaderc/bin/glslc`（`results/6.20_gpu_vulkan_recheck.md`）。
+- NPU（周易，`aipu`）：llama.cpp 不支援，沒有評估。驅動一載入就佔用 6 GB，**2026-11-21 已停用**（`/etc/modprobe.d/blacklist-npu-aipu.conf`，同時停用 `isp-daemon`，用的是 `results/scripts/board/free_npu_mem.sh`）。停用後可用記憶體約 30.8 GB（原本約 24.8 GB）。
 - 網路：雙 5GbE（`enp49s0`、`enp97s0`，Realtek RTL8126，驅動 `r8126`）。`enp97s0` 接交換器（只支援 100Mb/s，待換），用於管理與上網。
 - **2026-11-13 起改用 2.5GbE 交換器**：兩板 `enp97s0` 協商到 2500Mb/s，iperf3 雙向 2.35 Gbit/s、0 重傳，小封包 RTT 0.51 ms。**板子之間的資料傳輸走交換器的 192.168.137.x**。剛開機的前 1–2 分鐘頻寬不穩，量測前先等開機完成。
 - 直連線（`enp49s0`）目前已拔除。設定仍保留在 NetworkManager「Wired connection 1」（node1 `10.0.0.1`、node2 `10.0.0.2`），插回就能用。曾測到 5000Mb/s、4.71 Gbit/s。

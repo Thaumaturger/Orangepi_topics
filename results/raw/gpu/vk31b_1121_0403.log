@@ -1,0 +1,9 @@
+# node: node1
+# commit: 330f0189c
+# start: 2026-11-21T04:03:32+00:00
+# governor: performance 
+# mem: used=6870M cache=743M avail=24811M swap_used=0M 
+# cmd: taskset -c 0,1,6-11 ./build-vk/bin/llama-bench -m models/gemma-4-31B-it-Q4_0.gguf -ngl 99 -p 512 -n 32 -r 3 -t 8 -o json > results/vk31b_1121_0403.out
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Mali-G720-Immortalis (Mali-G720-Immortalis) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 16 | shared memory: 32768 | int dot: 0 | matrix cores: KHR_coopmat
+# exit=143 end: 2026-11-21T04:43:25+00:00
