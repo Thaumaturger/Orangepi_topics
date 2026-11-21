@@ -40,7 +40,7 @@ node2 即先前記錄的「IP 曾為 192.168.137.31、放有 Qwen2.5-7B 與 Llam
 - **2026-11-21 檢查（`results/6.19_hw_inspect.md`）**：
   - 系統碟是 USB 2.0 裝置（`05e3:0761`，480 Mb/s），direct I/O 讀取 34–36 MB/s，換插孔無效。板子有 10 Gb/s USB 孔；PCIe 上沒有 NVMe。
   - 8 顆 A720 的最高頻分別為：cpu0–1 2.6 GHz、cpu10–11 2.5 GHz、cpu6–7 2.3 GHz、cpu8–9 2.2 GHz。DDR 時脈不能從 Linux 調整。
-  - 剛開機就有約 6.4 GB 記憶體不屬於任何 meminfo 類別。嫌疑驅動：相機 ISP（`isp-daemon`）、NPU（`aipu`）、VPU；要用 sudo 測試才能確認。
+  - **剛開機就有約 6.4 GB 記憶體不屬於任何 meminfo 類別：其中 6,176 MiB 是 NPU 驅動 `aipu` 佔的**（卸載即釋放），相機 ISP（`isp-daemon` 與驅動）另佔約 0.3 GB（`mem_probe.sh`，node1 實測）。停用後每板可用記憶體約從 25 GB 增為 31 GB。管線與資料平行都會受益，容量比較兩邊必須用同樣的設定。
 
 ---
 

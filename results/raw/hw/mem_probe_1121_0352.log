@@ -1,0 +1,19 @@
+# node: node1  kernel: 6.6.89-cix  start: 2026-11-21T03:52:12+00:00
+start                         MemFree 24762 MiB
+stop isp-daemon                MemFree  25038 MiB  (+276 MiB, exit 0)
+unload armcb_isp_v4l2          MemFree  25079 MiB  (+41 MiB, exit 0)
+unload csi_mipi_csi2/dphy      MemFree  25079 MiB  (+0 MiB, exit 0)
+unload aipu (NPU)              MemFree  31255 MiB  (+6176 MiB, exit 0)
+unload amvx (VPU)              MemFree  31252 MiB  (-3 MiB, exit 0)
+--- loaded modules now:
+drm_display_helper    159744  1 trilin_dpsub
+--- restoring
+after restore                 MemFree 25041 MiB
+armcb_isp_v4l2        241664  1
+csi_mipi_csi2          24576  0
+csi_mipi_dphy_rx       24576  1 csi_mipi_csi2
+aipu                   98304  0
+amvx                  266240  0
+drm_display_helper    159744  1 trilin_dpsub
+active
+# end: 2026-11-21T03:52:44+00:00  log: /home/orangepi/llama.cpp/results/mem_probe_1121_0352.log
