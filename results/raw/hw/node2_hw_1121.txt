@@ -1,0 +1,291 @@
+
+===== host
+node2
+Linux node2 6.6.89-cix #90 SMP PREEMPT Tue Dec 30 20:43:11 CST 2025 aarch64 aarch64 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+ 03:45:07 up 1 min,  1 user,  load average: 3.35, 1.28, 0.47
+
+===== CPU: cores and clusters
+Architecture:                         aarch64
+CPU op-mode(s):                       64-bit
+Byte Order:                           Little Endian
+CPU(s):                               12
+On-line CPU(s) list:                  0-11
+Vendor ID:                            ARM
+Model name:                           Cortex-A520
+Model:                                1
+Thread(s) per core:                   1
+Core(s) per socket:                   4
+Socket(s):                            1
+Stepping:                             r0p1
+Frequency boost:                      disabled
+CPU(s) scaling MHz:                   100%
+CPU max MHz:                          1800.0000
+CPU min MHz:                          800.0000
+BogoMIPS:                             2000.00
+Flags:                                fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt
+Model name:                           Cortex-A720
+Model:                                1
+Thread(s) per core:                   1
+Core(s) per socket:                   8
+Socket(s):                            1
+Stepping:                             r0p1
+CPU(s) scaling MHz:                   100%
+CPU max MHz:                          2600.0000
+CPU min MHz:                          800.0000
+BogoMIPS:                             2000.00
+Flags:                                fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt
+NUMA node(s):                         1
+NUMA node0 CPU(s):                    0-11
+Vulnerability Gather data sampling:   Not affected
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Not affected
+Vulnerability Retbleed:               Not affected
+Vulnerability Spec rstack overflow:   Not affected
+Vulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:             Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:             Mitigation; CSV2, BHB
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
+cpu0  part=0xd81 max=2600000 min=800000 cur=2600000
+cpu1  part=0xd81 max=2600000 min=800000 cur=2600000
+cpu10 part=0xd81 max=2500000 min=800000 cur=2500000
+cpu11 part=0xd81 max=2500000 min=800000 cur=2500000
+cpu2  part=0xd80 max=1800000 min=800000 cur=1800000
+cpu3  part=0xd80 max=1800000 min=800000 cur=1800000
+cpu4  part=0xd80 max=1800000 min=800000 cur=1800000
+cpu5  part=0xd80 max=1800000 min=800000 cur=1800000
+cpu6  part=0xd81 max=2300000 min=800000 cur=2300000
+cpu7  part=0xd81 max=2300000 min=800000 cur=2300000
+cpu8  part=0xd81 max=2200000 min=800000 cur=2200000
+cpu9  part=0xd81 max=2200000 min=800000 cur=2200000
+
+===== CPU: cpufreq policies
+policy0: cpus=0 1 gov=performance min=800000 max=2600000 hw_max=2600000
+    available: 
+policy10: cpus=10 11 gov=performance min=800000 max=2500000 hw_max=2500000
+    available: 
+policy2: cpus=2 3 4 5 gov=performance min=800000 max=1800000 hw_max=1800000
+    available: 
+policy6: cpus=6 7 gov=performance min=800000 max=2300000 hw_max=2300000
+    available: 
+policy8: cpus=8 9 gov=performance min=800000 max=2200000 hw_max=2200000
+    available: 
+
+===== CPU: caches
+cat: /sys/devices/system/cpu/cpu0/cache/index0/size: No such file or directory
+cpu0 index0: L1 Data  shared=0-11
+cat: /sys/devices/system/cpu/cpu0/cache/index1/size: No such file or directory
+cpu0 index1: L1 Instruction  shared=0-11
+cat: /sys/devices/system/cpu/cpu0/cache/index2/size: No such file or directory
+cpu0 index2: L2 Unified  shared=0-11
+cat: /sys/devices/system/cpu/cpu0/cache/index3/size: No such file or directory
+cpu0 index3: L3 Unified  shared=0-1,6-11
+cat: /sys/devices/system/cpu/cpu6/cache/index0/size: No such file or directory
+cpu6 index0: L1 Data  shared=0-11
+cat: /sys/devices/system/cpu/cpu6/cache/index1/size: No such file or directory
+cpu6 index1: L1 Instruction  shared=0-11
+cat: /sys/devices/system/cpu/cpu6/cache/index2/size: No such file or directory
+cpu6 index2: L2 Unified  shared=0-11
+cat: /sys/devices/system/cpu/cpu6/cache/index3/size: No such file or directory
+cpu6 index3: L3 Unified  shared=0-1,6-11
+cat: /sys/devices/system/cpu/cpu2/cache/index0/size: No such file or directory
+cpu2 index0: L1 Data  shared=0-11
+cat: /sys/devices/system/cpu/cpu2/cache/index1/size: No such file or directory
+cpu2 index1: L1 Instruction  shared=0-11
+cat: /sys/devices/system/cpu/cpu2/cache/index2/size: No such file or directory
+cpu2 index2: L2 Unified  shared=0-11
+
+===== CPU: idle states (cpu0)
+state0: LPI-0 latency=0us disable=0
+state1: LPI-1 latency=360us disable=0
+state2: LPI-2 latency=500us disable=0
+
+===== Memory: devfreq (memory controller, GPU, NPU clocks)
+CIXH3010:00: gov=simple_ondemand cur=150000000 min=150000000 max=1200000000
+    available: 150000000 300000000 480000000 600000000 800000000 1200000000
+CIXH4000:00: gov=userspace cur=1200000000 min=400000000 max=1200000000
+    available: 400000000 600000000 800000000 1200000000
+CIXH5000:00: gov=simple_ondemand cur=1000000000 min=72000000 max=1000000000
+    available: 72000000 216000000 350000000 600000000 800000000 1000000000
+
+===== Memory: meminfo
+MemTotal:       32442356 kB
+MemFree:        25367136 kB
+MemAvailable:   25432200 kB
+Buffers:           25360 kB
+Cached:           397824 kB
+SwapCached:            0 kB
+Active:           155084 kB
+Inactive:         347140 kB
+Active(anon):       2468 kB
+Inactive(anon):   143500 kB
+Active(file):     152616 kB
+Inactive(file):   203640 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                36 kB
+Writeback:             0 kB
+AnonPages:         78076 kB
+Mapped:            84060 kB
+Shmem:             66928 kB
+KReclaimable:      32300 kB
+Slab:             107036 kB
+SReclaimable:      32300 kB
+SUnreclaim:        74736 kB
+KernelStack:        5148 kB
+PageTables:         3008 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    16221176 kB
+Committed_AS:     533840 kB
+VmallocTotal:   133141626880 kB
+VmallocUsed:       25920 kB
+VmallocChunk:          0 kB
+Percpu:             4560 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:     24576 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:         655360 kB
+CmaFree:          636848 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+
+===== Memory: where the ~6.4 GB that no process owns could be (CMA, reserved-memory, driver pools)
+CmaTotal:         655360 kB
+CmaFree:          636848 kB
+-- device tree reserved-memory nodes (name, size):
+-- memory blocks online: 8000000 bytes/block, 256 online
+-- slab top:
+-- dmesg memory lines:
+[    0.000000] [pid:0,cpu0,swapper]<dst::kernel_dump_mem_reserve:309> Kernel Dump Enabled. Will reserved:
+[    0.000000] [pid:0,cpu0,swapper]cma: Reserved 640 MiB at 0x00000000d7e00000 on node -1
+[    0.000000] [pid:0,cpu0,swapper]Kernel command line: BOOT_IMAGE=/Image console=ttyAMA2,115200 efi=noruntime earlycon=pl011,0x040d0000 arm-smmu-v3.disable_bypass=0 cma=640M acpi=force splash loglevel=4 pcie_aspm=off root=PARTUUID=cbeedc70-acf9-4324-8d14-b5fa658ac051 rootwait rw
+[    0.000000] [pid:0,cpu0,swapper]Memory: 31781108K/33544192K available (20736K kernel code, 6346K rwdata, 8556K rodata, 5888K init, 1593K bss, 1107724K reserved, 655360K cma-reserved)
+[    0.916584] [pid:1,cpu0,swapper/0]system 00:00: [mem 0x20000000-0x2fffffff] could not be reserved
+[    2.051838] [pid:1,cpu1,swapper/0]of_reserved_mem_lookup() returned NULL
+[    4.941629] [pid:1,cpu1,swapper/0]Freeing unused kernel memory: 5888K
+[   10.115955] [pid:333,cpu9,(udev-worker)]2026_11_21 03:43:46.120491   333   333 <COMMON  > [WARN ] armcb_camera_io_drv.c armcb_ispmem_probe (1198): fail to get reserved memory (-19)
+
+===== Memory: THP, swap, NUMA
+THP enabled: [always] madvise never
+THP defrag:  always defer defer+madvise [madvise] never
+swappiness:  10
+has_cpu
+has_generic_initiator
+has_memory
+has_normal_memory
+node0
+online
+possible
+power
+uevent
+
+===== GPU / NPU / VPU drivers
+mali_kbase           1208320  0
+drm_display_helper    159744  1 trilin_dpsub
+aipu                   98304  0
+armcb_isp_v4l2        241664  1
+aipu dri input mali0 uinput 
+/sys/class/misc/mali0/device/gpuinfo: Mali-G720-Immortalis 10 cores r0p0 0x0C080700
+/sys/class/misc/mali0/device/dvfs_period: 100
+/sys/class/misc/mali0/device/core_mask: Current debug core mask : 0x550555
+Current desired core mask : 0x550555
+Current in use core mask : 0x550555
+Available core mask : 0x550555
+/sys/class/misc/mali0/device/power_policy: [coarse_demand] always_on 
+/sys/class/misc/mali0/device/mempool/max_size: 
+add_prioritized_process core_mask csg_scheduling_period devfreq driver driver_override dvfs_period enable_sky1_power_model firmware_node fw_timeout gpuinfo idle_hysteresis_time idle_hysteresis_time_ns lp_mem_pool_max_size lp_mem_pool_size mcu_shader_pwroff_timeout mcu_shader_pwroff_timeout_ns mempool mem_pool_max_size mem_pool_size misc modalias pm_poweroff power power_policy remove_prioritized_process reset_timeout scheduling subsystem supplier:genpd:genpd:0:CIXH5000:00 supplier:platform:CIXH5001:00 uevent 
+/etc/vulkan/icd.d:
+mali.json
+
+===== Services that may use CPU or memory in the background
+anacron.service avahi-daemon.service chrony.service containerd.service cron.service cups.service dbus.service getty@tty1.service haveged.service isp-daemon.service NetworkManager.service rsyslog.service serial-getty@ttyAMA2.service ssh.service systemd-journald.service systemd-logind.service systemd-resolved.service systemd-udevd.service unattended-upgrades.service user@1000.service wpa_supplicant.service 
+default target: multi-user.target
+  RSS COMMAND
+49168 containerd
+23552 unattended-upgr
+21328 NetworkManager
+16208 wireplumber
+12160 systemd-resolve
+11956 systemd
+10880 systemd
+10496 cupsd
+10368 systemd-journal
+ 9984 pipewire
+ 9856 pipewire-pulse
+ 8448 sshd
+ 7772 systemd-udevd
+ 7424 systemd-logind
+
+===== Storage: devices, USB link speed, PCIe slots
+NAME  SIZE TRAN ROTA MODEL
+sda  57.9G usb     1 MassStorageClass
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 007.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 008.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 009.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 010.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 011.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+/:  Bus 012.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 013.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 014.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+11-1: USB Storage speed=480Mb/s
+usb1: xHCI Host Controller speed=480Mb/s
+usb10: xHCI Host Controller speed=480Mb/s
+usb11: xHCI Host Controller speed=480Mb/s
+usb12: xHCI Host Controller speed=480Mb/s
+usb13: xHCI Host Controller speed=480Mb/s
+usb14: xHCI Host Controller speed=10000Mb/s
+usb2: xHCI Host Controller speed=10000Mb/s
+usb3: xHCI Host Controller speed=480Mb/s
+usb4: xHCI Host Controller speed=10000Mb/s
+usb5: xHCI Host Controller speed=480Mb/s
+usb6: xHCI Host Controller speed=10000Mb/s
+usb7: xHCI Host Controller speed=480Mb/s
+usb8: xHCI Host Controller speed=10000Mb/s
+usb9: xHCI Host Controller speed=480Mb/s
+30:00.0 PCI bridge: Device 1f6c:0001
+31:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd. Device 8126 (rev 01)
+60:00.0 PCI bridge: Device 1f6c:0001
+61:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd. Device 8126 (rev 01)
+/dev/sda2 ext4   rw,relatime
+read-ahead (KB): /sys/block/sda/queue/read_ahead_kb=128 
+scheduler: /sys/block/sda/queue/scheduler=none mq-deadline kyber [bfq]  
+
+===== Temperature
+acpitz: 32000
+acpitz: 32000
+acpitz: 34000
+acpitz: 34000
+acpitz: 32000
+acpitz: 33000
+acpitz: 34000
+acpitz: 34000
+acpitz: 33000
+acpitz: 32000
+acpitz: 34000
+acpitz: 33000
+acpitz: 34000

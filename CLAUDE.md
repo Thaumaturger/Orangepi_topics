@@ -36,7 +36,11 @@ node2 即先前記錄的「IP 曾為 192.168.137.31、放有 Qwen2.5-7B 與 Llam
 - **2026-11-13 起改用 2.5GbE 交換器**：兩板 `enp97s0` 協商到 2500Mb/s，iperf3 雙向 2.35 Gbit/s、0 重傳，小封包 RTT 0.51 ms。**板子之間的資料傳輸走交換器的 192.168.137.x**。剛開機的前 1–2 分鐘頻寬不穩，量測前先等開機完成。
 - 直連線（`enp49s0`）目前已拔除。設定仍保留在 NetworkManager「Wired connection 1」（node1 `10.0.0.1`、node2 `10.0.0.2`），插回就能用。曾測到 5000Mb/s、4.71 Gbit/s。
 - 板子沒有 RTC 電池，**每次開機時鐘都會停在上次關機的時間**。2026-11-19 起 node2 向 node1 對時（chrony，`/etc/chrony/conf.d/cluster.conf`），兩板時間一致；node1 有外網時才會對到正確時間，否則絕對時間要以 PC 為準。
-- 系統：Ubuntu 24.04、GCC 13.3。
+- 系統：Ubuntu 24.04、GCC 13.3，kernel `6.6.89-cix`。
+- **2026-11-21 檢查（`results/6.19_hw_inspect.md`）**：
+  - 系統碟是 USB 2.0 裝置（`05e3:0761`，480 Mb/s），direct I/O 讀取 34–36 MB/s，換插孔無效。板子有 10 Gb/s USB 孔；PCIe 上沒有 NVMe。
+  - 8 顆 A720 的最高頻分別為：cpu0–1 2.6 GHz、cpu10–11 2.5 GHz、cpu6–7 2.3 GHz、cpu8–9 2.2 GHz。DDR 時脈不能從 Linux 調整。
+  - 剛開機就有約 6.4 GB 記憶體不屬於任何 meminfo 類別。嫌疑驅動：相機 ISP（`isp-daemon`）、NPU（`aipu`）、VPU；要用 sudo 測試才能確認。
 
 ---
 
