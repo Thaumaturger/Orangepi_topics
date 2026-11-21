@@ -1,0 +1,88 @@
+[cap] start 12:11:05 UTC
+== node1 npq8_front33_1121_0655.log
+# mem: used=661M cache=433M avail=31020M swap_used=0M 
+# exit=0 end: 2026-11-21T07:01:23+00:00
+[load] layers [0, 33) of 60  315.7 s  rss 10154 MiB  rssfile 6 MiB  avail before 31020 / after 20848 MiB  reserve 1024 MiB
+[cap] L   1024  per user 262 MiB
+[result] L   1024  max users  75
+[cap] L   4096  per user 325 MiB
+[result] L   4096  max users  60
+[cap] L   8192  per user 411 MiB
+[result] L   8192  max users  47
+[cap] L  32768  per user 925 MiB
+[result] L  32768  max users  21
+== node2 npq8_back33_1121_0655.log
+# mem: used=663M cache=444M avail=31018M swap_used=0M 
+# exit=0 end: 2026-11-21T07:00:41+00:00
+[load] layers [33, 60) of 60  252.9 s  rss 8612 MiB  rssfile 6 MiB  avail before 31017 / after 22392 MiB  reserve 1024 MiB
+[cap] L   1024  per user 212 MiB
+[result] L   1024  max users 100
+[cap] L   4096  per user 275 MiB
+[result] L   4096  max users  76
+[cap] L   8192  per user 361 MiB
+[result] L   8192  max users  58
+[cap] L  32768  per user 871 MiB
+[result] L  32768  max users  24
+== node1 npf16_front33_1121_0701.log
+# mem: used=672M cache=459M avail=31009M swap_used=0M 
+# exit=0 end: 2026-11-21T07:07:28+00:00
+[load] layers [0, 33) of 60  325.0 s  rss 10154 MiB  rssfile 6 MiB  avail before 31009 / after 20835 MiB  reserve 1024 MiB
+[cap] L   1024  per user 493 MiB
+[result] L   1024  max users  40
+[cap] L   4096  per user 612 MiB
+[result] L   4096  max users  31
+[cap] L   8192  per user 773 MiB
+[result] L   8192  max users  25
+[cap] L  32768  per user 1736 MiB
+[result] L  32768  max users  11
+== node2 npq8_full_1121_0701.log
+# mem: used=690M cache=469M avail=30991M swap_used=0M 
+# exit=0 end: 2026-11-21T07:11:27+00:00
+[load] layers [0, 60) of 60  545.7 s  rss 18669 MiB  rssfile 6 MiB  avail before 30990 / after 12305 MiB  reserve 1024 MiB
+[cap] L   1024  per user 470 MiB
+[result] L   1024  max users  23
+[cap] L   4096  per user 598 MiB
+[result] L   4096  max users  18
+[cap] L   8192  per user 769 MiB
+[result] L   8192  max users  14
+[cap] L  32768  per user 1791 MiB
+[result] L  32768  max users   6
+== node1 npf16_full_1121_0711.log
+# mem: used=679M cache=470M avail=31002M swap_used=0M 
+# exit=0 end: 2026-11-21T07:22:05+00:00
+[load] layers [0, 60) of 60  598.8 s  rss 18669 MiB  rssfile 6 MiB  avail before 31000 / after 12295 MiB  reserve 1024 MiB
+[cap] L   1024  per user 887 MiB
+[result] L   1024  max users  12
+[cap] L   4096  per user 1124 MiB
+[result] L   4096  max users   9
+[cap] L   8192  per user 1444 MiB
+[result] L   8192  max users   7
+[cap] L  32768  per user 3378 MiB
+[result] L  32768  max users   3
+== node2 npf16_back33_1121_0711.log
+# mem: used=673M cache=486M avail=31008M swap_used=0M 
+# exit=0 end: 2026-11-21T07:16:32+00:00
+[load] layers [33, 60) of 60  252.4 s  rss 8612 MiB  rssfile 6 MiB  avail before 31007 / after 22365 MiB  reserve 1024 MiB
+[cap] L   1024  per user 397 MiB
+[result] L   1024  max users  53
+[cap] L   4096  per user 514 MiB
+[result] L   4096  max users  40
+[cap] L   8192  per user 679 MiB
+[result] L   8192  max users  31
+[cap] L  32768  per user 1638 MiB
+[result] L  32768  max users  12
+[cap] capacity done 12:38:08 UTC
+[pp] === npspd: env OMP_WAIT_POLICY=ACTIVE -s 33 --n-seq 32 --ctx-seq 256 --configs 32x2,32x2 (12:38:11 UTC)
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+npspd_first_1121_0722.log
+# start: 2026-11-21T07:22:16+00:00
+[ctx] n_ctx 8192, n_batch 8192, n_seq_max 32, kv_unified 1, swa_full 0, kv f16, load dio, rss 14163 MiB
+[verify] rows 61  top1 agree 61/61  worst max_abs 0.000e+00  -> PASS
+min avail MiB 16598 tmax 66000
+npspd_last_1121_0722.log
+# start: 2026-11-21T07:22:14+00:00
+# exit=143 end: 2026-11-21T07:30:09+00:00
+min avail MiB 18888 tmax 63000
+[pp] npspd done (12:46:14 UTC)
+[cap] all done 12:46:14 UTC

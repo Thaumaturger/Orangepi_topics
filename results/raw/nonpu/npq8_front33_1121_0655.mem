@@ -1,0 +1,26 @@
+06:55:08 swap_kb=0 avail_kb=31651052 psi_full10=0.00 cpu=00:00:00 hi=0 tmax=38000
+06:55:24 swap_kb=0 avail_kb=31128976 psi_full10=0.00 cpu=00:00:00 hi=0 tmax=37000
+06:55:39 swap_kb=0 avail_kb=30612740 psi_full10=0.00 cpu=00:00:01 hi=0 tmax=37000
+06:55:55 swap_kb=0 avail_kb=30095524 psi_full10=0.00 cpu=00:00:01 hi=0 tmax=37000
+06:56:10 swap_kb=0 avail_kb=29513656 psi_full10=0.00 cpu=00:00:01 hi=0 tmax=37000
+06:56:25 swap_kb=0 avail_kb=29007760 psi_full10=0.00 cpu=00:00:01 hi=0 tmax=37000
+06:56:41 swap_kb=0 avail_kb=28495252 psi_full10=0.00 cpu=00:00:02 hi=0 tmax=37000
+06:56:56 swap_kb=0 avail_kb=27973200 psi_full10=0.00 cpu=00:00:02 hi=0 tmax=37000
+06:57:12 swap_kb=0 avail_kb=27407508 psi_full10=0.00 cpu=00:00:02 hi=0 tmax=37000
+06:57:27 swap_kb=0 avail_kb=26889812 psi_full10=0.00 cpu=00:00:03 hi=0 tmax=38000
+06:57:42 swap_kb=0 avail_kb=26370544 psi_full10=0.00 cpu=00:00:03 hi=0 tmax=38000
+06:57:58 swap_kb=0 avail_kb=25854972 psi_full10=0.00 cpu=00:00:03 hi=0 tmax=38000
+06:58:13 swap_kb=0 avail_kb=25341064 psi_full10=0.00 cpu=00:00:03 hi=0 tmax=38000
+06:58:28 swap_kb=0 avail_kb=24867060 psi_full10=0.00 cpu=00:00:04 hi=0 tmax=38000
+06:58:44 swap_kb=0 avail_kb=24396392 psi_full10=0.00 cpu=00:00:04 hi=0 tmax=38000
+06:58:59 swap_kb=0 avail_kb=23874476 psi_full10=0.00 cpu=00:00:04 hi=0 tmax=38000
+06:59:15 swap_kb=0 avail_kb=23355360 psi_full10=0.00 cpu=00:00:05 hi=0 tmax=38000
+06:59:30 swap_kb=0 avail_kb=22894136 psi_full10=0.00 cpu=00:00:05 hi=0 tmax=38000
+06:59:45 swap_kb=0 avail_kb=22450428 psi_full10=0.00 cpu=00:00:05 hi=0 tmax=38000
+07:00:01 swap_kb=0 avail_kb=21996984 psi_full10=0.00 cpu=00:00:05 hi=0 tmax=38000
+07:00:16 swap_kb=0 avail_kb=21547144 psi_full10=0.00 cpu=00:00:05 hi=0 tmax=38000
+07:00:31 swap_kb=0 avail_kb=10599600 psi_full10=0.00 cpu=00:00:45 hi=0 tmax=57000
+07:00:47 swap_kb=0 avail_kb=15841948 psi_full10=0.00 cpu=00:02:07 hi=0 tmax=60000
+07:01:02 swap_kb=0 avail_kb=20533396 psi_full10=0.00 cpu=00:03:21 hi=0 tmax=50000
+07:01:17 swap_kb=0 avail_kb=12468872 psi_full10=0.00 cpu=00:04:28 hi=0 tmax=47000
+07:01:33 target exited
