@@ -1,0 +1,5 @@
+[load] first layers [0, 33)  310.4 s  rss 10226 MiB
+[ctx] n_ctx 245760, n_batch 8192, n_seq_max 60, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 29809 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.129e+00  -> FAIL

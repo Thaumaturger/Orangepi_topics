@@ -15,7 +15,7 @@
 
 | 節點 | IP | 角色 | 已知模型 | llama.cpp commit |
 | --- | --- | --- | --- | --- |
-| node1 | 192.168.137.30（`enp97s0`，100Mb/s） | Master + Stage 0 | gemma-4-31B-it-Q4_0、gemma-4-26B-A4B-it-Q4_0 | 330f0189c（已確認，2026-11-08） |
+| node1 | 192.168.137.30（`enp97s0`，100Mb/s） | Master + Stage 0 | gemma-4-31B-it-Q4_0（26B-A4B 已於 2026-11-21 經使用者同意刪除，系統碟 88% → 57%） | 330f0189c（已確認，2026-11-08） |
 | node2 | 192.168.137.31（`enp97s0`，100Mb/s）；hostname 已改為 `node2` | Stage 1 | gemma-4-31B-it-Q4_0（2026-11-10 從 node1 複製，SHA-256 相同） | 330f0189c（已確認，2026-11-10） |
 | node3 | TODO | Stage 2 | TODO | TODO |
 | node4 | TODO | Stage 3 | TODO | TODO |
@@ -104,7 +104,8 @@ RPC worker 啟動：`taskset -c 0,1,6-11 ./build-cpu-opt/bin/ggml-rpc-server -H 
 | 長時間滿載（2026-11-19） | 兩板用 100 W 電源連續滿載約 78 分鐘（長對話測試），最高 72 / 75°C、記憶體正常；之後學校斷電讓 node2 停止（node1 與交換器沒斷電），不是板子問題。可視為 1 小時以上滿載穩定的初步證據（`6.16`） |
 | 系統設定與調校（2026-11-19） | 開機自動 `performance`、swappiness 100 → 10、node2 向 node1 對時、標準答案移到 node1 `~/stage_ref_31b.bin`（`board_setup.sh`）。`OMP_WAIT_POLICY=ACTIVE`：管線短對話 32 / 64 人 24.75 / 25.07 → 25.10 / 25.24 t/s（+0.7–1.4%），再加 `GOMP_CPU_AFFINITY=0,1,6-11` 為 25.16 / 25.29（+0.9–1.7%）。ubatch 256 / 512 / 1024 對 prompt 處理無影響（13.9 t/s）。權重重排已全部啟用（`results/6.17_board_setup_and_tuning.md`） |
 | KV q4_0 與前段 mmap（2026-11-19） | q4_0 容量：管線每人 1K/4K/8K/32K **97 / 77 / 61 / 27 人**（q8_0 的 1.9 倍），資料平行 40 / 30 / 22 / 10 人；但長對話 8 / 16 / 32 人 9.28 / 10.15 / 12.36 t/s（比 q8_0 慢約 5%）；**48 人（q8_0 裝不下）11.96 t/s**，比 32 人還慢，總吞吐已到頂，連續滿載 3 小時 40 分穩定，top-1 57/61、最大差 5.85。前段 mmap（swappiness 10）容量 +10–14%（q4_0 4K 85 人），省下的是詞嵌入表 1.4 GB；swap 只增加 27–48 MB；載入 +76%。預設維持 q8_0 + dio（`results/6.18_mmap_and_q4_kv.md`） |
-| **停用 NPU 後的容量（2026-11-21，可用 31 GB）** | q8_0 每人 1K/4K/8K/32K：兩板管線 **75 / 60 / 47 / 21 人**，資料平行 **46 / 36 / 28 / 12 人**（**1.63–1.75 倍**，原本 2.6–3.5 倍）；f16 管線 40 / 31 / 25 / 11、資料平行 24 / 18 / 14 / 6 人（1.67–1.83 倍）。**之後的容量比較一律用這組數字**。**速度不變**：短對話 32x2 25.17 / 25.16 t/s（`6.17` 為 25.10）。第一次量時 node1 中途自己重開機（66°C、記憶體充足，疑似供電），檢查電源後重跑正常（`results/6.21_capacity_without_npu.md`） |
+| **停用 NPU 後的容量（2026-11-21，可用 31 GB）** | q8_0 每人 1K/4K/8K/32K：兩板管線 **75 / 60 / 47 / 21 人**，資料平行 **46 / 36 / 28 / 12 人**（**1.63–1.75 倍**，原本 2.6–3.5 倍）；f16 管線 40 / 31 / 25 / 11、資料平行 24 / 18 / 14 / 6 人（1.67–1.83 倍）。**之後的容量比較一律用這組數字**。**速度不變**：短對話 32x2 25.17 / 25.16 t/s（`6.17` 為 25.10）。第一次量時 node1 中途斷電（使用者不小心關掉，不是當機），重跑正常（`results/6.21_capacity_without_npu.md`） |
+| **停用 NPU 後的長對話（2026-11-23，q8_0、各自 4K）** | 同人數資料平行略快：32 人資料平行 **13.37** vs 管線 12.95、36 人 11.83 vs 11.53 t/s（0.97 倍）。管線 48 / 60 人 12.53 / 11.69 t/s（資料平行裝不下）。**`6.13` 的「長對話管線吞吐較高」已不成立，管線的優勢只剩容量（1.67 倍）**；總吞吐 12–13 t/s 封頂。每批 16 / 24 人快、18 / 30 人慢約 10%（兩種配置都一樣，推測是批次不是 8 的倍數）（`results/6.22_long_context_without_npu.md`） |
 
 **進度總報告**：`results/REPORT_2026-11-13.md`。
 
@@ -114,7 +115,7 @@ RPC worker 啟動：`taskset -c 0,1,6-11 ./build-cpu-opt/bin/ggml-rpc-server -H 
 
 **注意**：`llama_context_default_params()` 的 `swa_full` 預設為 `true`（滑動視窗層的 KV 開到整個上下文），llama-server 等工具預設為 `false`。自寫工具量容量時要設 `swa_full = false`。
 
-**下一步**：micro-batch 12 人比 8、16 人慢的原因（`llama-batched-bench -npl 12,16,24` 單板驗證）；`--no-kvu`（需 `results/patches/llama-context-embd-all.patch`，兩板已套用，預期收益 ≤5%）。量測變異約 0.05%（同次載入）/ 0.25%（跨天），每個組態量 1 次即可。`llama-batched-bench` 不加 `-kvu` 時，`-c` 除以人數就是每區上下文，`-c` 加大會讓滑動視窗層 KV 跟著變大（`-c 8192`、每板 16 人會記憶體不足）。`llama-pp-stage` 新增 `--role mid`（`-s A -e B --stage-id k`）、`--distinct`、`--kv-type`、`--no-kvu`、`--mmap`；`llama-cap-test` 新增 `--kv-type`、`--no-kvu`、`--mmap`。協調腳本在 `results/scripts/`。交接文件：`HANDOFF_2026-11-19.md`。node1 有 4 GB swap（swappiness 已從 100 降到 10），記憶體接近極限的實驗仍可能被監控程式停止。標準答案在 node1 `~/stage_ref_31b.bin`（重開機不會消失）；若要重新產生，用 `llama-stage-test --mode ref`（約 10 分鐘）。管線前加 `PP_ENV="OMP_WAIT_POLICY=ACTIVE"`（`pp_run.sh`）可快約 1%。
+**下一步**：批次大小不是 8 的倍數時變慢（12、18、30 人比 8、16、24 人慢；`llama-batched-bench -npl 16,17,18,20,24,32` 單板驗證，`6.22`）；`--no-kvu`（需 `results/patches/llama-context-embd-all.patch`，兩板已套用，預期收益 ≤5%）。量測變異約 0.05%（同次載入）/ 0.25%（跨天），每個組態量 1 次即可。`llama-batched-bench` 不加 `-kvu` 時，`-c` 除以人數就是每區上下文，`-c` 加大會讓滑動視窗層 KV 跟著變大（`-c 8192`、每板 16 人會記憶體不足）。`llama-pp-stage` 新增 `--role mid`（`-s A -e B --stage-id k`）、`--distinct`、`--kv-type`、`--no-kvu`、`--mmap`；`llama-cap-test` 新增 `--kv-type`、`--no-kvu`、`--mmap`。協調腳本在 `results/scripts/`。交接文件：`HANDOFF_2026-11-19.md` + `HANDOFF_2026-11-21.md`（之後的改動）。node1 有 4 GB swap（swappiness 已從 100 降到 10），記憶體接近極限的實驗仍可能被監控程式停止。標準答案在 node1 `~/stage_ref_31b.bin`（重開機不會消失）；若要重新產生，用 `llama-stage-test --mode ref`（約 10 分鐘）。管線前加 `PP_ENV="OMP_WAIT_POLICY=ACTIVE"`（`pp_run.sh`）可快約 1%。
 
 開機後調頻會自動是 `performance`（`cpu-performance.service`），不用再跑 `~/set_perf.sh`。監控腳本 `~/wd_mem.sh` 會記錄最高溫度，並每筆立即寫入磁碟。
 

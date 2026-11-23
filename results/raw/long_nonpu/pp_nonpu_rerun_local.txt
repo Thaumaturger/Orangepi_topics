@@ -1,0 +1,18 @@
+[pp] === ppnp2: env OMP_WAIT_POLICY=ACTIVE -s 33 --n-seq 60 --ctx-seq 4096 --kv-type q8_0 --prefix 4000 --distinct --configs 32x2,36x2,48x2,60x2 (08:45:16 UTC)
+ppnp2_first_1121_1230.log
+# start: 2026-11-21T12:30:14+00:00
+# exit=0 end: 2026-11-21T17:02:54+00:00
+[ctx] n_ctx 245760, n_batch 8192, n_seq_max 60, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 29810 MiB
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.129e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 79.10 s  -> 12.95 t/s total, 0.405 t/s per seq  | busy A 98%  B 97%  | prefix 4000 tok own (32 new seq) 7876.6 s | prefill 126.4 s | seq0 vs ref 0/0
+[config 36x2] R 36  M 2  per-mb 18  gen 32 tok/seq  time 99.93 s  -> 11.53 t/s total, 0.320 t/s per seq  | busy A 98%  B 98%  | prefix 4000 tok own (4 new seq) 1002.2 s | prefill 149.6 s | seq0 vs ref 0/0
+[config 48x2] R 48  M 2  per-mb 24  gen 32 tok/seq  time 122.62 s  -> 12.53 t/s total, 0.261 t/s per seq  | busy A 98%  B 96%  | prefix 4000 tok own (12 new seq) 2977.5 s | prefill 197.2 s | seq0 vs ref 0/0
+[config 60x2] R 60  M 2  per-mb 30  gen 32 tok/seq  time 164.28 s  -> 11.69 t/s total, 0.195 t/s per seq  | busy A 98%  B 98%  | prefix 4000 tok own (12 new seq) 2968.6 s | prefill 247.2 s | seq0 vs ref 0/0
+min avail MiB 613 tmax 76000
+ppnp2_last_1121_1230.log
+# start: 2026-11-21T12:30:12+00:00
+# exit=143 end: 2026-11-21T17:03:05+00:00
+min avail MiB 5261 tmax 75000
+[pp] ppnp2 done (13:18:17 UTC)
+[rr] all done (13:18:17 UTC)
+exit 0

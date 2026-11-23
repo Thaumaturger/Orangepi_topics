@@ -1,0 +1,33 @@
+[pp] === ppnp: env OMP_WAIT_POLICY=ACTIVE -s 33 --n-seq 60 --ctx-seq 4096 --kv-type q8_0 --prefix 4000 --distinct --configs 32x2,36x2,48x2,60x2 (05:47:36 UTC)
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ppnp_first_1121_1009.log
+# start: 2026-11-21T10:09:14+00:00
+[ctx] n_ctx 245760, n_batch 8192, n_seq_max 60, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 29809 MiB
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.129e+00  -> FAIL
+min avail MiB 714 tmax 75000
+ppnp_last_1121_1009.log
+# start: 2026-11-21T10:09:11+00:00
+# exit=143 end: 2026-11-21T10:41:36+00:00
+min avail MiB 5456 tmax 73000
+[pp] ppnp done (06:20:08 UTC)
+[ln] === data parallel q8_0 4K own, 18 users per board (06:20:08 UTC)
+===== node1
+dpnp18_node1_1121_1005.log
+# start: 2026-11-21T10:05:04+00:00
+# exit=0 end: 2026-11-21T12:29:01+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   18 |  72576 | 7935.673 |     9.07 |   97.634 |     5.90 | 8033.307 |     9.03 |
+min avail MiB: 1053 tmax 76000
+===== node2
+dpnp18_node2_1121_1041.log
+# start: 2026-11-21T10:41:43+00:00
+# exit=0 end: 2026-11-21T12:27:30+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   18 |  72576 | 7892.152 |     9.12 |   97.091 |     5.93 | 7989.243 |     9.08 |
+min avail MiB: 1058 tmax 75000
+[ln] all done (08:44:13 UTC)
+exit 0
