@@ -1,0 +1,7 @@
+# node: node2
+# commit: 330f0189c
+# start: 2026-11-21T18:09:01+00:00
+# governor: performance 
+# mem: used=654M cache=442M avail=31027M swap_used=0M 
+# cmd: OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-bench -m models/gemma-4-31B-it-Q4_0.gguf -p 512,2048 -n 0 -r 3 -fa on -lm dio -o json -t 8; echo ===T12; OMP_WAIT_POLICY=ACTIVE taskset -c 0-11 ./build-cpu-opt/bin/llama-bench -m models/gemma-4-31B-it-Q4_0.gguf -p 512,2048 -n 0 -r 3 -fa on -lm dio -o json -t 12 > results/cores12_1121_1809.out
+# exit=0 end: 2026-11-26T14:51:55+00:00
