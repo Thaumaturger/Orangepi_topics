@@ -1,0 +1,17 @@
+[pp] === ppmb16b: env OMP_WAIT_POLICY=ACTIVE -s 33 --n-seq 60 --ctx-seq 4096 --kv-type q8_0 --prefix 4000 --distinct --configs 32x2,48x3,56x2,60x2,60x3 (04:45:44 UTC)
+ppmb16b_first_1127_0445.log
+# start: 2026-11-27T04:45:49+00:00
+# exit=0 end: 2026-11-27T09:26:05+00:00
+[ctx] n_ctx 245760, n_batch 8192, n_seq_max 60, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 29810 MiB
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.129e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 82.03 s  -> 12.48 t/s total, 0.390 t/s per seq  | busy A 98%  B 94%  | prefix 4000 tok own (32 new seq) 7846.8 s | prefill 126.1 s | seq0 vs ref 0/0
+[config 48x3] R 48  M 3  per-mb 16  gen 32 tok/seq  time 117.15 s  -> 13.11 t/s total, 0.273 t/s per seq  | busy A 99%  B 99%  | prefix 4000 tok own (16 new seq) 3934.7 s | prefill 189.2 s | seq0 vs ref 0/0
+[config 56x2] R 56  M 2  per-mb 28  gen 32 tok/seq  time 143.51 s  -> 12.49 t/s total, 0.223 t/s per seq  | busy A 98%  B 97%  | prefix 4000 tok own (8 new seq) 1985.4 s | prefill 229.9 s | seq0 vs ref 0/0
+[config 60x2] R 60  M 2  per-mb 30  gen 32 tok/seq  time 164.02 s  -> 11.71 t/s total, 0.195 t/s per seq  | busy A 98%  B 98%  | prefix 4000 tok own (4 new seq) 1005.0 s | prefill 246.4 s | seq0 vs ref 0/0
+[config 60x3] R 60  M 3  per-mb 20  gen 32 tok/seq  time 149.65 s  -> 12.83 t/s total, 0.214 t/s per seq  | busy A 99%  B 99%  | prefix 4000 tok own (0 new seq) 0.0 s | prefill 245.6 s | seq0 vs ref 0/0
+min avail MiB 610 tmax 76000
+ppmb16b_last_1127_0445.log
+# start: 2026-11-27T04:45:46+00:00
+# exit=143 end: 2026-11-27T09:26:07+00:00
+min avail MiB 5276 tmax 75000
+[pp] ppmb16b done (09:26:12 UTC)

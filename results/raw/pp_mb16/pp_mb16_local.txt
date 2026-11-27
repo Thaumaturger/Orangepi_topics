@@ -1,0 +1,1 @@
+[pp] === ppmb16: env OMP_WAIT_POLICY=ACTIVE -s 33 --n-seq 56 --ctx-seq 4096 --kv-type q8_0 --prefix 4000 --distinct --configs 32x2,48x2,48x3,48x4,56x2 (16:28:28 UTC)
