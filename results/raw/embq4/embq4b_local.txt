@@ -1,0 +1,80 @@
+[e4b] start 14:24:32 UTC
+== node1 e4dp_orig_1127_1424.log
+# start: 2026-11-27T14:24:33+00:00
+# exit=0 end: 2026-11-27T14:42:52+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|   128 |     32 |    1 |    160 |    8.206 |    15.60 |   15.115 |     2.12 |   23.320 |     6.86 |
+|   128 |     32 |    8 |   1280 |   65.211 |    15.70 |   27.842 |     9.19 |   93.054 |    13.76 |
+|   128 |     32 |   16 |   2560 |  129.855 |    15.77 |   40.914 |    12.51 |  170.769 |    14.99 |
+|   128 |     32 |   16 |   2560 |  129.852 |    15.77 |   40.920 |    12.51 |  170.772 |    14.99 |
+== node2 e4dp_embq4_1127_1424.log
+# start: 2026-11-27T14:24:33+00:00
+# exit=0 end: 2026-11-27T14:40:31+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|   128 |     32 |    1 |    160 |    8.156 |    15.69 |   14.482 |     2.21 |   22.638 |     7.07 |
+|   128 |     32 |    8 |   1280 |   64.838 |    15.79 |   26.797 |     9.55 |   91.636 |    13.97 |
+|   128 |     32 |   16 |   2560 |  129.093 |    15.86 |   37.721 |    13.57 |  166.814 |    15.35 |
+|   128 |     32 |   16 |   2560 |  129.070 |    15.87 |   37.704 |    13.58 |  166.774 |    15.35 |
+[pp] === e4spd32: env OMP_WAIT_POLICY=ACTIVE -s 32 --n-seq 64 --ctx-seq 256 --configs 32x2,64x2 (14:43:00 UTC)
+e4spd32_first_1127_1443.log
+# start: 2026-11-27T14:43:04+00:00
+# exit=0 end: 2026-11-27T14:52:38+00:00
+[ctx] n_ctx 16384, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv f16, load dio, rss 16915 MiB
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.792e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 36.19 s  -> 28.29 t/s total, 0.884 t/s per seq  | busy A 98%  B 97%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 57.6 s | seq0 vs ref 32/32
+[config 64x2] R 64  M 2  per-mb 32  gen 32 tok/seq  time 72.29 s  -> 28.33 t/s total, 0.443 t/s per seq  | busy A 98%  B 97%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 120.1 s | seq0 vs ref 32/32
+min avail MiB 13752 tmax 75000
+e4spd32_last_1127_1443.log
+# start: 2026-11-27T14:43:02+00:00
+# exit=143 end: 2026-11-27T14:52:52+00:00
+min avail MiB 15755 tmax 76000
+[pp] e4spd32 done (14:52:58 UTC)
+[pp] === e4spd31: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 256 --configs 32x2,64x2 (14:53:00 UTC)
+e4spd31_first_1127_1453.log
+# start: 2026-11-27T14:53:05+00:00
+# exit=0 end: 2026-11-27T15:02:33+00:00
+[ctx] n_ctx 16384, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv f16, load dio, rss 16402 MiB
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.792e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 36.84 s  -> 27.79 t/s total, 0.869 t/s per seq  | busy A 93%  B 98%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 57.6 s | seq0 vs ref 32/32
+[config 64x2] R 64  M 2  per-mb 32  gen 32 tok/seq  time 73.08 s  -> 28.03 t/s total, 0.438 t/s per seq  | busy A 94%  B 98%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 120.2 s | seq0 vs ref 32/32
+min avail MiB 14271 tmax 74000
+e4spd31_last_1127_1453.log
+# start: 2026-11-27T14:53:02+00:00
+# exit=143 end: 2026-11-27T15:02:53+00:00
+min avail MiB 15244 tmax 75000
+[pp] e4spd31 done (15:02:58 UTC)
+== node1 e4q8_front32_1127_1502.log
+# mem: used=702M cache=352M avail=30979M swap_used=10M 
+# exit=0 end: 2026-11-27T15:08:33+00:00
+[load] layers [0, 32) of 60  268.2 s  rss 9225 MiB  rssfile 6 MiB  avail before 30978 / after 21732 MiB  reserve 1024 MiB
+[result] L   1024  max users  81
+[result] L   4096  max users  64
+[result] L   8192  max users  50
+[result] L  32768  max users  22
+== node2 e4q8_back32_1127_1503.log
+# mem: used=696M cache=1311M avail=30985M swap_used=0M 
+# exit=0 end: 2026-11-27T15:08:14+00:00
+[load] layers [32, 60) of 60  240.5 s  rss 8196 MiB  rssfile 5 MiB  avail before 30985 / after 22761 MiB  reserve 1024 MiB
+[result] L   1024  max users  98
+[result] L   4096  max users  75
+[result] L   8192  max users  58
+[result] L  32768  max users  24
+== node1 e4f16_front32_1127_1508.log
+# mem: used=721M cache=361M avail=30960M swap_used=10M 
+# exit=0 end: 2026-11-27T15:13:50+00:00
+[load] layers [0, 32) of 60  268.2 s  rss 9225 MiB  rssfile 6 MiB  avail before 30960 / after 21722 MiB  reserve 1024 MiB
+[result] L   1024  max users  43
+[result] L   4096  max users  34
+[result] L   8192  max users  27
+[result] L  32768  max users  11
+== node2 e4f16_back32_1127_1508.log
+# mem: used=716M cache=1286M avail=30965M swap_used=0M 
+# exit=0 end: 2026-11-27T15:13:23+00:00
+[load] layers [32, 60) of 60  239.8 s  rss 8196 MiB  rssfile 5 MiB  avail before 30964 / after 22751 MiB  reserve 1024 MiB
+[result] L   1024  max users  52
+[result] L   4096  max users  40
+[result] L   8192  max users  31
+[result] L  32768  max users  12
+[e4b] all done 15:14:00 UTC

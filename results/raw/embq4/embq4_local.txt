@@ -1,0 +1,88 @@
+[embq4] start 13:49:02 UTC
+[pp] === embq4spd: env OMP_WAIT_POLICY=ACTIVE -s 33 --n-seq 64 --ctx-seq 256 --configs 32x2,64x2 (13:49:04 UTC)
+embq4spd_first_1127_1349.log
+# start: 2026-11-27T13:49:09+00:00
+# exit=0 end: 2026-11-27T13:58:57+00:00
+[ctx] n_ctx 16384, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv f16, load dio, rss 17428 MiB
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.792e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 37.25 s  -> 27.49 t/s total, 0.859 t/s per seq  | busy A 99%  B 91%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 57.7 s | seq0 vs ref 32/32
+[config 64x2] R 64  M 2  per-mb 32  gen 32 tok/seq  time 74.76 s  -> 27.40 t/s total, 0.428 t/s per seq  | busy A 98%  B 91%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 119.9 s | seq0 vs ref 32/32
+min avail MiB 13259 tmax 74000
+embq4spd_last_1127_1349.log
+# start: 2026-11-27T13:49:06+00:00
+# exit=143 end: 2026-11-27T13:58:58+00:00
+min avail MiB 16243 tmax 73000
+[pp] embq4spd done (13:59:03 UTC)
+== node1 e4q8_front33_1127_1359.log
+# mem: used=680M cache=274M avail=31001M swap_used=10M 
+# exit=0 end: 2026-11-27T14:04:45+00:00
+[load] layers [0, 33) of 60  276.7 s  rss 9482 MiB  rssfile 6 MiB  avail before 30999 / after 21497 MiB  reserve 1024 MiB
+[cap] L   1024  per user 262 MiB
+[result] L   1024  max users  78
+[cap] L   4096  per user 324 MiB
+[result] L   4096  max users  62
+[cap] L   8192  per user 411 MiB
+[result] L   8192  max users  49
+[cap] L  32768  per user 924 MiB
+[result] L  32768  max users  21
+== node2 e4q8_back33_1127_1359.log
+# mem: used=733M cache=2503M avail=30948M swap_used=0M 
+# exit=0 end: 2026-11-27T14:04:11+00:00
+[load] layers [33, 60) of 60  232.6 s  rss 7940 MiB  rssfile 6 MiB  avail before 30947 / after 22996 MiB  reserve 1024 MiB
+[cap] L   1024  per user 212 MiB
+[result] L   1024  max users 103
+[cap] L   4096  per user 275 MiB
+[result] L   4096  max users  79
+[cap] L   8192  per user 360 MiB
+[result] L   8192  max users  60
+[cap] L  32768  per user 872 MiB
+[result] L  32768  max users  24
+== node1 e4f16_front33_1127_1404.log
+# mem: used=678M cache=283M avail=31003M swap_used=10M 
+# exit=0 end: 2026-11-27T14:10:12+00:00
+[load] layers [0, 33) of 60  277.4 s  rss 9482 MiB  rssfile 6 MiB  avail before 31002 / after 21496 MiB  reserve 1024 MiB
+[cap] L   1024  per user 490 MiB
+[result] L   1024  max users  41
+[cap] L   4096  per user 611 MiB
+[result] L   4096  max users  33
+[cap] L   8192  per user 772 MiB
+[result] L   8192  max users  26
+[cap] L  32768  per user 1737 MiB
+[result] L  32768  max users  11
+== node2 e4q8_full_1127_1404.log
+# mem: used=744M cache=1294M avail=30937M swap_used=0M 
+# exit=0 end: 2026-11-27T14:14:16+00:00
+[load] layers [0, 60) of 60  508.8 s  rss 17324 MiB  rssfile 5 MiB  avail before 30936 / after 13595 MiB  reserve 1024 MiB
+[cap] L   1024  per user 469 MiB
+[result] L   1024  max users  26
+[cap] L   4096  per user 597 MiB
+[result] L   4096  max users  20
+[cap] L   8192  per user 770 MiB
+[result] L   8192  max users  15
+[cap] L  32768  per user 1797 MiB
+[result] L  32768  max users   6
+== node1 e4f16_full_1127_1414.log
+# mem: used=703M cache=299M avail=30978M swap_used=10M 
+# exit=0 end: 2026-11-27T14:23:27+00:00
+[load] layers [0, 60) of 60  508.4 s  rss 17325 MiB  rssfile 6 MiB  avail before 30978 / after 13636 MiB  reserve 1024 MiB
+[cap] L   1024  per user 883 MiB
+[result] L   1024  max users  14
+[cap] L   4096  per user 1120 MiB
+[result] L   4096  max users  10
+[cap] L   8192  per user 1444 MiB
+[result] L   8192  max users   8
+[cap] L  32768  per user 3368 MiB
+[result] L  32768  max users   3
+== node2 e4f16_back33_1127_1414.log
+# mem: used=734M cache=1312M avail=30947M swap_used=0M 
+# exit=0 end: 2026-11-27T14:19:05+00:00
+[load] layers [33, 60) of 60  234.1 s  rss 7939 MiB  rssfile 5 MiB  avail before 30947 / after 23032 MiB  reserve 1024 MiB
+[cap] L   1024  per user 396 MiB
+[result] L   1024  max users  55
+[cap] L   4096  per user 516 MiB
+[result] L   4096  max users  42
+[cap] L   8192  per user 673 MiB
+[result] L   8192  max users  32
+[cap] L  32768  per user 1639 MiB
+[result] L  32768  max users  13
+[embq4] all done 14:23:35 UTC

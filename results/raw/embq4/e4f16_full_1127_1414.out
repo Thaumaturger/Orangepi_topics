@@ -1,0 +1,41 @@
+[load] layers [0, 60) of 60  508.4 s  rss 17325 MiB  rssfile 6 MiB  avail before 30978 / after 13636 MiB  reserve 1024 MiB
+[cap] L   1024  users   1  n_ctx     1024  rss  18239 MiB  rssfile     7 MiB  avail  12705 MiB  ok  (0.6 s)
+[cap] L   1024  users   2  n_ctx     2048  rss  19126 MiB  rssfile     7 MiB  avail  11826 MiB  ok  (0.9 s)
+[cap] L   1024  users   3  n_ctx     3072  rss  20011 MiB  rssfile     7 MiB  avail  10938 MiB  ok  (1.2 s)
+[cap] L   1024  users   4  n_ctx     4096  rss  20896 MiB  rssfile     7 MiB  avail  10050 MiB  ok  (0.8 s)
+[cap] L   1024  users   5  n_ctx     5120  rss  21773 MiB  rssfile     7 MiB  avail   9167 MiB  ok  (1.1 s)
+[cap] L   1024  users   6  n_ctx     6144  rss  22658 MiB  rssfile     7 MiB  avail   8279 MiB  ok  (1.4 s)
+[cap] L   1024  users   8  n_ctx     8192  rss  24421 MiB  rssfile     7 MiB  avail   6516 MiB  ok  (1.3 s)
+[cap] L   1024  users  10  n_ctx    10240  rss  26191 MiB  rssfile     7 MiB  avail   4747 MiB  ok  (1.9 s)
+[cap] L   1024  users  12  n_ctx    12288  rss  27954 MiB  rssfile     7 MiB  avail   2981 MiB  ok  (2.1 s)
+[cap] L   1024  users  16  skipped: predicted avail -551 MiB < reserve
+[cap] L   1024  users  14  n_ctx    14336  rss  29724 MiB  rssfile     7 MiB  avail   1207 MiB  ok  (2.6 s)
+[cap] L   1024  per user 883 MiB
+[result] L   1024  max users  14
+[cap] L   4096  users   1  n_ctx     4096  rss  18884 MiB  rssfile     7 MiB  avail  12070 MiB  ok  (0.6 s)
+[cap] L   4096  users   2  n_ctx     8192  rss  20007 MiB  rssfile     7 MiB  avail  10950 MiB  ok  (1.0 s)
+[cap] L   4096  users   3  n_ctx    12288  rss  21131 MiB  rssfile     7 MiB  avail   9826 MiB  ok  (1.3 s)
+[cap] L   4096  users   4  n_ctx    16384  rss  22253 MiB  rssfile     7 MiB  avail   8693 MiB  ok  (0.9 s)
+[cap] L   4096  users   5  n_ctx    20480  rss  23383 MiB  rssfile     7 MiB  avail   7564 MiB  ok  (1.2 s)
+[cap] L   4096  users   6  n_ctx    24576  rss  24506 MiB  rssfile     7 MiB  avail   6439 MiB  ok  (1.5 s)
+[cap] L   4096  users   8  n_ctx    32768  rss  26754 MiB  rssfile     7 MiB  avail   4194 MiB  ok  (1.8 s)
+[cap] L   4096  users  10  n_ctx    40960  rss  28987 MiB  rssfile     7 MiB  avail   1953 MiB  ok  (2.2 s)
+[cap] L   4096  users  12  skipped: predicted avail -288 MiB < reserve
+[cap] L   4096  per user 1120 MiB
+[result] L   4096  max users  10
+[cap] L   8192  users   1  n_ctx     8192  rss  19204 MiB  rssfile     7 MiB  avail  11753 MiB  ok  (0.6 s)
+[cap] L   8192  users   2  n_ctx    16384  rss  20648 MiB  rssfile     7 MiB  avail  10307 MiB  ok  (1.0 s)
+[cap] L   8192  users   3  n_ctx    24576  rss  22095 MiB  rssfile     7 MiB  avail   8857 MiB  ok  (1.4 s)
+[cap] L   8192  users   4  n_ctx    32768  rss  23536 MiB  rssfile     7 MiB  avail   7403 MiB  ok  (0.9 s)
+[cap] L   8192  users   5  n_ctx    40960  rss  24986 MiB  rssfile     7 MiB  avail   5951 MiB  ok  (1.4 s)
+[cap] L   8192  users   6  n_ctx    49152  rss  26429 MiB  rssfile     7 MiB  avail   4511 MiB  ok  (1.7 s)
+[cap] L   8192  users   8  n_ctx    65536  rss  29307 MiB  rssfile     7 MiB  avail   1624 MiB  ok  (1.8 s)
+[cap] L   8192  users  10  skipped: predicted avail -1263 MiB < reserve
+[cap] L   8192  per user 1444 MiB
+[result] L   8192  max users   8
+[cap] L  32768  users   1  n_ctx    32768  rss  21130 MiB  rssfile     7 MiB  avail   9813 MiB  ok  (0.8 s)
+[cap] L  32768  users   2  n_ctx    65536  rss  24494 MiB  rssfile     7 MiB  avail   6440 MiB  ok  (1.3 s)
+[cap] L  32768  users   3  n_ctx    98304  rss  27858 MiB  rssfile     7 MiB  avail   3072 MiB  ok  (1.7 s)
+[cap] L  32768  users   4  skipped: predicted avail -296 MiB < reserve
+[cap] L  32768  per user 3368 MiB
+[result] L  32768  max users   3

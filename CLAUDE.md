@@ -15,8 +15,8 @@
 
 | 節點 | IP | 角色 | 已知模型 | llama.cpp commit |
 | --- | --- | --- | --- | --- |
-| node1 | 192.168.137.30（`enp97s0`，100Mb/s） | Master + Stage 0 | gemma-4-31B-it-Q4_0（26B-A4B 已於 2026-11-21 經使用者同意刪除，系統碟 88% → 57%） | 330f0189c（已確認，2026-11-08） |
-| node2 | 192.168.137.31（`enp97s0`，100Mb/s）；hostname 已改為 `node2` | Stage 1 | gemma-4-31B-it-Q4_0（2026-11-10 從 node1 複製，SHA-256 相同） | 330f0189c（已確認，2026-11-10） |
+| node1 | 192.168.137.30（`enp97s0`，100Mb/s） | Master + Stage 0 | gemma-4-31B-it-Q4_0、gemma-4-31B-it-Q4_0-embq4（2026-11-27，詞嵌入改 Q4_0，`6.25`；系統碟剩約 6.5 GB）（26B-A4B 已於 2026-11-21 經使用者同意刪除，系統碟 88% → 57%） | 330f0189c（已確認，2026-11-08） |
+| node2 | 192.168.137.31（`enp97s0`，100Mb/s）；hostname 已改為 `node2` | Stage 1 | gemma-4-31B-it-Q4_0（2026-11-10 從 node1 複製，SHA-256 相同）、gemma-4-31B-it-Q4_0-embq4（2026-11-27 自行量化，與 node1 SHA-256 相同） | 330f0189c（已確認，2026-11-10） |
 | node3 | TODO | Stage 2 | TODO | TODO |
 | node4 | TODO | Stage 3 | TODO | TODO |
 
@@ -108,6 +108,7 @@ RPC worker 啟動：`taskset -c 0,1,6-11 ./build-cpu-opt/bin/ggml-rpc-server -H 
 | **停用 NPU 後的長對話（2026-11-23，q8_0、各自 4K）** | 同人數資料平行略快：32 人資料平行 **13.37** vs 管線 12.95、36 人 11.83 vs 11.53 t/s（0.97 倍）。管線 48 / 60 人 12.53 / 11.69 t/s（資料平行裝不下）。**`6.13` 的「長對話管線吞吐較高」已不成立，管線的優勢只剩容量（1.67 倍）**；總吞吐 12–13 t/s 封頂。每批 16 / 24 人快、18 / 30 人慢約 10%（兩種配置都一樣，原因見 `6.23`）（`results/6.22_long_context_without_npu.md`） |
 | **批次大小與核心數（2026-11-26，單板）** | 生成吞吐 B=16 **12.57**、17 11.12、18 **10.18**、20 12.03、24 11.78、30 **10.34**、32 **12.64** t/s（18 人每步比 20 人慢、30 人比 32 人慢）。**原因（原始碼佐證）**：Q4_0 i8mm 的 gemm 每 16 個 token 一組讀一遍權重，剩下每 4 個一組，再剩下的 1–3 個逐一 gemv 各讀一遍；每步 ≈ 1.27 s × 16 組 + 0.39 s × 4 組 + 0.25 s × 單個。**批次取 16 的倍數，至少 4 的倍數**；也解釋了 6.2 的 B=2 偏低。12 核（含 4 小核）prefill 比 8 大核慢 31–35%（pp512 10.15 vs 14.78、pp2048 8.13 vs 12.52），維持 8 大核（`results/6.23_batch_size_and_cores.md`） |
 | **管線長對話改用好的 micro-batch（2026-11-27，q8_0、各自 4K）** | 48 人 3 × 16 **13.10 / 13.11** vs 2 × 24 12.61 vs 4 × 12 11.29 t/s；60 人 3 × 20 **12.83** vs 2 × 30 11.71；56x2 12.49。**坐滿時管線 60 人 12.83 vs 資料平行 36 人 11.83 t/s：人數 1.67 倍、吞吐 1.08 倍**（資料平行每板 18 人是慢的批次）。「12–13 t/s 封頂、人越多越慢」要修正。32x2 一次 12.48（後段忙碌 94%，單次異常，另一次 13.02）（`results/6.24_pipeline_microbatch_16.md`） |
+| **詞嵌入 / 輸出層改 Q4_0（2026-11-27）** | `token_embd`（同時是輸出層）Q8_0 → Q4_0，其餘張量不變（`models/gemma-4-31B-it-Q4_0-embq4.gguf`）。短對話兩邊都快約 9%：管線切點 33 32x2 25.17 → 27.49，資料平行每板 16 人 12.51 → 13.58 t/s。後段不再是瓶頸，**切點改 32 最快：32x2 28.29、64x2 28.33 t/s**（忙碌 98% / 97%），比資料平行 32 人 27.15 快 4.2%（原模型 0.6%）。完整模型省 1,345 MiB（載入兩份），管線每段省 672 MiB：q8_0 容量管線切點 32 **81 / 64 / 50 / 22**、資料平行 **52 / 40 / 30 / 12 人**（1.56–1.83 倍）。準確度 61 列 60 列 top-1 相同、最大誤差 1.79，生成 32/32 相同（`results/6.25_token_embd_q4_0.md`） |
 
 **進度總報告**：`results/REPORT_2026-11-13.md`。
 
@@ -117,7 +118,7 @@ RPC worker 啟動：`taskset -c 0,1,6-11 ./build-cpu-opt/bin/ggml-rpc-server -H 
 
 **注意**：`llama_context_default_params()` 的 `swa_full` 預設為 `true`（滑動視窗層的 KV 開到整個上下文），llama-server 等工具預設為 `false`。自寫工具量容量時要設 `swa_full = false`。
 
-**下一步**：管線 micro-batch 數要依人數選，讓每批是 16 的倍數，至少要是 4 的倍數（48 人 3 批、60 人 3 批，`6.24`）；（可選）資料平行 36 人改兩板 20 + 16 人確認上限；`--no-kvu`（需 `results/patches/llama-context-embd-all.patch`，兩板已套用，預期收益 ≤5%）。量測變異約 0.05%（同次載入）/ 0.25%（跨天），每個組態量 1 次即可。`llama-batched-bench` 不加 `-kvu` 時，`-c` 除以人數就是每區上下文，`-c` 加大會讓滑動視窗層 KV 跟著變大（`-c 8192`、每板 16 人會記憶體不足）。`llama-pp-stage` 新增 `--role mid`（`-s A -e B --stage-id k`）、`--distinct`、`--kv-type`、`--no-kvu`、`--mmap`；`llama-cap-test` 新增 `--kv-type`、`--no-kvu`、`--mmap`。協調腳本在 `results/scripts/`。交接文件：`HANDOFF_2026-11-19.md` + `HANDOFF_2026-11-21.md`（之後的改動）。node1 有 4 GB swap（swappiness 已從 100 降到 10），記憶體接近極限的實驗仍可能被監控程式停止。標準答案在 node1 `~/stage_ref_31b.bin`（重開機不會消失）；若要重新產生，用 `llama-stage-test --mode ref`（約 10 分鐘）。管線前加 `PP_ENV="OMP_WAIT_POLICY=ACTIVE"`（`pp_run.sh`）可快約 1%。
+**下一步**：決定是否改用 `gemma-4-31B-it-Q4_0-embq4.gguf` + 切點 32（兩邊都用新模型才公平，`6.25`）；長對話坐滿比較：管線 64x4（每批 16）vs 資料平行 40 人（每板 20）。`pp_run.sh` 用 `PP_MODEL=models/...gguf` 指定模型。管線 micro-batch 數要依人數選，讓每批是 16 的倍數，至少要是 4 的倍數（48 人 3 批、60 人 3 批，`6.24`）；（可選）資料平行 36 人改兩板 20 + 16 人確認上限；`--no-kvu`（需 `results/patches/llama-context-embd-all.patch`，兩板已套用，預期收益 ≤5%）。量測變異約 0.05%（同次載入）/ 0.25%（跨天），每個組態量 1 次即可。`llama-batched-bench` 不加 `-kvu` 時，`-c` 除以人數就是每區上下文，`-c` 加大會讓滑動視窗層 KV 跟著變大（`-c 8192`、每板 16 人會記憶體不足）。`llama-pp-stage` 新增 `--role mid`（`-s A -e B --stage-id k`）、`--distinct`、`--kv-type`、`--no-kvu`、`--mmap`；`llama-cap-test` 新增 `--kv-type`、`--no-kvu`、`--mmap`。協調腳本在 `results/scripts/`。交接文件：`HANDOFF_2026-11-19.md` + `HANDOFF_2026-11-21.md`（之後的改動）。node1 有 4 GB swap（swappiness 已從 100 降到 10），記憶體接近極限的實驗仍可能被監控程式停止。標準答案在 node1 `~/stage_ref_31b.bin`（重開機不會消失）；若要重新產生，用 `llama-stage-test --mode ref`（約 10 分鐘）。管線前加 `PP_ENV="OMP_WAIT_POLICY=ACTIVE"`（`pp_run.sh`）可快約 1%。
 
 開機後調頻會自動是 `performance`（`cpu-performance.service`），不用再跑 `~/set_perf.sh`。監控腳本 `~/wd_mem.sh` 會記錄最高溫度，並每筆立即寫入磁碟。
 

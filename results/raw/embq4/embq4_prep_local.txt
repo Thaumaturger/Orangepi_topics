@@ -1,0 +1,73 @@
+[all] quantize finished 13:25:17 UTC
+== node1 results/quant_embq4_1127_1250.log
+[ 833/ 833] blk.59.post_ffw_norm.weight          - [  5376,      1,      1,      1], type =    f32, size =    0.021 MiB
+llama_model_quantize_impl: model size  = 17143.71 MiB (4.68 BPW)
+llama_model_quantize_impl: quant size  = 16471.71 MiB (4.50 BPW)
+
+llama_quantize: quantize time = 1976022.12 ms
+llama_quantize:    total time = 1976022.12 ms
+-rw-rw-r-- 1 orangepi orangepi 17287670016 Nov 27 13:23 models/gemma-4-31B-it-Q4_0-embq4.gguf
+== node2 results/quant_embq4_1127_1253.log
+[ 833/ 833] blk.59.post_ffw_norm.weight          - [  5376,      1,      1,      1], type =    f32, size =    0.021 MiB
+llama_model_quantize_impl: model size  = 17143.71 MiB (4.68 BPW)
+llama_model_quantize_impl: quant size  = 16471.71 MiB (4.50 BPW)
+
+llama_quantize: quantize time = 1916291.48 ms
+llama_quantize:    total time = 1916291.48 ms
+-rw-rw-r-- 1 orangepi orangepi 17287670016 Nov 27 13:24 models/gemma-4-31B-it-Q4_0-embq4.gguf
+edb4dc865a7ebfaac55ef96780eae2138f09151cadb1176d855484fc0ad62bd3  models/gemma-4-31B-it-Q4_0-embq4.gguf
+edb4dc865a7ebfaac55ef96780eae2138f09151cadb1176d855484fc0ad62bd3  models/gemma-4-31B-it-Q4_0-embq4.gguf
+general.name gemma-4-31B-it
+general.file_type 2
+general.quantization_version 2
+output_norm.weight                       F32    [5376]
+rope_freqs.weight                        F32    [256]
+token_embd.weight                        Q4_0   [5376, 262144]
+tensors 833 {'F32': 422, 'Q4_0': 411}
+[embq4] start 13:27:54 UTC
+[pp] === embq4spd: env OMP_WAIT_POLICY=ACTIVE -s 33 --n-seq 64 --ctx-seq 256 --configs 32x2,64x2 (13:27:56 UTC)
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+Connection timed out during banner exchange
+Connection to 192.168.137.30 port 22 timed out
+kex_exchange_identification: read: Connection reset by peer
+Connection reset by 192.168.137.30 port 22
+embq4spd_first_1127_1328.log
+# start: 2026-11-27T13:28:04+00:00
+# exit=137 end: 2026-11-27T13:47:20+00:00
+# killed by watchdog 2026-11-27T13:47:21+00:00 swap_kb=2964168 psi_full10=88.23 hi=2
+# killed by watchdog 2026-11-27T13:47:22+00:00 swap_kb=4137000 psi_full10=86.26 hi=2
+# exit=143 end: 2026-11-27T13:47:23+00:00
+[ctx] n_ctx 16384, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv f16, load dio, rss 13402 MiB
+min avail MiB 0 tmax 46000
+embq4spd_last_1127_1328.log
+# exit=1 end: 2026-11-27T13:36:36+00:00
+# exit=143 end: 2026-11-27T13:47:40+00:00
+min avail MiB 12859 tmax 54000
+[pp] embq4spd done (13:47:46 UTC)
