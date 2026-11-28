@@ -2,7 +2,7 @@
 # Starts the same llama-batched-bench on node1 and node2 at the same moment (data-parallel baseline),
 # waits until both finish, then prints each board's results and exit line.
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=30"
-MODEL=models/gemma-4-31B-it-Q4_0.gguf
+MODEL=${DP_MODEL:-models/gemma-4-31B-it-Q4_0-embq4.gguf}  # default embq4 since 2026-11-28
 CMD="taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-batched-bench -m $MODEL -c 4096 -npp 128 -ntg 32 -npl 1,1,2,4,8,16 -lm dio -t 8"
 
 for n in node1 node2; do

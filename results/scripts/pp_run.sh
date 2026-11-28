@@ -3,10 +3,10 @@
 # waits for the first stage to finish, stops the last stage, prints the results.
 # usage: pp_run.sh <name> "<common args: --n-seq N --ctx-seq C [--kv-type T]>" "<first-only args: --configs ... [--prefix P --distinct]>" [S] [timeout_s]
 # optional: PP_ENV="VAR=value ..." is put in front of both stage commands (e.g. OpenMP settings)
-# optional: PP_MODEL=models/<file>.gguf uses another model file on both boards (default gemma-4-31B-it-Q4_0.gguf)
-NAME=$1; COMMON=$2; FIRST=$3; S=${4:-33}; TMO=${5:-5400}; ENVP=${PP_ENV:-}
+# optional: PP_MODEL=models/<file>.gguf uses another model file on both boards (default gemma-4-31B-it-Q4_0-embq4.gguf since 2026-11-28; original: models/gemma-4-31B-it-Q4_0.gguf)
+NAME=$1; COMMON=$2; FIRST=$3; S=${4:-32}; TMO=${5:-5400}; ENVP=${PP_ENV:-}
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30"
-MODEL=${PP_MODEL:-models/gemma-4-31B-it-Q4_0.gguf}
+MODEL=${PP_MODEL:-models/gemma-4-31B-it-Q4_0-embq4.gguf}
 BIN=/home/orangepi/llama.cpp-pp/build-pp/bin/llama-pp-stage
 REF=/home/orangepi/stage_ref_31b.bin
 busy() { $SSH $1 "pgrep -f '^bash /home/orangepi/run_bench.sh $2' >/dev/null"; local rc=$?; [ $rc -eq 0 ] || [ $rc -eq 255 ]; }
