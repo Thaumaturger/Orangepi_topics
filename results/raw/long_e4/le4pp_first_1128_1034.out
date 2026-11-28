@@ -1,0 +1,10 @@
+[load] first layers [0, 32)  269.4 s  rss 9297 MiB
+[ctx] n_ctx 262144, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 29629 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[verify] rows 61  top1 agree 59/61  worst max_abs 1.912e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 76.62 s  -> 13.36 t/s total, 0.418 t/s per seq  | busy A 98%  B 95%  | prefix 4000 tok own (32 new seq) 7760.7 s | prefill 126.2 s | seq0 vs ref 0/0
+[config 48x3] R 48  M 3  per-mb 16  gen 32 tok/seq  time 114.20 s  -> 13.45 t/s total, 0.280 t/s per seq  | busy A 99%  B 95%  | prefix 4000 tok own (16 new seq) 3893.1 s | prefill 189.3 s | seq0 vs ref 0/0
+[config 60x3] R 60  M 3  per-mb 20  gen 32 tok/seq  time 146.57 s  -> 13.10 t/s total, 0.218 t/s per seq  | busy A 99%  B 95%  | prefix 4000 tok own (12 new seq) 2927.3 s | prefill 246.7 s | seq0 vs ref 0/0
+[config 64x2] R 64  M 2  per-mb 32  gen 32 tok/seq  time 152.87 s  -> 13.40 t/s total, 0.209 t/s per seq  | busy A 98%  B 95%  | prefix 4000 tok own (4 new seq) 993.9 s | prefill 262.7 s | seq0 vs ref 0/0
+[config 64x4] R 64  M 4  per-mb 16  gen 32 tok/seq  time 152.19 s  -> 13.46 t/s total, 0.210 t/s per seq  | busy A 99%  B 96%  | prefix 4000 tok own (0 new seq) 0.0 s | prefill 250.3 s | seq0 vs ref 0/0

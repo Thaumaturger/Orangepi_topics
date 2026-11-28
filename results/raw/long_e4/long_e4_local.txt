@@ -1,0 +1,36 @@
+[le4] === data parallel q8_0 4K own, 20 users per board (07:57:20 UTC)
+===== node1
+le4dp20_node1_1128_0757.log
+# start: 2026-11-28T07:57:25+00:00
+# exit=0 end: 2026-11-28T10:33:51+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   20 |  80640 | 8780.661 |     9.11 |   94.276 |     6.79 | 8874.938 |     9.09 |
+min avail MiB: 1169 tmax 75000
+===== node2
+le4dp20_node2_1128_0757.log
+# start: 2026-11-28T07:57:25+00:00
+# exit=0 end: 2026-11-28T10:33:38+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   20 |  80640 | 8774.851 |     9.12 |   94.239 |     6.79 | 8869.090 |     9.09 |
+min avail MiB: 1175 tmax 76000
+[le4] === pipeline split 32 (10:34:04 UTC)
+[pp] === le4pp: env OMP_WAIT_POLICY=ACTIVE -s 32 --n-seq 64 --ctx-seq 4096 --kv-type q8_0 --prefix 4000 --distinct --configs 32x2,48x3,60x3,64x2,64x4 (10:34:07 UTC)
+le4pp_first_1128_1034.log
+# start: 2026-11-28T10:34:14+00:00
+# exit=0 end: 2026-11-28T15:27:19+00:00
+[ctx] n_ctx 262144, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 29629 MiB
+[verify] rows 61  top1 agree 59/61  worst max_abs 1.912e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 76.62 s  -> 13.36 t/s total, 0.418 t/s per seq  | busy A 98%  B 95%  | prefix 4000 tok own (32 new seq) 7760.7 s | prefill 126.2 s | seq0 vs ref 0/0
+[config 48x3] R 48  M 3  per-mb 16  gen 32 tok/seq  time 114.20 s  -> 13.45 t/s total, 0.280 t/s per seq  | busy A 99%  B 95%  | prefix 4000 tok own (16 new seq) 3893.1 s | prefill 189.3 s | seq0 vs ref 0/0
+[config 60x3] R 60  M 3  per-mb 20  gen 32 tok/seq  time 146.57 s  -> 13.10 t/s total, 0.218 t/s per seq  | busy A 99%  B 95%  | prefix 4000 tok own (12 new seq) 2927.3 s | prefill 246.7 s | seq0 vs ref 0/0
+[config 64x2] R 64  M 2  per-mb 32  gen 32 tok/seq  time 152.87 s  -> 13.40 t/s total, 0.209 t/s per seq  | busy A 98%  B 95%  | prefix 4000 tok own (4 new seq) 993.9 s | prefill 262.7 s | seq0 vs ref 0/0
+[config 64x4] R 64  M 4  per-mb 16  gen 32 tok/seq  time 152.19 s  -> 13.46 t/s total, 0.210 t/s per seq  | busy A 99%  B 96%  | prefix 4000 tok own (0 new seq) 0.0 s | prefill 250.3 s | seq0 vs ref 0/0
+min avail MiB 801 tmax 76000
+le4pp_last_1128_1034.log
+# start: 2026-11-28T10:34:12+00:00
+# exit=143 end: 2026-11-28T15:27:23+00:00
+min avail MiB 3982 tmax 76000
+[pp] le4pp done (15:27:25 UTC)
+[le4] all done (15:27:25 UTC)
