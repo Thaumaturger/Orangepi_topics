@@ -1,0 +1,66 @@
+</script>
+<script>
+(function () {
+  var KEY = '__KEY__';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(KEY + k); localStorage.setItem(KEY + k, v); } catch (e) { return null; } }
+  var md = document.getElementById('src').textContent;
+  md = md.replace(/^目錄\n(?:\d+\..*\n)+/m, '');
+  var doc = document.getElementById('doc');
+  if (window.marked && marked.parse) {
+    doc.innerHTML = marked.parse(md, { gfm: true });
+  } else {
+    var pre = document.createElement('div'); pre.className = 'fallback'; pre.textContent = md; doc.appendChild(pre);
+  }
+  // Wide tables scroll inside their own box.
+  doc.querySelectorAll('table').forEach(function (t) {
+    var w = document.createElement('div'); w.className = 'tbl'; t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+  // Links to local project files cannot open here; show them as paths.
+  doc.querySelectorAll('a').forEach(function (a) {
+    var h = a.getAttribute('href') || '';
+    if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (h.charAt(0) === '#') return;
+    var s = document.createElement('span'); s.className = 'path'; s.textContent = a.textContent; a.replaceWith(s);
+  });
+  // Contents from h2 / h3.
+  var list = document.getElementById('tocList');
+  var heads = Array.prototype.slice.call(doc.querySelectorAll('h2, h3'));
+  var links = [];
+  heads.forEach(function (h, i) {
+    h.id = 's' + i;
+    var li = document.createElement('li'); var a = document.createElement('a');
+    a.href = '#s' + i; a.textContent = h.textContent; if (h.tagName === 'H3') a.className = 'sub';
+    li.appendChild(a); list.appendChild(li); links.push(a);
+  });
+  // Drawer on narrow screens.
+  var toc = document.getElementById('toc'), scrim = document.getElementById('scrim');
+  function close() { toc.classList.remove('open'); scrim.hidden = true; }
+  document.getElementById('tocBtn').addEventListener('click', function () { toc.classList.add('open'); scrim.hidden = false; });
+  scrim.addEventListener('click', close);
+  list.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+  // Font size, remembered on this device.
+  var fs = parseInt(store('fs'), 10) || 17;
+  function setFs(v) { fs = Math.max(14, Math.min(24, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); store('fs', String(fs)); }
+  setFs(fs);
+  document.getElementById('smaller').addEventListener('click', function () { setFs(fs - 1); });
+  document.getElementById('bigger').addEventListener('click', function () { setFs(fs + 1); });
+  // Current section, progress bar, and reading position.
+  var now = document.getElementById('now'), bar = document.getElementById('progress'), ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
+    var cur = -1;
+    for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top < 120) cur = i; else break; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    var h2 = cur;
+    while (h2 >= 0 && heads[h2].tagName !== 'H2') h2--;
+    now.textContent = h2 >= 0 ? heads[h2].textContent : '';
+    store('y', String(Math.round(y)));
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  var saved = parseInt(store('y'), 10);
+  if (!location.hash && saved > 0) window.scrollTo(0, saved);
+  update();
+})();
+</script>

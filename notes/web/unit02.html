@@ -1,0 +1,957 @@
+<title>單元 2 硬體與效能</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: reading column (~68ch) with a sticky top bar; contents as a side rail on wide screens, a drawer on narrow ones. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1c2330;
+  --muted: #5b6575;
+  --line: #dde1e8;
+  --accent: #b9531a;
+  --accent-soft: #fbeee5;
+  --code-bg: #eef1f5;
+  --code-fg: #1f2a3a;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-head: "Space Grotesk", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 17px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --surface: #1b1f27; --fg: #e4e7ec; --muted: #9aa3b2; --line: #2c323d;
+    --accent: #f0915a; --accent-soft: #2c211b; --code-bg: #222833; --code-fg: #dfe5ee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --surface: #1b1f27; --fg: #e4e7ec; --muted: #9aa3b2; --line: #2c323d;
+  --accent: #f0915a; --accent-soft: #2c211b; --code-bg: #222833; --code-fg: #dfe5ee;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--fs); line-height: 1.75; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar-in { display: flex; align-items: center; gap: 12px; height: 56px; max-width: 1180px; margin: 0 auto; }
+.bar .crumb { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--accent); letter-spacing: .04em; white-space: nowrap; }
+.bar .now { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar button {
+  font: 500 14px var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; height: 36px; min-width: 40px; padding: 0 12px; cursor: pointer;
+}
+.bar button:focus-visible, .toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--accent); width: 0; }
+
+.wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto;
+  padding-block: 24px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 1024px) {
+  .wrap { grid-template-columns: 260px minmax(0, 1fr); }
+  #tocBtn { display: none; }
+  .toc { position: sticky; top: calc(72px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 96px); overflow-y: auto; }
+}
+@media (max-width: 1023px) {
+  .toc {
+    position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; width: min(320px, 86vw);
+    background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    transform: translateX(-102%); transition: transform .2s ease;
+  }
+  .toc.open { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.25); }
+  .scrim { position: fixed; inset: 0; z-index: 15; background: rgba(0,0,0,.35); }
+}
+@media (prefers-reduced-motion: reduce) { .toc { transition: none; } }
+
+.toc h2 { font: 700 13px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--fg); text-decoration: none; font-size: 14px; line-height: 1.45; }
+.toc a.sub { padding-left: 24px; font-size: 13px; color: var(--muted); }
+.toc a:hover { background: var(--bg); }
+.toc a.on { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+article { max-width: 46em; min-width: 0; }
+article h1 { font-family: var(--font-head); font-size: 1.85em; line-height: 1.3; margin: 0 0 .6em; text-wrap: balance; }
+article h2 {
+  font-family: var(--font-head); font-size: 1.4em; line-height: 1.35; margin: 2.4em 0 .7em; padding-top: .9em;
+  border-top: 1px solid var(--line); text-wrap: balance;
+}
+article h3 { font-family: var(--font-head); font-size: 1.12em; margin: 1.8em 0 .5em; color: var(--accent); }
+article p, article li { margin: .55em 0; }
+article ul, article ol { padding-left: 1.4em; }
+article hr { display: none; }
+article strong { font-weight: 700; }
+article a { color: var(--accent); }
+article blockquote {
+  margin: 1.2em 0; padding: .7em 1em; background: var(--accent-soft); border-radius: 8px; color: var(--fg);
+}
+article blockquote p { margin: .3em 0; }
+.path { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); color: var(--code-fg); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; line-height: 1.55; margin: 1em 0; }
+pre code { background: none; padding: 0; font-size: 13.5px; overflow-wrap: normal; white-space: pre; }
+.tbl { overflow-x: auto; margin: 1em 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .92em; line-height: 1.5; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--bg); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td { font-variant-numeric: tabular-nums; }
+details { margin: 1.2em 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 16px; }
+details[open] { padding-bottom: 12px; }
+summary { cursor: pointer; padding: 12px 0; font-weight: 700; color: var(--accent); }
+.fallback { white-space: pre-wrap; font-family: var(--font-mono); font-size: 13px; }
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <button id="tocBtn" type="button" aria-label="開啟目錄">目錄</button>
+    <span class="crumb">單元 2</span>
+    <span class="now" id="now"></span>
+    <button id="smaller" type="button" aria-label="縮小字級">A−</button>
+    <button id="bigger" type="button" aria-label="放大字級">A+</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="目錄"><h2>目錄</h2><ol id="tocList"></ol></nav>
+  <article id="doc"></article>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script type="text/markdown" id="src">
+# 單元 2：硬體與效能（完整入門筆記）
+
+> 目標：讀完之後，你能解釋專題裡每一個「為什麼這麼快 / 這麼慢」：
+> 為什麼單人生成只有約 2 t/s、為什麼 16 人一起跑總吞吐變 6 倍、為什麼 2 人幾乎沒變快、為什麼不用小核、為什麼載入要 9 分鐘、為什麼電源線會讓板子當機。
+> 標示「（實測）」的數字來自 `results/` 的實驗記錄；「（推算）」是用公式算出來的，說明怎麼算；「（推測）」是還沒驗證的解釋。
+
+目錄
+1. 電腦怎麼執行程式
+2. 記憶體階層：為什麼「搬資料」比「算」更貴
+3. 這塊板子：CIX P1 SoC
+4. 指令集：ARMv8、NEON、dotprod、i8mm
+5. 效能的基本公式與 roofline 模型
+6. 套用到 LLM：生成、批次、prompt 處理
+7. 多執行緒：同步、負載平衡、大小核
+8. 矩陣乘法核心：gemv、gemm、4 列與 16 列
+9. 記憶體容量：17 GB 模型怎麼放進 31 GB
+10. 儲存裝置與載入時間
+11. 電源、時脈與溫度
+12. GPU 與 NPU：為什麼不用
+13. 效能量測工具與方法
+14. 本單元的專案數字總整理
+15. 練習題與解答
+
+---
+
+## 1. 電腦怎麼執行程式
+
+### 1.1 CPU 做的事
+程式編譯後是一長串**機器指令**（instruction），例如「從記憶體載入 16 個位元組」、「把兩個暫存器相乘再相加」、「如果結果小於 0 就跳到某處」。CPU 一條一條（實際上是很多條同時）地執行。
+
+- **暫存器（register）**：CPU 內部極少量、極快的儲存空間。運算只能對暫存器做，所以資料一定要先從記憶體載入暫存器。
+- **時脈（clock）**：CPU 以固定節拍運作。2.6 GHz = 每秒 26 億個週期（cycle）。
+- **IPC（Instructions Per Cycle）**：每個週期平均完成幾條指令。現代大核可以同時執行好幾條。
+
+**每秒完成的工作 = 時脈 × IPC × 每條指令做的工作量**
+
+提高效能的三條路：
+1. 提高時脈：受限於耗電與發熱（見第 11 節）。
+2. 提高 IPC：靠更複雜的核心設計。
+3. **讓每條指令做更多事**：這就是 SIMD 與 dotprod / i8mm（第 4 節），也是專題 2026-11-08「加速指令修正」讓速度變 3 倍的原因。
+
+### 1.2 循序與亂序執行
+- **循序（in-order）核心**：指令嚴格照順序執行。前一條在等記憶體，後面全部停下來。省電、面積小。Cortex-A520 屬於這類。
+- **亂序（out-of-order）核心**：會往後找「不依賴前面結果」的指令先做，把等待時間填滿。快但耗電。Cortex-A720 屬於這類。
+
+這是同樣時脈下，大核比小核快很多的主要原因。
+
+### 1.3 核心、執行緒、程序
+- **核心（core）**：一套能獨立執行指令的硬體。這塊板子有 12 個。
+- **執行緒（thread）**：程式裡一條獨立執行的路線。同一個程序的執行緒共用記憶體。
+- 作業系統把執行緒「排程」到核心上執行。`-t 8` 表示 llama.cpp 開 8 個運算執行緒；`taskset` 限制它們只能跑在哪些核心上。
+
+---
+
+## 2. 記憶體階層：為什麼「搬資料」比「算」更貴
+
+### 2.1 階層與數量級
+越靠近 CPU 越快、越小、越貴：
+
+| 層級 | 典型大小 | 典型延遲 | 說明 |
+| --- | --- | --- | --- |
+| 暫存器 | 數 KB | 0 週期 | 運算直接用 |
+| L1 快取 | 每核 64 KB 左右 | 約 4 週期 | |
+| L2 快取 | 每核 數百 KB | 約 10–15 週期 | |
+| L3 快取 | 共用 數 MB | 約 30–50 週期 | 這塊板子 8 顆 A720 共用 L3 |
+| 主記憶體（DRAM） | 32 GB | 約 100 ns（數百週期） | |
+| 儲存裝置（USB 碟） | 54 GB | 數百 µs–ms | 慢上千到上萬倍 |
+
+（大小和延遲是一般 ARM 大核的典型值，用來建立數量級概念；這顆 SoC 的精確數字沒有實測。）
+
+### 2.2 延遲與頻寬是兩件事
+- **延遲（latency）**：要一筆資料，多久才拿到。
+- **頻寬（bandwidth）**：持續搬運時，每秒能搬多少位元組。
+
+比喻：延遲是「高速公路從頭開到尾要多久」，頻寬是「每小時能通過多少台車」。
+
+LLM 生成時要把整個模型從頭讀到尾，而且讀的順序可預測，硬體可以提前預取，所以**瓶頸是頻寬，不是延遲**。
+
+### 2.3 快取為什麼救不了 LLM
+快取有效的前提是「同一筆資料會被重複使用」。
+- 31B 模型有 17 GB，L3 只有幾 MB。生成一個 token 時，每個權重只用一次就換下一個。
+- 所以每生成一個 token，**17 GB 權重都要從 DRAM 重新讀一遍**。
+- 這個事實決定了本專題幾乎所有的效能特性（第 6 節）。
+
+### 2.4 快取行與預取（補充）
+- 記憶體以 **快取行（cache line）** 為單位搬運，通常 64 位元組。只要 1 個位元組，也會搬 64 個。
+- **硬體預取器（prefetcher）**：發現程式循序讀取，就提前把後面的資料搬進快取。
+- 這兩者讓「循序讀大陣列」接近頻寬上限。這就是 llama.cpp 要把權重**重排（repack）**成連續格式的原因之一（第 8 節）。
+
+---
+
+## 3. 這塊板子：CIX P1 SoC
+
+### 3.1 SoC 是什麼
+**SoC（System on Chip）**：把 CPU、GPU、NPU、記憶體控制器、影像處理器、網路與 USB 控制器整合在同一顆晶片上。手機、平板、這類開發板都用 SoC。
+- 好處：省電、體積小。
+- 缺點：所有單元**共用同一組記憶體頻寬與同一個電源 / 散熱預算**。
+
+### 3.2 CPU 配置（實測，`6.19_hw_inspect.md`）
+| CPU 編號 | 核心 | 最高頻 | 共用 L3 |
+| --- | --- | --- | --- |
+| 0、1 | Cortex-A720 | 2.6 GHz | 是 |
+| 10、11 | Cortex-A720 | 2.5 GHz | 是 |
+| 6、7 | Cortex-A720 | 2.3 GHz | 是 |
+| 8、9 | Cortex-A720 | 2.2 GHz | 是 |
+| 2–5 | Cortex-A520 | 1.8 GHz | 否 |
+
+- 這種「大核 + 小核」的設計稱為 **big.LITTLE**（ARM 新一代的名稱是 DynamIQ）。
+- 8 顆大核的最高頻並不一樣，從 2.2 到 2.6 GHz，差了 18%。這在平行運算時會產生「等最慢的人」問題（第 7 節）。
+
+### 3.3 其他單元
+| 單元 | 用途 | 本專題 |
+| --- | --- | --- |
+| GPU Mali-G720-Immortalis（10 核） | 圖形、通用運算（Vulkan） | 不用（實測比 CPU 慢，第 12 節） |
+| NPU（周易，驅動 `aipu`） | 神經網路加速 | 不用（llama.cpp 不支援）。驅動一載入就佔走 6 GiB 記憶體，2026-11-21 起開機時自動卸載 |
+| VPU（`amvx`） | 影片編解碼 | 不用 |
+| ISP（相機影像處理） | 相機 | 不用（服務佔約 0.3 GB） |
+| 記憶體控制器 | DRAM 存取 | 時脈由韌體控制，Linux 無法調整 |
+
+### 3.4 怎麼查硬體
+```bash
+lscpu                               # 架構、核心型號、快取大小
+cat /proc/cpuinfo | grep -E "CPU part|Features" | sort | uniq -c   # 核心型號代碼與支援的指令
+ls /sys/devices/system/cpu/cpu0/cache/   # 各層快取
+cat /sys/devices/system/cpu/cpu0/cache/index*/size
+lsmod | grep -E "aipu|mali|amvx|isp"     # 載入了哪些驅動
+ls /sys/class/devfreq/                   # GPU / NPU / VPU 的調頻裝置
+```
+
+---
+
+## 4. 指令集：ARMv8、NEON、dotprod、i8mm
+
+### 4.1 指令集架構（ISA）
+**ISA** 是 CPU 和軟體之間的約定：有哪些指令、暫存器、資料格式。
+- 電腦常見的是 x86-64（Intel / AMD），這塊板子是 **ARM 的 AArch64**（也稱 ARMv8-A 64 位元）。
+- ARMv8 有很多版本：v8.0、v8.1 … v8.6、v9。新版本加入新指令，而且很多是**選配擴充**，所以編譯時要明確告訴編譯器可以用哪些。
+
+### 4.2 SIMD 與 NEON
+**SIMD（Single Instruction, Multiple Data）**：一條指令同時處理多筆資料。
+- ARM 的 SIMD 叫 **NEON**（也叫 ASIMD），暫存器寬 128 位元。
+- 128 位元可以裝 4 個 32 位元浮點數、8 個 16 位元浮點數，或 **16 個 8 位元整數**。
+
+```
+一般指令：  a0 × b0                       → 1 個乘法
+NEON 指令： [a0 a1 a2 a3] × [b0 b1 b2 b3]   → 4 個乘法（fp32），同一條指令
+```
+
+### 4.3 為什麼要用整數
+量化後的模型權重是 4 位元整數（Q4_0，見單元 4）。運算時：
+1. 把 4 位元解開成 8 位元整數。
+2. 輸入（激活值）也量化成 8 位元整數。
+3. 用整數乘加，最後再乘上縮放係數轉回浮點數。
+
+8 位元整數比 32 位元浮點數**小 4 倍**，一條 128 位元指令就能處理 4 倍的資料量。
+
+### 4.4 dotprod（ARMv8.2 擴充，`SDOT` 指令）
+**點積（dot product）**：兩組數字對應相乘再加總，`a0·b0 + a1·b1 + a2·b2 + a3·b3`。矩陣乘法的本質就是大量點積。
+
+`SDOT` 一條指令：
+- 兩個 128 位元暫存器各有 16 個 int8。
+- 每 4 個一組做點積，得到 4 個 int32 結果，累加到第三個暫存器。
+- **一條指令 = 16 次乘加（MAC）**。
+
+沒有 dotprod 時，同樣的事要用好幾條「乘、擴展、相加」指令才能完成。
+
+### 4.5 i8mm（ARMv8.6 擴充，`SMMLA` 指令）
+**i8mm = int8 matrix multiply**。`SMMLA` 一條指令：
+- 把 A 暫存器看成 **2×8** 的 int8 矩陣，B 暫存器看成 **8×2** 的 int8 矩陣。
+- 相乘得到 **2×2** 的 int32 矩陣，累加到結果暫存器。
+- **一條指令 = 32 次乘加**，是 SDOT 的 2 倍。
+
+```
+     A (2×8)          B (8×2)        C (2×2)
+ [a00 … a07]   ×   [b00 b01]   =  [c00 c01]
+ [a10 … a17]       [ …   … ]      [c10 c11]
+                   [b70 b71]
+```
+
+**關鍵**：SMMLA 天生一次處理**輸入的 2 列**。如果只有 1 個人在生成（只有 1 列輸入），有一半的運算浪費掉。所以 ggml 在只有 1 列時改用 dotprod 的 `gemv`，多列時才用 i8mm 的 `gemm`。這就是第 8 節「2 人為什麼不會變快」的硬體根源。
+
+### 4.6 其他相關擴充
+| 擴充 | `/proc/cpuinfo` 名稱 | 用途 | 本專題 |
+| --- | --- | --- | --- |
+| NEON | `asimd` | 128 位元 SIMD | 開 |
+| fp16 | `fphp`、`asimdhp` | 16 位元浮點運算 | 開（KV cache f16） |
+| dotprod | `asimddp` | int8 點積 | 開 |
+| i8mm | `i8mm` | int8 矩陣乘 | 開 |
+| bf16 | `bf16` | bfloat16 | 沒開 |
+| SVE / SVE2 | `sve`、`sve2` | 可變長度向量 | 沒開：A720 的 SVE 長度只有 128 位元，和 NEON 一樣寬，預期收益很小（推測） |
+
+### 4.7 編譯器怎麼決定用哪些指令
+- 編譯器只會產生你允許的指令。`-march=armv8.6-a+dotprod+fp16+i8mm` 告訴它可以用這些。
+- `-mcpu=native` 是「偵測這顆 CPU 自己決定」。但 GCC 13.3 不認得 Cortex-A720，偵測失敗時退回最基本的 ARMv8.0，dotprod、i8mm 全部沒開。
+- ggml 程式碼裡用 `#if defined(__ARM_FEATURE_MATMUL_INT8)` 這類條件判斷。旗標沒開，加速版的程式碼根本不會被編進去，會改用慢的通用版本。
+- **實測效果**（2026-11-08，Gemma 26B-A4B）：prompt 處理 16.2 → 約 66 t/s（約 4 倍），生成 10.09 → 13.75 t/s。
+- 反過來，如果在不支援的 CPU 上執行含這些指令的程式，會收到 **SIGILL**（非法指令）訊號而結束，結束代碼 132（128 + 4）。
+
+驗證執行檔裡真的有 i8mm 指令：
+```bash
+objdump -d build-cpu-opt/bin/libggml-cpu.so | grep -c smmla   # 大於 0 就有
+```
+（函式庫的實際檔名和位置依建置方式而定，可以先用 `find build-cpu-opt -name "libggml-cpu*"` 找。）
+
+---
+
+## 5. 效能的基本公式與 roofline 模型
+
+### 5.1 兩種上限
+任何運算的耗時至少是下面兩者中較大的一個：
+
+```
+時間 ≥ max( 運算量 ÷ 運算速度 ,  資料量 ÷ 記憶體頻寬 )
+```
+
+- 前者大 → **受運算限制（compute-bound）**：加核心、用更強的指令會變快。
+- 後者大 → **受記憶體頻寬限制（memory-bound）**：加核心沒用，只有減少讀取的資料量才會變快。
+
+判斷是哪一種，是效能分析的第一步。
+
+### 5.2 算術強度（arithmetic intensity）
+```
+算術強度 = 運算次數 ÷ 讀取的位元組數    （單位：ops/byte）
+```
+- 每讀一個位元組做很多運算 → 強度高 → 通常受運算限制。
+- 每讀一個位元組只做一兩次運算 → 強度低 → 受頻寬限制。
+
+### 5.3 Roofline 模型
+把「可達到的運算速度」畫成算術強度的函數：
+
+```
+運算速度
+  │            ______________________  ← 運算上限（屋頂）
+  │           /
+  │          /   ← 斜線：頻寬 × 算術強度
+  │         /
+  │        /
+  └───────┴──────────────────────── 算術強度
+        轉折點
+```
+- 轉折點左邊：受頻寬限制，速度 = 頻寬 × 強度。
+- 轉折點右邊：受運算限制，速度 = 運算上限。
+- 優化方向：在左邊就要**提高算術強度**（例如批次），在右邊才要**提高運算速度**（例如更好的指令、更多核心）。
+
+### 5.4 名詞
+- **FLOP / OP**：一次浮點 / 整數運算。一次「乘加（MAC）」算 2 個運算。
+- **FLOPS / TOPS**：每秒運算次數（T = 10¹²）。
+- **吞吐量（throughput）**：單位時間完成多少工作，本專題用 **t/s（tokens per second）**。
+- **延遲（latency）**：一件工作從開始到完成要多久。
+- 吞吐量和延遲**不是同一件事**：批次能大幅提高吞吐，但每個人等待的時間不一定變短。
+
+---
+
+## 6. 套用到 LLM：生成、批次、prompt 處理
+
+### 6.1 生成一個 token 要做什麼
+（Transformer 的細節在單元 3；這裡只需要知道數量。）
+- 31B 模型有約 310 億個權重。
+- 生成一個 token，每個權重大約要做 1 次乘加 = **2 個運算**，合計約 62 G 運算（推算：31 × 10⁹ × 2）。
+- Q4_0 每個權重佔 4.5 位元 = 0.5625 位元組（單元 4 解釋），所以權重總共約 31 × 10⁹ × 0.5625 ≈ **17.4 GB**（推算），和實際檔案大小 17 GB 吻合。
+
+### 6.2 單人生成：受頻寬限制
+```
+算術強度 ≈ 62 G 運算 ÷ 17.4 GB ≈ 3.6 ops/byte     （推算，很低）
+```
+所以：
+```
+生成速度上限 ≈ 記憶體頻寬 ÷ 模型大小
+```
+
+**實測驗證**（`6.4_dense_threads.md`，每組 3 次）：
+
+| 執行緒數 | 單人生成 tg32（t/s） | prompt 處理 pp64（t/s） |
+| --- | --- | --- |
+| 2 | 1.409 | 4.674 |
+| 4 | **2.151** | 8.938 |
+| 6 | 2.125 | 12.095 |
+| 8 | 2.126 | **15.576** |
+
+- 生成在 **4 執行緒就到頂**，再加核心不會變快 → 典型的頻寬限制。
+- 換算：2.13 t/s × 17 GB ≈ **36 GB/s**（推算）。這就是這張板子實際能用到的記憶體頻寬。在本平台上跑 Qwen-7B 也得到約 36 GB/s，兩者吻合。
+- prompt 處理從 2 到 8 執行緒成長 3.33 倍，還沒到頂 → 受運算限制。
+
+### 6.3 批次生成：讓多人共用一次權重讀取
+B 個人同時生成時，每讀一次權重，可以同時拿去和 B 個人的輸入相乘：
+```
+算術強度 ≈ 3.6 × B ops/byte    （推算）
+```
+- 讀權重的成本被 B 個人分攤，總吞吐大幅上升。
+- B 夠大之後，強度越過 roofline 的轉折點，就變成受運算限制，再加人也不會更快。
+
+**實測**（`6.x_batched_threads.md`，每人 pp128 / tg32）：
+
+| 人數 B | 4 執行緒 總吞吐（t/s） | 8 執行緒 總吞吐（t/s） | 8 比 4 |
+| --- | --- | --- | --- |
+| 1 | 2.08 | 2.10 | +1% |
+| 4 | 5.48 | 7.91 | +44% |
+| 8 | 5.53 | 9.03 | +63% |
+| 12 | 5.55 | 9.44 | +70% |
+| 16 | 6.85 | **12.34** | +80% |
+
+解讀：
+- B=1 時 4 和 8 執行緒一樣快：受頻寬限制。
+- B≥4 時 8 執行緒快很多：已經轉為受運算限制，所以多核心有用。
+- **結論：管線的每一段都綁滿 8 顆大核。** 單人時「4 核就夠」不適用於批次。
+
+### 6.4 Prompt 處理（prefill）
+- 使用者送來一段 128 個 token 的提示，模型可以**一次**把 128 個 token 全部算完（它們彼此不用等）。
+- 等於「批次 128」，算術強度很高 → 受運算限制。
+- 實測約 13–15.7 t/s，而且**不隨並發人數變化**（因為本來就已經受運算限制）。
+- 反過來推：prompt 處理 15.6 t/s × 62 G 運算 ≈ **約 1 TOPS 的有效運算速度**（推算）。這就是 8 顆 A720 用 i8mm 實際做到的運算速度。
+
+### 6.5 總結圖
+```
+                   受頻寬限制                     受運算限制
+單人生成 (B=1) ●───────────────────────────────────────────────
+批次 B=4       ────────●──────────────────────────────────────
+批次 B=16      ───────────────────────●───────────────────────
+prompt 處理    ────────────────────────────────────────●───────
+               ← 加核心沒用，要減少讀取量        加核心、加速指令有用 →
+```
+
+### 6.6 長對話時，KV cache 也要讀
+- 每生成一個 token，除了權重，還要讀這個人**所有歷史 token 的 KV cache**（單元 3）。
+- 對話越長，每步要讀的資料越多，所以長對話的吞吐比短對話低。
+- 實測：短對話 32 人約 25 t/s；每人各自 4K 開頭、32 人約 13 t/s（`6.13`）。
+- KV 改用 q8_0（8 位元）後資料量減半，16 人的長對話吞吐變成 f16 的 1.44 倍，部分原因就是讀取量變小（推測，另一部分是記憶體配置的差異）。
+
+---
+
+## 7. 多執行緒：同步、負載平衡、大小核
+
+### 7.1 怎麼把一次矩陣乘法分給 8 個執行緒
+- 一層的權重矩陣被切成很多小塊，每個執行緒負責一部分輸出。
+- 所有執行緒做完這一層，才能開始下一層（下一層需要這一層的完整結果）。這個「大家都到齊才往下走」的點叫 **barrier（屏障同步）**。
+- 生成一個 token 要經過 60 層，每層有好幾個運算，所以**每個 token 有數百次 barrier**。
+
+### 7.2 等最慢的人
+```
+執行緒 1 ████████░░░  ← 做完了，在等
+執行緒 2 ████████░░░
+...
+執行緒 8 ███████████  ← 最慢的人決定這一步的時間
+         └─ barrier ─┘
+```
+只要有一個執行緒慢，其他人都要等。慢的原因可能是：
+- 跑在比較慢的核心上（小核，或 2.2 GHz 的大核）。
+- 被作業系統暫時切走去跑別的程式。
+- 分到的工作比較多（負載不平衡）。
+
+### 7.3 為什麼不用小核（實測，`6.4_moe_cores.md`，每組 5 次）
+| 設定 | prompt 處理 pp512（t/s） | 生成 tg64（t/s） |
+| --- | --- | --- |
+| 8 大核，`-t 8` | **65.99 ± 0.11** | **13.75 ± 0.03** |
+| 12 核（含 4 小核），`-t 12` | 59.06 ± 0.04 | 9.60 ± 0.03 |
+| 12 核相對 8 核 | −10.5% | **−30.2%** |
+
+多了 4 顆核心反而變慢：
+- 小核是循序核心，時脈也低，做同樣的工作要花更久，大核都在 barrier 等它。
+- 生成每步工作量小、同步次數多，所以受害更大（推測）。
+
+### 7.4 動態分配工作
+ggml 的矩陣乘法不是一開始就把工作平均切好，而是切成很多小塊，**先做完的執行緒去領下一塊**（實測確認已啟用，`6.17`）。
+- 快的核心自然會多做一些，2.2–2.6 GHz 的頻率差大多被抵消。
+- 但小核慢太多，動態分配也補不回來。
+
+### 7.5 執行緒等待的方式：休眠 vs 空轉
+- 一個執行緒做完、等其他人時，可以**休眠**（把核心讓出來，省電），或**空轉**（一直檢查「好了沒」）。
+- 休眠後被喚醒需要時間（微秒級）。每個 token 有數百次同步，累積起來就有影響。
+- llama.cpp 在這個版本用 **OpenMP** 管理執行緒。環境變數：
+  - `OMP_WAIT_POLICY=ACTIVE`：等待時空轉。
+  - `GOMP_CPU_AFFINITY=0,1,6-11`：把每個執行緒固定在特定核心。
+- **實測**（`6.17`，管線短對話）：
+
+| 設定 | 32 人（t/s） | 64 人（t/s） |
+| --- | --- | --- |
+| 預設 | 24.75 | 25.07 |
+| `OMP_WAIT_POLICY=ACTIVE` | 25.10（+1.4%） | 25.24（+0.7%） |
+| 再加 `GOMP_CPU_AFFINITY` | 25.16（+1.7%） | 25.29（+0.9%） |
+
+- 效果小但穩定。代價是等網路資料時 8 顆核心也是 100% 忙碌（較耗電）。
+- 這是「減少同步成本」的例子。
+
+### 7.6 Amdahl 定律
+如果程式有比例 p 可以平行化，用 N 個核心時的最大加速比是：
+```
+加速比 = 1 ÷ ( (1 − p) + p ÷ N )
+```
+- 例：p = 0.95、N = 8 → 加速比 = 1 ÷ (0.05 + 0.119) ≈ 5.9，不是 8。
+- 不能平行的部分（例如 barrier 等待、單執行緒的排程程式碼）決定了上限。
+- 實測對照：prompt 處理從 2 到 8 執行緒是 3.33 倍（理想是 4 倍），平行效率 83%。
+
+---
+
+## 8. 矩陣乘法核心：gemv、gemm、4 列與 16 列
+
+### 8.1 名詞
+- **GEMV（General Matrix-Vector multiply）**：矩陣 × 向量。1 個人生成時，輸入只有 1 列，就是 GEMV。
+- **GEMM（General Matrix-Matrix multiply）**：矩陣 × 矩陣。B 個人一起生成，或 prompt 處理，輸入有很多列，就是 GEMM。
+- **核心（kernel）**：這裡指「針對某種硬體手工最佳化的運算函式」，不是作業系統核心。
+
+### 8.2 權重重排（repack）
+- 模型檔裡的 Q4_0 是一般排列。載入時，ggml 會把權重**重排**成 `q4_0_4x8` 格式：把 4 列權重交錯放在一起，讓 i8mm 指令可以連續讀取、一次處理。
+- 重排在載入時做一次，代價是載入時要多一份暫時的記憶體（第 9 節）。
+
+### 8.3 ggml 怎麼選核心（原始碼確認，`6.2_b2_anomaly.md`）
+- 輸入列數 > 3 時：前 `列數 − 列數 % 4` 列用 **gemm**（i8mm 組合語言），以 4 列為一塊（有 16 列時以 16 列為一塊）。
+- 剩下的 `列數 % 4` 列：**每一列各自呼叫一次 gemv**（dotprod）。
+- **每一塊、每一次 gemv，都要把整個權重讀一遍。**
+
+### 8.4 2 人為什麼幾乎沒變快（實測，`6.2`）
+| 人數 B | 總吞吐（t/s） | 每步耗時（s） | 要讀幾遍權重 |
+| --- | --- | --- | --- |
+| 1 | 2.07 | 0.484 | 1（gemv） |
+| 2 | 2.50 | 0.800 | 2（gemv × 2） |
+| 3 | 2.83 | 1.059 | 3（gemv × 3） |
+| **4** | **7.39** | **0.541** | **1（gemm 4 列）** |
+| 5 | 5.85 | 0.855 | 2（gemm + gemv） |
+| 6 | 5.45 | 1.101 | 3（gemm + gemv × 2） |
+| 8 | 8.70 | 0.920 | 2（gemm × 2） |
+
+- **耗時幾乎只取決於「讀了幾遍權重」**，又一次證明是頻寬限制。
+- B=5、6 甚至比 B=4 慢：多出來的 1–2 人各自又讀了一遍權重。
+
+### 8.5 用簡單模型驗證（推算）
+假設 `每步耗時 = 固定開銷 O + 每讀一遍權重的成本`：
+- 由 B=1、2 解出：O ≈ 0.168 s，gemv 一遍 v ≈ 0.316 s。
+- 由 B=4 解出：gemm 4 列一遍 g ≈ 0.373 s。
+
+| B | 路徑 | 預測（s） | 實測（s） |
+| --- | --- | --- | --- |
+| 3 | O + 3v | 1.116 | 1.059 |
+| 5 | O + g + v | 0.857 | 0.855 |
+| 6 | O + g + 2v | 1.173 | 1.101 |
+| 8 | O + 2g | 0.914 | 0.920 |
+
+- 預測和實測差距在 7% 以內，模型成立。
+- gemm 處理 4 列（0.373 s）只比 gemv 處理 1 列（0.316 s）多 18%：做了 4 倍的運算，時間只多 18%，因為時間主要花在讀權重。
+
+這是很好的科學方法示範：**先提出模型，用部分數據求參數，再用其他數據驗證。**
+
+### 8.6 16 人的甜蜜點（實測，`6.x`）
+- 8 執行緒每步耗時：B=12 1.271 s、B=16 **1.297 s**，幾乎一樣。
+- B=12 要用 3 個 4 列塊（讀 3 遍權重），B=16 只用 1 個 16 列塊（讀 1 遍）。
+- 多服務 4 個人，時間幾乎沒增加。
+
+### 8.7 對系統設計的影響
+1. 每段管線的生成批次優先湊到 **16**；湊不到就用 **4 的倍數**；避免餘數 1–3。
+2. 這就是 `llama-pp-stage` 的 `RxM` 設定建議「每個 micro-batch 的人數是 4 的倍數」的原因。
+3. 資料平行對照組也受影響：單板 5、6 人反而比 4 人慢。
+
+---
+
+## 9. 記憶體容量：17 GB 模型怎麼放進 31 GB
+
+### 9.1 預算表（node1 實測，`6.19`）
+| 項目 | 大小 |
+| --- | --- |
+| 實體記憶體 | 32 GiB |
+| 韌體與核心預留、CMA | 約 1.7 GiB |
+| 作業系統看得到的（MemTotal） | 30.94 GiB |
+| **NPU 驅動 `aipu` 佔走** | **約 6.0 GiB**（卸載就釋放，2026-11-21 確認） |
+| 相機 ISP 服務與驅動 | 約 0.3 GB |
+| 剛開機可用（NPU 驅動載入時） | 約 25 GB |
+| **剛開機可用（2026-11-21 起，NPU 驅動卸載、ISP 停用）** | **約 31 GB** |
+| 前段 [0,33) 載入後剩下（停用 NPU 後） | 20.8 GB（模型 RSS 10.2 GB） |
+| 後段 [33,60) 載入後剩下（停用 NPU 後） | 22.4 GB（模型 RSS 8.6 GB） |
+
+- 管線的容量優勢從這裡來：每板只放一半的權重，剩下的空間都能放 KV cache（單元 6）。
+- **停用 NPU 後的容量（實測，`6.21`，q8_0 KV）**：
+
+| 每人上下文 | 1K | 4K | 8K | 32K |
+| --- | --- | --- | --- | --- |
+| 兩板管線 | 75 人 | 60 人 | 47 人 | 21 人 |
+| 兩板資料平行 | 46 人 | 36 人 | 28 人 | 12 人 |
+| 倍數 | 1.63 | 1.67 | 1.68 | 1.75 |
+
+- 原本（NPU 驅動載入時）管線是資料平行的 2.6–3.5 倍，現在只剩約 1.7 倍。原因是**資料平行受益更大**：它原本只剩約 5 GB 放 KV，多 6 GB 就翻倍以上；管線每段原本就有約 15 GB，多 6 GB 只增加約 40%。
+- 速度不受影響：短對話 32 人 25.17 t/s，停用前是 25.10 t/s。
+- 教訓：**比較兩種方法時，兩邊必須用相同的系統設定**，而且要用最新的設定重新量。舊的 2.6–3.5 倍已經不能再引用。
+- 怎麼做到的（單元 1 的技術）：廠商的開機腳本用 `insmod` 直接載入驅動，所以 modprobe 的 blacklist 無效；改成自己寫一個開機服務 `unload-npu.service` 在開機後卸載。量測前用 `grep -c "^aipu " /proc/modules` 確認是 0。
+
+### 9.2 載入方式（`-lm`）
+| 方式 | 做法 | 在這塊板子上 |
+| --- | --- | --- |
+| `mmap` | 把檔案映射到記憶體，用到才讀 | 權重重排時會同時存在兩份（快取 + 重排後的副本），記憶體爆掉 |
+| `none` | 一般讀檔 | 讀檔同時填滿 page cache，swappiness 高時把權重擠到 swap |
+| **`dio`** | direct I/O，不經 page cache | **穩定，標準做法** |
+
+- 這是「同一個程式，不同的系統互動方式，結果天差地遠」的例子。
+- 前段程序用 mmap 可以省下詞嵌入表 1.4 GB（容量 +10–14%），但載入時間 +76%，所以預設維持 dio（`6.18`）。
+
+### 9.3 大分頁（Transparent Huge Pages，補充）
+- 記憶體以「頁」為單位管理，一般 4 KB。17 GB 的模型就有 400 多萬頁，CPU 要查的對照表（TLB）裝不下。
+- **大分頁**一頁 2 MB，頁數少 512 倍，查表的成本降低。
+- 這塊板子 THP 設為 `always`，核心會自動使用。
+
+---
+
+## 10. 儲存裝置與載入時間
+
+### 10.1 實測（`6.19`）
+- 系統碟是 **USB 2.0** 隨身碟（控制器 `05e3:0761`），連線速度 480 Mb/s。
+- direct I/O 讀取：**34–36 MB/s**。
+- 板子其實有 10 Gb/s 的 USB 孔，但隨身碟本身只支援 2.0，**換插孔沒用**。
+
+### 10.2 換算
+```
+480 Mb/s ÷ 8 = 60 MB/s     （理論上限，扣掉協定開銷，實際約 35–40 MB/s）
+17 GB ÷ 35 MB/s ≈ 490 s ≈ 8 分鐘    （推算；實測 dio 載入約 9.5 分鐘）
+前段 10.2 GB ÷ 293 s ≈ 35 MB/s     （實測）
+```
+
+### 10.3 各種儲存的數量級
+| 裝置 | 典型循序讀取 |
+| --- | --- |
+| USB 2.0 隨身碟 | 30–40 MB/s |
+| USB 3.2 Gen 2 外接 SSD（10 Gb/s） | 約 400–1000 MB/s |
+| NVMe SSD（PCIe） | 數 GB/s |
+| DRAM（這塊板子實際） | 約 36 GB/s |
+
+- 換成 USB 3 SSD，前段載入可從約 5 分鐘降到 30–60 秒（推測）。之後瓶頸可能變成權重重排。
+- swap 在 USB 2.0 碟上，所以一旦開始 swap，速度掉到 DRAM 的約千分之一。這就是單元 1 說「node1 會變得極慢」的硬體原因。
+
+### 10.4 量測讀取速度
+```bash
+dd if=models/gemma-4-31B-it-Q4_0.gguf of=/dev/null bs=16M count=64 iflag=direct   # 讀 1 GiB，不經快取
+lsusb -t                    # USB 裝置樹與連線速度（480M / 5000M / 10000M）
+cat /sys/block/sda/queue/scheduler   # I/O 排程器
+```
+不加 `iflag=direct` 時，第二次讀會從 page cache 拿，速度變成好幾 GB/s，量到的是記憶體，不是硬碟。
+
+---
+
+## 11. 電源、時脈與溫度
+
+### 11.1 功耗公式
+CMOS 晶片的動態功耗約為：
+```
+P ≈ C × V² × f
+```
+- C：電容（晶片設計決定）、V：電壓、f：頻率。
+- 頻率越高，需要的電壓越高，所以**功耗隨頻率上升得比線性更快**。
+- 這就是 DVFS（動態電壓頻率調整，也就是單元 1 的 governor）存在的原因：不忙時降頻降壓省電。
+
+### 11.2 供電（實測經驗）
+- USB-C PD 供電：電壓 × 電流 = 功率。20 V × 5 A = 100 W；20 V × 3 A = 60 W。
+- node2 原本用 60 W 的線，在 8 核長時間滿載時**整台當機**；換成 100 W 的線後，連續滿載 3 小時 40 分都穩定（`6.18`）。
+- 原因（推測）：滿載時瞬間功耗超過線材或協商的上限，電壓下降（brownout），SoC 重置。
+- 教訓：**效能實驗的失敗不一定是軟體問題**。當機、沒有 log、沒有 OOM 紀錄時，要想到電源。
+
+### 11.3 溫度
+```bash
+cat /sys/class/thermal/thermal_zone*/temp   # 千分之一 °C
+cat /sys/class/thermal/thermal_zone*/type   # 每個感測器的名稱
+```
+- 實測：長時間滿載最高 72–75°C。
+- 溫度太高時，晶片會**自動降頻（thermal throttling）**保護自己，速度就會下降。量測時要記錄最高溫度（`wd_mem.sh` 的 `tmax`），才能排除這個因素。
+- 查目前頻率：`cat /sys/devices/system/cpu/cpufreq/policy*/scaling_cur_freq`。如果低於最高頻，可能正在降頻。
+
+### 11.4 閒置狀態（補充）
+- 核心沒事做時會進入省電狀態（這塊板子是 LPI-0 / 1 / 2）。越深越省電，但喚醒越慢（360–500 µs）。
+- 這和 7.5 的 `OMP_WAIT_POLICY=ACTIVE` 有關：空轉的核心不會進入閒置狀態，就沒有喚醒延遲。
+
+### 11.5 調頻對效能的實測影響（`6.4_governor_loadmode.md`，每組 5 次）
+| 調頻 | pp512（t/s） | tg64（t/s） |
+| --- | --- | --- |
+| `performance` | 65.99 ± 0.11 | 13.75 ± 0.03 |
+| `schedutil` | 63.97 ± 0.06（−3.1%） | 13.71 ± 0.05（−0.3%） |
+
+- 持續滿載時，`schedutil` 很快就把頻率拉到最高，所以差距很小。
+- 仍然固定用 `performance`，因為設定成本低，而且能排除一個變因。
+
+---
+
+## 12. GPU 與 NPU：為什麼不用
+
+### 12.1 GPU 的強項與限制
+- GPU 有大量簡單的運算單元，擅長大規模平行運算。桌機的 NVIDIA GPU 跑 LLM 很快，主要原因是**記憶體頻寬極高**（數百 GB/s 到數 TB/s，HBM / GDDR）。
+- 這塊板子的 Mali GPU 和 CPU **共用同一組 DRAM**，頻寬一樣約 36 GB/s，所以 GPU 在單人生成上沒有頻寬優勢。
+- llama.cpp 透過 **Vulkan** 使用 Mali。GPU 上執行的程式叫 **shader**，要先用 shader 編譯器（glslc）編譯。
+
+### 12.2 實測：31B 放在 GPU 上（`6.20`，2026-11-21，每個數字量 1 次）
+| 31B Q4_0 | CPU（8 大核） | GPU，沒有整數點積 | GPU，有整數點積 |
+| --- | --- | --- | --- |
+| prompt 處理（t/s） | **15.58** | 0.88 | 0.86 |
+| 生成（t/s） | **2.13** | 0.91 | 1.63 |
+
+- **prompt 處理慢約 18 倍**：llama.cpp 在 prompt 時走「先解量化成 f16 再做矩陣乘法」的路徑，Mali 上這條路徑的效率很差（推測；llama.cpp 較新的版本有針對 Mali G720 的調整，本專題用的 commit 還沒有）。
+- **生成慢 1.3–2.3 倍**：開啟整數點積後快了 79%，但仍比 CPU 慢。
+
+### 12.3 一個被更正的錯誤結論（很好的教材）
+- 原本的理由寫的是「Vulkan 驅動不支援整數點積」。**這是錯的。**
+- 重新檢查 `vulkaninfo` 後發現：驅動有支援，而且是硬體加速。真正的原因是 **Ubuntu 24.04 內建的 glslc（2023.8 版）太舊**，不認得整數點積的擴充，llama.cpp 編譯時偵測不到，就把這條路徑拿掉了（啟動訊息顯示 `int dot: 0`）。
+- 從原始碼編譯新版 glslc（放在 `~/opt/shaderc/bin/glslc`，沒有裝到系統），再用 `-DVulkan_GLSLC_EXECUTABLE=...` 指定，就變成 `int dot: 1`。
+- **結論（不用 GPU）沒變，但理由從「不支援」改成「實測較慢」。** 這兩者的差別很重要：前者是推論，後者是證據。
+- 這和第 4.7 節的 GCC `-mcpu=native` 是同一類問題：**工具鏈太舊，偵測不到硬體能力，就默默關掉加速功能。** 遇到「硬體應該支援卻沒用上」時，要檢查編譯器、驅動、偵測結果三者。
+- 另外，含 Vulkan 的 build 曾讓 CPU 運算慢約 35 倍（`CLAUDE.md` 規則 1），所以 CPU 量測一律用不含 Vulkan 的 `build-cpu-opt`。
+
+### 12.4 NPU
+- NPU 是專門做神經網路運算的加速器，通常需要廠商自己的工具鏈把模型轉成特定格式。
+- llama.cpp 不支援這顆 NPU，所以沒有評估。
+- 它的驅動一載入就保留約 6 GiB 記憶體，對我們來說只有壞處，所以改成開機後卸載（第 9.1 節）。
+
+### 12.5 結論
+在這個平台上，**8 顆 A720 + i8mm 是最佳的運算資源**。效能主要被記憶體頻寬和容量限制，這也是管線平行有意義的原因：把模型分散到多張板子，等於把多張板子的頻寬和容量加起來（單元 6）。
+
+---
+
+## 13. 效能量測工具與方法
+
+### 13.1 llama-bench
+```bash
+taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-bench -m models/gemma-4-31B-it-Q4_0.gguf \
+  -t 8 -p 512 -n 64 -r 5 -lm dio -o json
+```
+| 參數 | 意義 |
+| --- | --- |
+| `-p 512` | 量 prompt 處理：一次處理 512 個 token（結果標為 pp512） |
+| `-n 64` | 量生成：逐一生成 64 個 token（結果標為 tg64） |
+| `-r 5` | 重複 5 次，報平均與標準差 |
+| `-t 2,4,6,8` | 用逗號列出多個值，一次掃描 |
+| `-o json` | 輸出 JSON，裡面有每一次的個別數值 |
+| `-lm` | 載入方式（本版本參數；舊版是 `-mmp`） |
+
+只量單人。
+
+### 13.2 llama-batched-bench
+```bash
+./build-cpu-opt/bin/llama-batched-bench -m 模型 -c 4096 -npp 128 -ntg 32 -npl 1,1,4,8,16 -t 8
+```
+| 欄位 | 意義 |
+| --- | --- |
+| `-npp 128` | 每人提示長度 |
+| `-ntg 32` | 每人生成幾個 token |
+| `-npl 1,1,4,8` | 同時幾人；第一個 1 當暖機 |
+| S_PP | prompt 處理的總速度（t/s） |
+| S_TG | 生成的總吞吐（t/s），所有人加起來 |
+| T_TG | 生成花的總時間（s）；T_TG ÷ ntg = 每步耗時 |
+
+### 13.3 perf（Linux 效能計數器，入門）
+```bash
+perf stat -e cycles,instructions,cache-misses taskset -c 0,1,6-11 ./llama-bench ...
+```
+- 印出總週期數、指令數，以及 **IPC = instructions ÷ cycles**。
+- 受頻寬限制的程式 IPC 通常很低（CPU 在等資料）。
+- `perf top`：即時顯示最花時間的函式。
+- 板子上可能需要安裝（`linux-tools`），而且要權限。專案目前沒有用，但這是驗證「受頻寬限制」最直接的工具。
+
+### 13.4 其他
+- `htop`：看每顆核心的使用率，確認只有 0、1、6–11 在忙。
+- `mpstat -P ALL 1`（sysstat 套件）：每秒印出每顆核心的使用率。
+- 記憶體頻寬基準測試：STREAM、tinymembench 這類工具可以直接量 DRAM 頻寬，用來和 36 GB/s 的推算值對照（專案尚未做）。
+
+### 13.5 量測紀律
+1. **暖機**：第一次執行包含載入、快取冷啟動等效應，不採用。
+2. **重複**：至少 3–5 次，報平均 ± 標準差，或列出每次的值。
+3. **控制變因**：調頻、綁核、執行緒數、載入方式、版本、背景程式、溫度。
+4. **一次只改一個變數**，才能知道是哪個造成差異（`6.4_governor_loadmode.md` 就是把調頻和載入方式分開量）。
+5. **先猜模型，再用數據驗證**（第 8.5 節）。
+6. **看到異常先查條件，再下結論**。
+
+---
+
+## 14. 本單元的專案數字總整理
+
+| 現象 | 數字 | 原因 | 來源 |
+| --- | --- | --- | --- |
+| 單人生成上限 | 約 2.1 t/s | 頻寬 36 GB/s ÷ 模型 17 GB | `6.4_dense_threads` |
+| 單人生成 4 核就到頂 | 4 / 8 執行緒都約 2.13 t/s | 受頻寬限制 | `6.4_dense_threads` |
+| prompt 處理 | 13–15.7 t/s，隨核心數成長 | 受運算限制，約 1 TOPS 有效運算 | `6.4_dense_threads` |
+| 2 人只快 20% | 2.07 → 2.50 t/s | 1–3 列走 gemv，每人讀一遍權重 | `6.2` |
+| 4 人快 3.6 倍 | 7.39 t/s | gemm 4 列一塊，只讀一遍 | `6.2` |
+| 16 人是甜蜜點 | 每步 1.297 s ≈ 12 人 | 16 列一塊，只讀一遍 | `6.x_batched_threads` |
+| 加小核變慢 | 生成 −30% | barrier 等最慢的核心 | `6.4_moe_cores` |
+| 空轉等待 | +0.7–1.7% | 省掉喚醒延遲 | `6.17` |
+| 加速指令修正 | prompt 處理約 4 倍 | 開啟 dotprod / i8mm | `CLAUDE.md` 第 5 節 |
+| 載入 9.5 分鐘 | 約 35 MB/s | USB 2.0 隨身碟 | `6.19` |
+| 6 GiB 不見了 | 可用 25 → 31 GB | NPU 驅動 `aipu`，已改成開機後卸載 | `6.19`、`6.21` |
+| 容量倍數下降 | 管線 ÷ 資料平行 2.6 → 1.7 倍 | 停用 NPU 後資料平行受益更大 | `6.21` |
+| GPU 比 CPU 慢 | prompt 1/18、生成 1/1.3 | Mali 上的 shader 效率低；舊 glslc 關掉了整數點積 | `6.20` |
+| 60 W 線當機 | 換 100 W 後穩定 | 供電不足 | `6.10`、`6.18` |
+| 調頻差異 | ≤ 3% | 持續滿載時 schedutil 也會升到最高頻 | `6.4_governor_loadmode` |
+
+---
+
+## 15. 練習題
+
+### 觀念題
+1. 如果把板子的記憶體頻寬提高一倍，單人生成速度大約會變多少？prompt 處理呢？為什麼？
+2. 用 roofline 模型解釋：為什麼批次人數從 1 增加到 16，總吞吐增加約 6 倍，但再增加到 32 人，單板總吞吐反而沒有再增加（11.15 → 10.51 t/s）？
+3. SMMLA 一次處理 2×8 的輸入。為什麼這會讓 ggml 在只有 1 人時改用 dotprod 的 gemv？
+4. 為什麼加入 4 顆小核，生成受害（−30%）比 prompt 處理（−10%）更嚴重？
+5. 同樣是 31B 模型，換成 Q8_0 量化（每個權重約 8.5 位元），單人生成速度大約變多少？（推算）
+6. 有人說：「把 GPU 也用上，就多了一組運算單元，一定比較快。」在這塊板子上，這句話哪裡有問題？
+7. 某次實驗板子整台沒回應，重開機後 `dmesg` 看不到 OOM 紀錄，`.mem` 的最後一筆記憶體和 PSI 都正常、溫度 74°C。你最先懷疑什麼？
+8. 停用 NPU 驅動後，為什麼管線對資料平行的「容量倍數」反而會下降？這代表管線變差了嗎？
+
+### 計算題
+9. Q4_0 每 32 個權重用 18 位元組（16 位元組的 4 位元整數 + 2 位元組的 fp16 縮放）。驗證「每個權重 4.5 位元」，並算出 31 × 10⁹ 個權重的大小。
+10. 用 6.2 的耗時模型（O = 0.168 s、v = 0.316 s、g = 0.373 s）預測 B=7 的每步耗時和總吞吐。
+11. 換成 400 MB/s 的 USB 3 SSD 後，17 GB 的 dio 載入約要多久？如果實際只快了 3 倍，你會懷疑瓶頸換到哪裡？
+
+### 實作題（唯讀，不影響實驗）
+12. 在 node1 上用 `grep Features /proc/cpuinfo | sort | uniq -c` 確認大核和小核支援的指令集是否相同。
+13. 用 `objdump` 確認 `build-cpu-opt` 的 CPU 函式庫裡有 `smmla` 和 `sdot` 指令，各有幾處。
+
+---
+
+### 解答
+
+<details>
+<summary>點開看解答</summary>
+
+1. 單人生成受頻寬限制，速度 ≈ 頻寬 ÷ 模型大小，所以**大約變 2 倍**（約 4.2 t/s）。prompt 處理受運算限制，**幾乎不變**。這就是判斷受哪一種限制的意義：知道該改善哪一邊。
+
+2. 每人共用一次權重讀取，算術強度約隨人數成正比增加。1 → 16 人時，強度從遠低於轉折點升到接近或越過轉折點，總吞吐大幅上升。越過轉折點後變成受運算限制，運算速度已經到屋頂，再加人只會讓每步更久，總吞吐不會再增加；32 人時還要多讀更多 KV cache、超出 16 列的分塊，所以甚至略降。
+
+3. SMMLA 把輸入看成 2 列 × 8 欄。只有 1 列時，另一列只能填 0，一半的乘法白做，等於用 i8mm 也只有 SDOT 的效率，還多了重排與合併結果的成本。所以單列時直接用 dotprod 的 gemv 比較划算。而且單人時本來就受頻寬限制，運算快一點也沒幫助。
+
+4. 生成每個 token 的運算量小，但同步（barrier）次數和 prompt 處理差不多多。每次同步都要等最慢的小核，等待時間佔總時間的比例很高。prompt 處理每段工作量大，等待佔的比例較低。另外，prompt 處理時小核至少還貢獻了一些運算量。
+
+5. 模型大小約 31 × 10⁹ × 8.5 ÷ 8 ≈ 33 GB，是 Q4_0 的約 1.9 倍。速度約 36 GB/s ÷ 33 GB ≈ **1.1 t/s**。而且 33 GB 已經超過單板可用記憶體，單板根本放不下，只能分到兩板以上才能跑。
+
+6. 幾個問題：
+   - Mali GPU 和 CPU 共用同一組 DRAM 頻寬，單人生成受頻寬限制，多一組運算單元沒有幫助。
+   - 實測 GPU 本身就比較慢：prompt 處理只有 CPU 的 1/18，生成即使開了整數點積也只有 CPU 的 77%（`6.20`）。
+   - 如果把 GPU 當成管線的一段，整條管線的速度會被這最慢的一段拖累（單元 6）。
+   - 實測含 Vulkan 的 build 曾讓 CPU 運算也變慢約 35 倍。
+   - 此外 GPU 和 CPU 共用電源與散熱預算，同時滿載可能讓 CPU 降頻。
+
+7. **電源**。沒有 OOM 紀錄、記憶體正常、溫度在正常範圍，整台失去回應，最像供電不足造成的重置。要確認電源線是 100 W（20 V⎓5 A）。也要考慮停電（`6.16` 曾經因學校斷電讓 node2 停止）。
+
+8. 資料平行原本每板只剩約 5 GB 放 KV，多 6.3 GB 等於翻倍以上；管線每段原本就有約 15 GB，多 6.3 GB 只增加約 40%。所以倍數從 2.6 降到約 1.7（推算值，之後 `6.21` 實測為 1.63–1.75 倍，和推算一致）。這不代表管線變差：兩邊的絕對人數都增加了，只是資料平行的瓶頸比較嚴重，所以受益更多。報告時必須在相同的系統設定下比較，並說明這個條件。
+
+9. 18 位元組 × 8 = 144 位元，÷ 32 個權重 = **4.5 位元 / 權重**。31 × 10⁹ × 4.5 ÷ 8 ≈ **17.4 × 10⁹ 位元組 ≈ 17.4 GB**（約 16.2 GiB）。實際檔案中有部分層（例如輸出層）用其他格式，所以大小會有些差異。
+
+10. B=7：7 = 4 + 3，路徑是 gemm 4 列 + gemv × 3。每步 ≈ O + g + 3v = 0.168 + 0.373 + 0.948 = **1.489 s**。總吞吐 ≈ 7 ÷ 1.489 ≈ **4.7 t/s**，比 B=4 的 7.39 還慢。這是「人數要湊 4 的倍數」最戲劇化的例子。
+
+11. 17 GB ÷ 400 MB/s ≈ 43 秒。如果只快 3 倍（約 3 分鐘），瓶頸可能換到：
+    - 權重重排（CPU 運算）。
+    - 單執行緒的讀檔或解析。
+    - SSD 本身的持續讀取速度不如標示。
+    - USB 控制器或線材實際只協商到較低速度（用 `lsusb -t` 確認）。
+
+12. 參考答案：兩種核心通常都支援 `asimddp`、`i8mm` 等，因為同一顆 SoC 內 ARM 要求大小核的指令集一致（作業系統才能任意搬移執行緒）。如果輸出只有一種 Features 行，數量是 12，就表示 12 顆核心完全相同。
+
+13. 參考寫法：
+    ```bash
+    ssh node1 'f=$(find ~/llama.cpp/build-cpu-opt -name "libggml-cpu*.so*" | head -1); echo $f; objdump -d "$f" > /tmp/dis.txt; grep -c smmla /tmp/dis.txt; grep -c sdot /tmp/dis.txt'
+    ```
+    遵守單元 1 的規則：先存完整輸出，再 grep。兩個數字都大於 0，就代表加速指令有被編進去。若找不到 `.so`，可能是靜態連結，改對執行檔本身做 `objdump`。
+
+</details>
+
+---
+
+下一單元：**單元 3 — Transformer 推論原理（token、注意力、KV cache、prefill / decode、Gemma 4 的滑動視窗）**
+</script>
+<script>
+(function () {
+  var KEY = 'u02:';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(KEY + k); localStorage.setItem(KEY + k, v); } catch (e) { return null; } }
+  var md = document.getElementById('src').textContent;
+  md = md.replace(/^目錄\n(?:\d+\..*\n)+/m, '');
+  var doc = document.getElementById('doc');
+  if (window.marked && marked.parse) {
+    doc.innerHTML = marked.parse(md, { gfm: true });
+  } else {
+    var pre = document.createElement('div'); pre.className = 'fallback'; pre.textContent = md; doc.appendChild(pre);
+  }
+  // Wide tables scroll inside their own box.
+  doc.querySelectorAll('table').forEach(function (t) {
+    var w = document.createElement('div'); w.className = 'tbl'; t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+  // Links to local project files cannot open here; show them as paths.
+  doc.querySelectorAll('a').forEach(function (a) {
+    var h = a.getAttribute('href') || '';
+    if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (h.charAt(0) === '#') return;
+    var s = document.createElement('span'); s.className = 'path'; s.textContent = a.textContent; a.replaceWith(s);
+  });
+  // Contents from h2 / h3.
+  var list = document.getElementById('tocList');
+  var heads = Array.prototype.slice.call(doc.querySelectorAll('h2, h3'));
+  var links = [];
+  heads.forEach(function (h, i) {
+    h.id = 's' + i;
+    var li = document.createElement('li'); var a = document.createElement('a');
+    a.href = '#s' + i; a.textContent = h.textContent; if (h.tagName === 'H3') a.className = 'sub';
+    li.appendChild(a); list.appendChild(li); links.push(a);
+  });
+  // Drawer on narrow screens.
+  var toc = document.getElementById('toc'), scrim = document.getElementById('scrim');
+  function close() { toc.classList.remove('open'); scrim.hidden = true; }
+  document.getElementById('tocBtn').addEventListener('click', function () { toc.classList.add('open'); scrim.hidden = false; });
+  scrim.addEventListener('click', close);
+  list.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+  // Font size, remembered on this device.
+  var fs = parseInt(store('fs'), 10) || 17;
+  function setFs(v) { fs = Math.max(14, Math.min(24, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); store('fs', String(fs)); }
+  setFs(fs);
+  document.getElementById('smaller').addEventListener('click', function () { setFs(fs - 1); });
+  document.getElementById('bigger').addEventListener('click', function () { setFs(fs + 1); });
+  // Current section, progress bar, and reading position.
+  var now = document.getElementById('now'), bar = document.getElementById('progress'), ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
+    var cur = -1;
+    for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top < 120) cur = i; else break; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    var h2 = cur;
+    while (h2 >= 0 && heads[h2].tagName !== 'H2') h2--;
+    now.textContent = h2 >= 0 ? heads[h2].textContent : '';
+    store('y', String(Math.round(y)));
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  var saved = parseInt(store('y'), 10);
+  if (!location.hash && saved > 0) window.scrollTo(0, saved);
+  update();
+})();
+</script>
