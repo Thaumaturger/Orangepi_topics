@@ -1,0 +1,34 @@
+[cap31] start 11:05:14 UTC
+== node1 c31q8_front_1203_1105.log
+# mem: used=722M cache=579M avail=30959M swap_used=0M 
+# exit=0 end: 2026-12-03T11:10:53+00:00
+[load] layers [0, 31) of 60  261.7 s  rss 8968 MiB  rssfile 6 MiB  avail before 30957 / after 21984 MiB  reserve 1024 MiB
+[result] L   1024  max users  85
+[result] L   4096  max users  67
+[result] L   8192  max users  52
+[result] L  32768  max users  22
+== node2 c31q8_back_1203_1105.log
+# mem: used=684M cache=509M avail=30997M swap_used=0M 
+# exit=0 end: 2026-12-03T11:10:41+00:00
+[load] layers [31, 60) of 60  247.6 s  rss 8454 MiB  rssfile 6 MiB  avail before 30996 / after 22509 MiB  reserve 1024 MiB
+[result] L   1024  max users  93
+[result] L   4096  max users  72
+[result] L   8192  max users  56
+[result] L  32768  max users  23
+== node1 c31f16_front_1203_1111.log
+# mem: used=717M cache=588M avail=30964M swap_used=0M 
+# exit=0 end: 2026-12-03T11:16:14+00:00
+[load] layers [0, 31) of 60  260.0 s  rss 8968 MiB  rssfile 6 MiB  avail before 30963 / after 21980 MiB  reserve 1024 MiB
+[result] L   1024  max users  45
+[result] L   4096  max users  35
+[result] L   8192  max users  27
+[result] L  32768  max users  12
+== node2 c31f16_back_1203_1111.log
+# mem: used=707M cache=526M avail=30974M swap_used=0M 
+# exit=0 end: 2026-12-03T11:16:05+00:00
+[load] layers [31, 60) of 60  246.8 s  rss 8454 MiB  rssfile 6 MiB  avail before 30974 / after 22510 MiB  reserve 1024 MiB
+[result] L   1024  max users  50
+[result] L   4096  max users  38
+[result] L   8192  max users  29
+[result] L  32768  max users  12
+[cap31] all done 11:16:08 UTC

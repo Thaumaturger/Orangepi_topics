@@ -1,0 +1,15 @@
+[pp] === ls31pp: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 4096 --kv-type q8_0 --prefix 4000 --distinct --configs 32x2,48x3,64x4 (06:29:16 UTC)
+ls31pp_first_1203_0629.log
+# start: 2026-12-03T06:29:29+00:00
+# exit=0 end: 2026-12-03T11:04:11+00:00
+[ctx] n_ctx 262144, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 28823 MiB
+[verify] rows 61  top1 agree 59/61  worst max_abs 1.912e+00  -> FAIL
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 75.39 s  -> 13.58 t/s total, 0.424 t/s per seq  | busy A 98%  B 98%  | prefix 4000 tok own (32 new seq) 7634.4 s | prefill 125.8 s | seq0 vs ref 0/0
+[config 48x3] R 48  M 3  per-mb 16  gen 32 tok/seq  time 112.05 s  -> 13.71 t/s total, 0.286 t/s per seq  | busy A 98%  B 99%  | prefix 4000 tok own (16 new seq) 3827.8 s | prefill 188.7 s | seq0 vs ref 0/0
+[config 64x4] R 64  M 4  per-mb 16  gen 32 tok/seq  time 149.22 s  -> 13.72 t/s total, 0.214 t/s per seq  | busy A 99%  B 99%  | prefix 4000 tok own (16 new seq) 3831.8 s | prefill 251.5 s | seq0 vs ref 0/0
+min avail MiB 1617 tmax 79000
+ls31pp_last_1203_0629.log
+# start: 2026-12-03T06:29:27+00:00
+# exit=143 end: 2026-12-03T11:04:27+00:00
+min avail MiB 3341 tmax 79000
+[pp] ls31pp done (11:04:24 UTC)

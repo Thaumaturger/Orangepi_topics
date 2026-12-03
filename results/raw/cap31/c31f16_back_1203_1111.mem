@@ -1,0 +1,20 @@
+11:11:13 swap_kb=0 avail_kb=31169956 psi_full10=0.00 cpu=00:00:00 hi=0 tmax=47000
+11:11:29 swap_kb=0 avail_kb=30819056 psi_full10=0.00 cpu=00:00:00 hi=0 tmax=43000
+11:11:50 swap_kb=0 avail_kb=30238396 psi_full10=0.00 cpu=00:00:01 hi=0 tmax=42000
+11:12:06 swap_kb=0 avail_kb=29726104 psi_full10=0.00 cpu=00:00:01 hi=0 tmax=42000
+11:12:21 swap_kb=0 avail_kb=29213624 psi_full10=0.00 cpu=00:00:02 hi=0 tmax=42000
+11:12:36 swap_kb=0 avail_kb=28630656 psi_full10=0.00 cpu=00:00:02 hi=0 tmax=42000
+11:12:51 swap_kb=0 avail_kb=28108276 psi_full10=0.00 cpu=00:00:02 hi=0 tmax=42000
+11:13:07 swap_kb=0 avail_kb=27530252 psi_full10=0.00 cpu=00:00:02 hi=0 tmax=42000
+11:13:22 swap_kb=0 avail_kb=27016676 psi_full10=0.00 cpu=00:00:03 hi=0 tmax=41000
+11:13:37 swap_kb=0 avail_kb=26509500 psi_full10=0.00 cpu=00:00:03 hi=0 tmax=42000
+11:13:53 swap_kb=0 avail_kb=25930864 psi_full10=0.00 cpu=00:00:03 hi=0 tmax=41000
+11:14:08 swap_kb=0 avail_kb=25414612 psi_full10=0.00 cpu=00:00:04 hi=0 tmax=41000
+11:14:23 swap_kb=0 avail_kb=24875800 psi_full10=0.00 cpu=00:00:04 hi=0 tmax=41000
+11:14:38 swap_kb=0 avail_kb=24350812 psi_full10=0.00 cpu=00:00:04 hi=0 tmax=41000
+11:14:54 swap_kb=0 avail_kb=23806980 psi_full10=0.00 cpu=00:00:05 hi=0 tmax=41000
+11:15:09 swap_kb=0 avail_kb=23299096 psi_full10=0.00 cpu=00:00:05 hi=0 tmax=41000
+11:15:24 swap_kb=0 avail_kb=12524100 psi_full10=0.00 cpu=00:00:28 hi=0 tmax=59000
+11:15:40 swap_kb=0 avail_kb=16079620 psi_full10=0.00 cpu=00:01:36 hi=0 tmax=59000
+11:15:55 swap_kb=0 avail_kb=5473900 psi_full10=0.00 cpu=00:02:36 hi=0 tmax=49000
+11:16:10 target exited
