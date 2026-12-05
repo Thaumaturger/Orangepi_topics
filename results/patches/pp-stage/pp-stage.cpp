@@ -20,6 +20,9 @@
 //             KV cells, like separate conversations). Sequences are filled incrementally: with configs in
 //             ascending R, a config only fills the sequences the previous one did not have, and the previous
 //             config's prompt and generation are removed with llama_memory_seq_rm(-1, N, -1)
+// --serve   : (first stage) instead of --configs, users arrive over time and are scheduled continuously:
+//             every batch holds one decode token for each ready user of one group plus a chunk of new users'
+//             prompts (chunked prefill); see serve_main for the options (--trace --policies --warm ...)
 //
 // The first stage runs layers [0, S) and sends the hidden state (fp32, n_tokens x n_embd) plus per-row
 // (pos, seq_id, output) to the last stage, which runs layers [S, N) + lm head and returns either logits rows
@@ -62,6 +65,7 @@ enum pp_msg_type : uint32_t {
     PP_SHUTDOWN = 4, // close and exit the server
     PP_SEQCP    = 5, // copy sequence 0 to sequences 1..n_tokens-1 (shared prefix), no payload
     PP_SEQRM    = 6, // remove every sequence's cells at positions >= n_tokens, no payload (n_rows -1 on failure)
+    PP_SEQFREE  = 7, // remove all cells of sequence n_tokens (a user left, --serve), no payload, reply n_rows 0
 };
 
 #pragma pack(push, 1)
@@ -155,6 +159,12 @@ struct opts_t {
     bool kv_unified = true;
     bool mmap = false;
     bool verify = true;
+    // --serve: users arrive over time (continuous batching, chunked prefill); see serve_main
+    bool serve = false;
+    std::string trace, events, policies = "mix48";
+    int warm = 0, warm_prefix = 0, groups = 3, inflight = 0;
+    bool warm_shared = false;
+    double duration = 0.0;
 };
 
 static llama_model * load_stage(const opts_t & o, int a, int b, const char * name) {
@@ -258,6 +268,12 @@ static int run_last(const opts_t & o) {
             if (rq.type == PP_SEQRM) {
                 const bool ok = llama_memory_seq_rm(llama_get_memory(c), -1, rq.n_tokens, -1);
                 pp_rsp rs = { PP_MAGIC, ok ? 0 : -1, 0, 0.0f, { 0.0f, 0.0f, 0.0f } };
+                send_all(fd, &rs, sizeof(rs));
+                continue;
+            }
+            if (rq.type == PP_SEQFREE) {
+                if (!llama_memory_seq_rm(llama_get_memory(c), rq.n_tokens, -1, -1)) fprintf(stderr, "seq_free %d failed\n", rq.n_tokens);
+                pp_rsp rs = { PP_MAGIC, 0, 0, 0.0f, { 0.0f, 0.0f, 0.0f } };
                 send_all(fd, &rs, sizeof(rs));
                 continue;
             }
@@ -417,6 +433,14 @@ struct first_t {
         if (!send_all(fd, &rq, sizeof(rq)) || !recv_all(fd, &rs, sizeof(rs))) die("seq_cp failed");
     }
 
+    // both stages: remove all cells of sequence s (blocking; nothing may be in flight)
+    void seq_free(int s) {
+        llama_memory_seq_rm(llama_get_memory(c), s, -1, -1);
+        pp_req rq = { PP_MAGIC, PP_SEQFREE, s, n_embd, 0 };
+        pp_rsp rs;
+        if (!send_all(fd, &rq, sizeof(rq)) || !recv_all(fd, &rs, sizeof(rs))) die("seq_free failed");
+    }
+
     // both stages: remove every sequence's cells at positions >= p0
     void seq_rm(int p0) {
         if (!llama_memory_seq_rm(llama_get_memory(c), -1, p0, -1)) die("seq_rm (first) failed");
@@ -557,6 +581,376 @@ static void config_pass(first_t & F, const ref_t & r, int R, int M) {
     fflush(stdout);
 }
 
+// ------------------------------------------------------------------ serve mode (first stage): users arrive over time
+//
+// --serve --trace file.csv   one line per user: t_arrive_s,prompt_len,gen_len (prompt_len 0: the reference prompt,
+//                            whose generated tokens are compared with the reference)
+//         --policies stw,mix16,mix48,...   run the trace once per policy, in one model load:
+//             stw   : while a user's prompt is not fully sent, batches hold only prompt chunks of 512 (decode
+//                     pauses; the behaviour of --configs and of a server without chunked prefill)
+//             mix<C>: every batch holds the ready decode users of one group plus up to C prompt tokens, rounded so
+//                     that the batch is a multiple of 16 rows (6.23); with no decode user anywhere, chunks of 512
+//         --groups M     decode users are split into M groups (one batch each, like micro-batches; default 3)
+//         --inflight D   batches in flight (default M)
+//         --warm N --warm-prefix P [--warm-shared]   N users already sit with a P-token context and keep
+//                        decoding for the whole run (seats 0..N-1); --warm-shared copies one prefix, otherwise
+//                        every user gets its own. Between policies the warm users are cut back to P tokens
+//         --duration S   stop a run after S seconds (default: when every trace user has finished)
+//         --events PFX   write every event to PFX_<policy>.csv (t,kind,uid,seat,pos; uid -1 = warm user)
+// Users take the lowest free seat (= sequence id) first come first served; a user that has generated gen_len
+// tokens leaves and its seat is freed on every stage (PP_SEQFREE, queued behind the batches in flight).
+
+struct arrival_t { double t; int plen; int glen; };
+
+static std::vector<arrival_t> load_trace(const std::string & path) {
+    std::vector<arrival_t> v;
+    std::ifstream f(path);
+    if (!f) die("cannot read --trace file");
+    std::string line;
+    while (std::getline(f, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        arrival_t a;
+        if (sscanf(line.c_str(), "%lf,%d,%d", &a.t, &a.plen, &a.glen) == 3 && a.glen > 0) v.push_back(a);
+    }
+    std::stable_sort(v.begin(), v.end(), [](const arrival_t & x, const arrival_t & y) { return x.t < y.t; });
+    return v;
+}
+
+struct policy_t { std::string name; bool stw = false; int chunk = 0; };
+
+static std::vector<policy_t> parse_policies(const std::string & s) {
+    std::vector<policy_t> v;
+    std::stringstream ss(s);
+    std::string it;
+    while (std::getline(ss, it, ',')) {
+        policy_t p;
+        p.name = it;
+        if (it == "stw") p.stw = true;
+        else if (it.rfind("mix", 0) == 0 && std::atoi(it.c_str() + 3) > 0) p.chunk = std::min(512, std::atoi(it.c_str() + 3));
+        else die("--policies: use stw or mix<C>");
+        v.push_back(p);
+    }
+    if (v.empty()) die("--policies is empty");
+    return v;
+}
+
+enum { U_QUEUED, U_PREFILL, U_WAITFIRST, U_DECODE, U_DONE };
+
+struct user_t {
+    int uid = -1;                      // trace line, -1 for warm users
+    int seat = -1, group = 0, state = U_QUEUED;
+    int plen = 0, glen = 0, sent = 0;  // prompt length, tokens to generate, prompt tokens sent
+    int pos = 0, ngen = 0;             // position of the next decode token, tokens generated
+    llama_token next = 0;              // next token to feed
+    bool inflight = false, ref = false;
+    double t_arr = 0.0, t_first = -1.0, t_fin = -1.0;
+    std::vector<llama_token> gen;
+    std::vector<double> t_tok;         // time of every generated token (the first one included)
+};
+
+struct flight_t { bool ctrl = false; std::vector<int> out; int n_dec = 0, n_pre = 0; };
+
+static llama_token prompt_tok(const ref_t & r, const user_t & u, int p) {
+    const int n = (int) r.prompt.size();
+    return u.ref ? r.prompt[p] : r.prompt[(p + 7 * u.uid + 3) % n];
+}
+
+static std::string stat5(std::vector<double> v) {
+    if (v.empty()) return "n 0";
+    std::sort(v.begin(), v.end());
+    double sum = 0.0;
+    for (double x : v) sum += x;
+    auto q = [&](double f) { return v[std::min(v.size() - 1, (size_t) std::floor(f * (v.size() - 1) + 0.5))]; };
+    char buf[160];
+    snprintf(buf, sizeof(buf), "n %zu mean %.2f p50 %.2f p90 %.2f p99 %.2f max %.2f", v.size(), sum / v.size(), q(0.5), q(0.9), q(0.99), v.back());
+    return buf;
+}
+
+// N warm users with a P-token prefix each (or one copied prefix), two chunks in flight
+static void serve_warm(first_t & F, const ref_t & r) {
+    const int N = F.o.warm, P = F.o.warm_prefix, n = (int) r.prompt.size();
+    const double t0 = now_s();
+    int inflight = 0;
+    for (int s = 0; s < (F.o.warm_shared ? 1 : N); ++s) {
+        for (int p0 = 0; p0 < P; p0 += 512) {
+            const int len = std::min(512, P - p0);
+            std::vector<llama_token> tk(len);
+            std::vector<pp_row> meta(len);
+            for (int i = 0; i < len; ++i) { tk[i] = r.prompt[(p0 + i + 7 * s) % n]; meta[i] = { p0 + i, s, 0 }; }
+            F.send_batch(tk, meta, false);
+            if (++inflight == 2) { F.recv_reply(false); --inflight; }
+        }
+    }
+    while (inflight-- > 0) F.recv_reply(false);
+    if (F.o.warm_shared) F.seq_cp(N);
+    printf("[serve] warm-up: %d users x %d tok (%s) %.1f s, rss %ld MiB\n", N, P, F.o.warm_shared ? "shared" : "own", now_s() - t0, rss_mib());
+    fflush(stdout);
+}
+
+static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t> & arr, const policy_t & pol) {
+    const opts_t & o = F.o;
+    const int N = o.warm, M = o.groups, D = o.inflight > 0 ? o.inflight : o.groups;
+    const int n_ref = (int) r.prompt.size(), n_arr = (int) arr.size();
+
+    std::vector<user_t> us;
+    std::vector<int> seat_user(o.n_seq, -1);
+    for (int s = 0; s < N; ++s) {
+        user_t u;
+        u.seat = s; u.group = s % M; u.state = U_DECODE; u.pos = o.warm_prefix; u.next = r.prompt[s % n_ref];
+        us.push_back(u);
+        seat_user[s] = s;
+    }
+
+    FILE * ev = nullptr;
+    if (!o.events.empty()) {
+        const std::string path = o.events + "_" + pol.name + ".csv";
+        ev = fopen(path.c_str(), "w");
+        if (!ev) die("cannot write --events file");
+        fprintf(ev, "t,kind,uid,seat,pos\n");
+    }
+    auto event = [&](double t, const char * k, const user_t & u, int pos) {
+        if (ev) fprintf(ev, "%.4f,%s,%d,%d,%d\n", t, k, u.uid, u.seat, pos);
+    };
+
+    std::deque<flight_t> fl;
+    int n_bat = 0, next_arr = 0, next_group = 0, n_done = 0;
+    long n_tok_gen = 0, n_tok_pre = 0;
+    bool stop = false;
+    double t_print = 60.0, t_last = 0.0;
+    std::vector<llama_token> tk;
+    std::vector<pp_row> meta;
+
+    // a trace user that has generated gen_len tokens leaves: free its seat everywhere without waiting
+    auto finish = [&](int ui, double t) {
+        user_t & u = us[ui];
+        u.state = U_DONE; u.t_fin = t;
+        event(t, "fin", u, u.pos);
+        if (u.uid < 0) return;
+        n_done++;
+        llama_memory_seq_rm(llama_get_memory(F.c), u.seat, -1, -1);
+        pp_req rq = { PP_MAGIC, PP_SEQFREE, u.seat, F.n_embd, 0 };
+        if (!send_all(F.fd, &rq, sizeof(rq))) die("send failed");
+        flight_t f;
+        f.ctrl = true;
+        fl.push_back(f);
+        seat_user[u.seat] = -1;
+    };
+
+    printf("[serve %s] start: %d warm users, %d trace users, groups %d, in flight %d\n", pol.name.c_str(), N, n_arr, M, D);
+    fflush(stdout);
+    F.clear_busy();
+    const double t0 = now_s();
+
+    while (true) {
+        const double t = now_s() - t0;
+
+        // arrivals (time stamped with the trace time, not when they are noticed)
+        while (next_arr < n_arr && arr[next_arr].t <= t) {
+            user_t u;
+            u.uid = next_arr; u.plen = arr[next_arr].plen; u.glen = arr[next_arr].glen; u.t_arr = arr[next_arr].t;
+            if (u.plen <= 0) { u.ref = true; u.plen = n_ref; }
+            if (u.plen + u.glen > o.n_ctx_seq) die("trace user longer than --ctx-seq");
+            us.push_back(u);
+            event(u.t_arr, "arr", us.back(), 0);
+            next_arr++;
+        }
+        // admission: lowest free seat, first come first served; join the group with the fewest active users
+        for (size_t i = 0; i < us.size(); ++i) {
+            if (us[i].state != U_QUEUED) continue;
+            int seat = -1;
+            for (int s = 0; s < o.n_seq && seat < 0; ++s) if (seat_user[s] < 0) seat = s;
+            if (seat < 0) break;
+            std::vector<int> cnt(M, 0);
+            for (const user_t & v : us) if (v.state != U_QUEUED && v.state != U_DONE) cnt[v.group]++;
+            user_t & u = us[i];
+            u.seat = seat; u.group = (int) (std::min_element(cnt.begin(), cnt.end()) - cnt.begin()); u.state = U_PREFILL;
+            seat_user[seat] = (int) i;
+            event(t, "adm", u, 0);
+        }
+
+        if (!stop && ((n_arr > 0 && n_done == n_arr) || (o.duration > 0.0 && t > o.duration))) stop = true;
+
+        // fill the pipeline
+        while (!stop && n_bat < D) {
+            tk.clear(); meta.clear();
+            flight_t f;
+            bool any_pre = false, any_dec = false;
+            for (const user_t & u : us) { any_pre |= u.state == U_PREFILL; any_dec |= u.state == U_DECODE; }
+            int budget = 0; // prompt tokens in this batch
+            if (pol.stw && any_pre) {
+                budget = 512;
+            } else {
+                for (int k = 0; k < M && f.n_dec == 0; ++k) {
+                    const int g = (next_group + k) % M;
+                    for (size_t i = 0; i < us.size() && f.n_dec < 512; ++i) {
+                        user_t & u = us[i];
+                        if (u.state != U_DECODE || u.inflight || u.group != g) continue;
+                        tk.push_back(u.next);
+                        meta.push_back({ u.pos, u.seat, 1 });
+                        f.out.push_back((int) i);
+                        u.inflight = true;
+                        f.n_dec++;
+                    }
+                    if (f.n_dec > 0) next_group = (g + 1) % M;
+                }
+                if (any_pre && !pol.stw) {
+                    budget = any_dec ? pol.chunk : 512;
+                    if (f.n_dec > 0) budget = (f.n_dec + budget + 15) / 16 * 16 - f.n_dec;
+                    budget = std::min(budget, 512 - f.n_dec);
+                }
+            }
+            for (size_t i = 0; i < us.size() && budget > 0; ++i) {
+                user_t & u = us[i];
+                if (u.state != U_PREFILL) continue;
+                const int k = std::min(budget, u.plen - u.sent);
+                for (int j = 0; j < k; ++j) {
+                    const int p = u.sent + j;
+                    const bool last = p == u.plen - 1;
+                    tk.push_back(prompt_tok(r, u, p));
+                    meta.push_back({ p, u.seat, last ? 1 : 0 });
+                    if (last) f.out.push_back((int) i);
+                }
+                u.sent += k; budget -= k; f.n_pre += k;
+                if (u.sent == u.plen) u.state = U_WAITFIRST;
+            }
+            if (tk.empty()) break;
+            F.send_batch(tk, meta, false);
+            n_tok_pre += f.n_pre;
+            fl.push_back(f);
+            n_bat++;
+        }
+
+        if (fl.empty()) {
+            if (stop) break;
+            if (next_arr < n_arr) {
+                const double dt = arr[next_arr].t - (now_s() - t0);
+                if (dt > 0) usleep((useconds_t) (std::min(dt, 1.0) * 1e6));
+                continue;
+            }
+            if (o.duration > 0.0) { usleep(100000); continue; }
+            break; // nothing left to do
+        }
+
+        // oldest reply
+        flight_t f = std::move(fl.front());
+        fl.pop_front();
+        F.recv_reply(false);
+        const double tr = now_s() - t0;
+        t_last = tr;
+        if (f.ctrl) continue;
+        n_bat--;
+        if (F.toks.size() != f.out.size()) die("reply rows do not match the batch");
+        for (size_t j = 0; j < f.out.size(); ++j) {
+            const int ui = f.out[j];
+            user_t & u = us[ui];
+            const llama_token tok = F.toks[j];
+            u.gen.push_back(tok); u.t_tok.push_back(tr); u.next = tok; u.ngen++;
+            n_tok_gen++;
+            if (u.state == U_WAITFIRST) {
+                u.state = U_DECODE; u.pos = u.plen; u.t_first = tr;
+                event(tr, "first", u, u.pos);
+            } else {
+                u.inflight = false; u.pos++;
+                event(tr, "tok", u, u.pos);
+            }
+            if (u.uid >= 0 && u.ngen >= u.glen) finish(ui, tr);
+            else if (u.uid < 0 && u.pos + 1 >= o.n_ctx_seq) finish(ui, tr); // warm user out of context: stops decoding
+        }
+
+        if (tr > t_print) {
+            t_print += 60.0;
+            int c[5] = { 0, 0, 0, 0, 0 };
+            for (const user_t & u : us) c[u.state]++;
+            printf("[serve %s] t %.0f s  queued %d  prefill %d  decode %d  done %d/%d  gen %ld tok  prompt %ld tok  rss %ld MiB\n",
+                   pol.name.c_str(), tr, c[U_QUEUED], c[U_PREFILL] + c[U_WAITFIRST], c[U_DECODE], n_done, n_arr, n_tok_gen, n_tok_pre, rss_mib());
+            fflush(stdout);
+            if (ev) fflush(ev); // keep the events on disk if the run is cut off
+        }
+    }
+
+    // users still holding a seat (time limit): free them now that nothing is in flight
+    for (const user_t & u : us) {
+        if (u.uid >= 0 && u.seat >= 0 && u.state != U_DONE && u.state != U_QUEUED) F.seq_free(u.seat);
+    }
+    if (ev) fclose(ev);
+
+    // summary
+    const double T = t_last;
+    double w0 = -1.0, w1 = -1.0; // window: first arrival .. last first token of the trace users
+    for (const user_t & u : us) {
+        if (u.uid < 0) continue;
+        if (w0 < 0.0 || u.t_arr < w0) w0 = u.t_arr;
+        w1 = std::max(w1, u.t_first >= 0.0 ? u.t_first : T);
+    }
+    std::vector<double> iv_pre, iv_win, iv_post, ttft, tbt;
+    long warm_win_tok = 0;
+    for (const user_t & u : us) {
+        if (u.uid < 0) {
+            for (size_t k = 0; k < u.t_tok.size(); ++k) {
+                const double te = u.t_tok[k];
+                if (w0 >= 0.0 && te >= w0 && te <= w1) warm_win_tok++;
+                if (k == 0) continue;
+                const double d = te - u.t_tok[k - 1];
+                if (w0 < 0.0 || te < w0) iv_pre.push_back(d); else if (te <= w1) iv_win.push_back(d); else iv_post.push_back(d);
+            }
+        } else {
+            if (u.t_first >= 0.0) ttft.push_back(u.t_first - u.t_arr);
+            for (size_t k = 1; k < u.t_tok.size(); ++k) tbt.push_back(u.t_tok[k] - u.t_tok[k - 1]);
+        }
+    }
+    std::string mids;
+    for (int k = 0; k < 3; ++k) {
+        if (F.busy_m[k] > 0.0) { char buf[32]; snprintf(buf, sizeof(buf), "  M%d %.0f%%", k + 1, 100.0 * F.busy_m[k] / T); mids += buf; }
+    }
+    printf("[serve %s] run %.1f s | generated %ld tok, %.2f t/s | prompt %ld tok | users done %d/%d | busy A %.0f%%%s  B %.0f%%\n",
+           pol.name.c_str(), T, n_tok_gen, n_tok_gen / std::max(T, 1e-9), n_tok_pre, n_done, n_arr,
+           100.0 * F.busy_a / T, mids.c_str(), 100.0 * F.busy_b / T);
+    if (N > 0) {
+        printf("[serve %s] warm interval s, before window: %s\n", pol.name.c_str(), stat5(iv_pre).c_str());
+        printf("[serve %s] warm interval s, window %.1f-%.1f s: %s | %.1f tok per warm user, %.2f t/s warm total\n",
+               pol.name.c_str(), w0, w1, stat5(iv_win).c_str(), (double) warm_win_tok / N, w1 > w0 ? warm_win_tok / (w1 - w0) : 0.0);
+        printf("[serve %s] warm interval s, after window:  %s\n", pol.name.c_str(), stat5(iv_post).c_str());
+    }
+    printf("[serve %s] first-token wait s: %s\n", pol.name.c_str(), stat5(ttft).c_str());
+    printf("[serve %s] new users' token interval s: %s\n", pol.name.c_str(), stat5(tbt).c_str());
+    for (const user_t & u : us) {
+        if (u.uid < 0) continue;
+        std::string refs;
+        if (u.ref) {
+            const int n_cmp = std::min<int>((int) u.gen.size(), (int) r.gen.size());
+            int agree = 0;
+            for (int i = 0; i < n_cmp; ++i) agree += u.gen[i] == r.gen[i];
+            char buf[48]; snprintf(buf, sizeof(buf), "  ref agree %d/%d", agree, n_cmp); refs = buf;
+        }
+        const double mean_tbt = u.t_tok.size() > 1 ? (u.t_tok.back() - u.t_tok.front()) / (u.t_tok.size() - 1) : 0.0;
+        printf("[serve %s user %d] arrive %.1f  prompt %d  wait %.1f s  gen %d/%d  done %.1f  mean interval %.2f s%s\n",
+               pol.name.c_str(), u.uid, u.t_arr, u.plen, u.t_first >= 0.0 ? u.t_first - u.t_arr : -1.0, u.ngen, u.glen,
+               u.t_fin, mean_tbt, refs.c_str());
+    }
+    fflush(stdout);
+}
+
+static void serve_main(first_t & F, const ref_t & r) {
+    const opts_t & o = F.o;
+    std::vector<arrival_t> arr;
+    if (!o.trace.empty()) arr = load_trace(o.trace);
+    if (arr.empty() && o.duration <= 0.0) die("--serve needs a --trace with users or a --duration");
+    if (o.groups < 1) die("--groups must be >= 1");
+    if (o.warm > o.n_seq) die("--warm is larger than --n-seq");
+    if (o.warm > 0 && o.warm_prefix + 16 > o.n_ctx_seq) die("--warm-prefix leaves no room in --ctx-seq");
+    const std::vector<policy_t> pols = parse_policies(o.policies);
+    printf("[serve] trace %s: %zu users; warm %d x %d tok (%s); groups %d; policies %s\n", o.trace.c_str(), arr.size(),
+           o.warm, o.warm_prefix, o.warm_shared ? "shared" : "own", o.groups, o.policies.c_str());
+    fflush(stdout);
+    F.reset();
+    F.filled = 0;
+    if (o.warm > 0) serve_warm(F, r);
+    for (size_t i = 0; i < pols.size(); ++i) {
+        if (i > 0) { if (o.warm > 0) F.seq_rm(o.warm_prefix); else F.reset(); }
+        serve_run(F, r, arr, pols[i]);
+    }
+}
+
 // ------------------------------------------------------------------ middle stage (server and client)
 
 // payload size of a reply: argmax tokens or logits rows of the output rows; control replies have none
@@ -627,11 +1021,12 @@ static int run_mid(const opts_t & o) {
         pp_req rq;
         while (recv_all(pfd, &rq, sizeof(rq))) {
             if (rq.magic != PP_MAGIC) { fprintf(stderr, "bad magic\n"); break; }
-            if (rq.type == PP_RESET || rq.type == PP_SEQCP || rq.type == PP_SEQRM) {
+            if (rq.type == PP_RESET || rq.type == PP_SEQCP || rq.type == PP_SEQRM || rq.type == PP_SEQFREE) {
                 llama_memory_t mem = llama_get_memory(c);
                 if (rq.type == PP_RESET) llama_memory_clear(mem, true);
                 if (rq.type == PP_SEQCP) for (int sq = 1; sq < rq.n_tokens; ++sq) llama_memory_seq_cp(mem, 0, sq, -1, -1);
                 if (rq.type == PP_SEQRM && !llama_memory_seq_rm(mem, -1, rq.n_tokens, -1)) die("seq_rm (mid) failed");
+                if (rq.type == PP_SEQFREE) llama_memory_seq_rm(mem, rq.n_tokens, -1, -1);
                 push_t(0.0f);
                 if (!send_all(nfd, &rq, sizeof(rq))) break;
                 continue;
@@ -699,7 +1094,8 @@ static int run_first(const opts_t & o) {
 
     if (o.verify) verify_pass(F, r);
 
-    std::stringstream ss(o.configs);
+    if (o.serve) serve_main(F, r);
+    std::stringstream ss(o.serve ? std::string() : o.configs);
     std::string item;
     while (std::getline(ss, item, ',')) {
         int R = 0, M = 0;
@@ -741,6 +1137,16 @@ int main(int argc, char ** argv) {
         else if (a == "--kv-type")   o.kv_type   = next();
         else if (a == "--no-kvu")    o.kv_unified = false;
         else if (a == "--mmap")      o.mmap      = true;
+        else if (a == "--serve")     o.serve     = true;
+        else if (a == "--trace")     o.trace     = next();
+        else if (a == "--events")    o.events    = next();
+        else if (a == "--policies")  o.policies  = next();
+        else if (a == "--warm")      o.warm      = std::atoi(next().c_str());
+        else if (a == "--warm-prefix") o.warm_prefix = std::atoi(next().c_str());
+        else if (a == "--warm-shared") o.warm_shared = true;
+        else if (a == "--groups")    o.groups    = std::atoi(next().c_str());
+        else if (a == "--inflight")  o.inflight  = std::atoi(next().c_str());
+        else if (a == "--duration")  o.duration  = std::atof(next().c_str());
         else { fprintf(stderr, "unknown argument: %s\n", a.c_str()); return 1; }
     }
     if (o.model.empty()) die("-m model.gguf is required");

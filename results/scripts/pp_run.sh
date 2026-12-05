@@ -25,6 +25,6 @@ sleep 30
 for i in $(seq 1 $((TMO / 20 + 60))); do busy node1 ${NAME}_first || break; sleep 20; done
 $SSH node2 'p=$(pgrep -x llama-pp-stage); [ -n "$p" ] && kill $p'
 sleep 5
-$SSH node1 "cd ~/llama.cpp/results; f=\$(ls -t ${NAME}_first_*.log | head -1); echo \$f; grep -E '^# (start|exit)|killed' \$f; grep -E '^\[(ctx|verify)\]|^\[config' \${f%.log}.out; m=\${f%.log}.mem; echo \"min avail MiB \$(grep -o 'avail_kb=[0-9]*' \$m | cut -d= -f2 | sort -n | head -1 | awk '{print int(\$1/1024)}') tmax \$(grep -o 'tmax=[0-9]*' \$m | cut -d= -f2 | sort -n | tail -1)\""
+$SSH node1 "cd ~/llama.cpp/results; f=\$(ls -t ${NAME}_first_*.log | head -1); echo \$f; grep -E '^# (start|exit)|killed' \$f; grep -E '^\[(ctx|verify)\]|^\[config|^\[serve' \${f%.log}.out; m=\${f%.log}.mem; echo \"min avail MiB \$(grep -o 'avail_kb=[0-9]*' \$m | cut -d= -f2 | sort -n | head -1 | awk '{print int(\$1/1024)}') tmax \$(grep -o 'tmax=[0-9]*' \$m | cut -d= -f2 | sort -n | tail -1)\""
 $SSH node2 "cd ~/llama.cpp/results; f=\$(ls -t ${NAME}_last_*.log | head -1); echo \$f; grep -E '^# (start|exit)|killed' \$f | tail -2; m=\${f%.log}.mem; echo \"min avail MiB \$(grep -o 'avail_kb=[0-9]*' \$m | cut -d= -f2 | sort -n | head -1 | awk '{print int(\$1/1024)}') tmax \$(grep -o 'tmax=[0-9]*' \$m | cut -d= -f2 | sort -n | tail -1)\""
 echo "[pp] $NAME done ($(date -u +%T) UTC)"

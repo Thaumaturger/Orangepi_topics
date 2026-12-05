@@ -1,0 +1,4 @@
+# t_arrive_s,prompt_len,gen_len
+0.0,0,32
+5.0,4000,8
+200.0,0,32

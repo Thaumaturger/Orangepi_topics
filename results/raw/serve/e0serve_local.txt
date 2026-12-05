@@ -1,0 +1,35 @@
+[pp] === e0serve: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 4 --ctx-seq 4608 --serve --trace results/traces/e0_mixed.csv --policies stw,mix48 --groups 2 --events results/e0serve_ev (15:38:59 UTC)
+e0serve_first_1203_1539.log
+# start: 2026-12-03T15:39:12+00:00
+# exit=0 end: 2026-12-03T15:53:38+00:00
+[ctx] n_ctx 18432, n_batch 8192, n_seq_max 4, kv_unified 1, swa_full 0, kv f16, load dio, rss 12306 MiB
+[verify] rows 61  top1 agree 61/61  worst max_abs 0.000e+00  -> PASS
+[serve] trace results/traces/e0_mixed.csv: 3 users; warm 0 x 0 tok (own); groups 2; policies stw,mix48
+[serve stw] start: 0 warm users, 3 trace users, groups 2, in flight 2
+[serve stw] t 67 s  queued 0  prefill 1  decode 1  done 0/3  gen 7 tok  prompt 1565 tok  rss 12555 MiB
+[serve stw] t 145 s  queued 0  prefill 1  decode 1  done 0/3  gen 7 tok  prompt 3101 tok  rss 12555 MiB
+[serve stw] t 199 s  queued 0  prefill 1  decode 1  done 0/3  gen 7 tok  prompt 4029 tok  rss 12555 MiB
+[serve stw] t 240 s  queued 0  prefill 0  decode 2  done 1/3  gen 61 tok  prompt 4058 tok  rss 12555 MiB
+[serve stw] run 245.2 s | generated 72 tok, 0.29 t/s | prompt 4058 tok | users done 3/3 | busy A 85%  B 78%
+[serve stw] first-token wait s: n 3 mean 80.97 p50 23.95 p90 216.76 p99 216.76 max 216.76
+[serve stw] new users' token interval s: n 69 mean 3.89 p50 0.75 p90 0.75 p99 2.54 max 217.86
+[serve stw user 0] arrive 0.0  prompt 29  wait 2.2 s  gen 32/32  done 241.9  mean interval 7.73 s  ref agree 32/32
+[serve stw user 1] arrive 5.0  prompt 4000  wait 216.8 s  gen 8/8  done 228.8  mean interval 1.00 s
+[serve stw user 2] arrive 200.0  prompt 29  wait 23.9 s  gen 32/32  done 245.2  mean interval 0.69 s  ref agree 32/32
+[serve mix48] start: 0 warm users, 3 trace users, groups 2, in flight 2
+[serve mix48] t 62 s  queued 0  prefill 1  decode 1  done 0/3  gen 18 tok  prompt 1313 tok  rss 12555 MiB
+[serve mix48] t 122 s  queued 0  prefill 1  decode 1  done 0/3  gen 28 tok  prompt 2360 tok  rss 12555 MiB
+[serve mix48] t 207 s  queued 0  prefill 2  decode 0  done 1/3  gen 32 tok  prompt 3828 tok  rss 12555 MiB
+[serve mix48] t 247 s  queued 0  prefill 0  decode 2  done 1/3  gen 34 tok  prompt 4058 tok  rss 12555 MiB
+[serve mix48] run 262.3 s | generated 72 tok, 0.27 t/s | prompt 4058 tok | users done 3/3 | busy A 81%  B 75%
+[serve mix48] first-token wait s: n 3 mean 97.03 p50 46.95 p90 241.95 p99 241.95 max 241.95
+[serve mix48] new users' token interval s: n 69 mean 2.42 p50 0.54 p90 6.45 p99 7.11 max 7.23
+[serve mix48 user 0] arrive 0.0  prompt 29  wait 2.2 s  gen 32/32  done 150.4  mean interval 4.78 s  ref agree 32/32
+[serve mix48 user 1] arrive 5.0  prompt 4000  wait 241.9 s  gen 8/8  done 250.7  mean interval 0.54 s
+[serve mix48 user 2] arrive 200.0  prompt 29  wait 46.9 s  gen 32/32  done 262.3  mean interval 0.50 s  ref agree 32/32
+min avail MiB 18384 tmax 79000
+e0serve_last_1203_1539.log
+# start: 2026-12-03T15:39:10+00:00
+# exit=143 end: 2026-12-03T15:53:50+00:00
+min avail MiB 19015 tmax 79000
+[pp] e0serve done (15:53:47 UTC)

@@ -1,0 +1,9 @@
+[load] first layers [0, 31)  261.4 s  rss 9040 MiB
+[ctx] n_ctx 239616, n_batch 8192, n_seq_max 52, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 25690 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[serve] trace results/traces/e1_newcomer.csv: 1 users; warm 48 x 4000 tok (shared); groups 3; policies stw,mix16,mix48,mix112,mix240
+[serve] warm-up: 48 users x 4000 tok (shared) 257.6 s, rss 26090 MiB
+[serve stw] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve stw] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 816 tok  prompt 0 tok  rss 26090 MiB
+[serve stw] t 133 s  queued 0  prefill 1  decode 48  done 0/1  gen 848 tok  prompt 1536 tok  rss 26090 MiB
