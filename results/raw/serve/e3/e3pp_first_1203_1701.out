@@ -1,0 +1,14 @@
+[load] first layers [0, 31)  264.0 s  rss 9040 MiB
+[ctx] n_ctx 18432, n_batch 8192, n_seq_max 4, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 10430 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[serve] trace results/traces/e3_single.csv: 1 users; warm 0 x 0 tok (own); groups 2; policies mix48
+[serve mix48] start: 0 warm users, 1 trace users, groups 2, in flight 2
+[serve mix48] t 78 s  queued 0  prefill 1  decode 0  done 0/1  gen 0 tok  prompt 1536 tok  rss 10647 MiB
+[serve mix48] t 138 s  queued 0  prefill 1  decode 0  done 0/1  gen 0 tok  prompt 2560 tok  rss 10647 MiB
+[serve mix48] t 205 s  queued 0  prefill 1  decode 0  done 0/1  gen 0 tok  prompt 3584 tok  rss 10647 MiB
+[serve mix48] t 263 s  queued 0  prefill 0  decode 1  done 0/1  gen 1 tok  prompt 4000 tok  rss 10647 MiB
+[serve mix48] run 279.2 s | generated 32 tok, 0.11 t/s | prompt 4000 tok | users done 1/1 | busy A 84%  B 78%
+[serve mix48] first-token wait s: n 1 mean 257.83 p50 257.83 p90 257.83 p99 257.83 max 257.83
+[serve mix48] new users' token interval s: n 31 mean 0.53 p50 0.53 p90 0.53 p99 0.53 max 0.53
+[serve mix48 user 0] arrive 5.0  prompt 4000  wait 257.8 s  gen 32/32  done 279.2  mean interval 0.53 s

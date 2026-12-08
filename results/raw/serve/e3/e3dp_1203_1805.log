@@ -1,0 +1,10 @@
+# node: node2
+# commit: 330f0189c
+# start: 2026-12-03T18:05:29+00:00
+# governor: performance 
+# mem: used=686M cache=529M avail=30995M swap_used=0M 
+# cmd: OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-batched-bench -m models/gemma-4-31B-it-Q4_0-embq4.gguf -c 8192 -npp 4000 -ntg 32 -npl 1,1 -ctk q8_0 -ctv q8_0 -fa on -lm dio -t 8 > results/e3dp_1203_1805.out
+0.00.894.201 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.894.278 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.902.410 W load: '</s>' is a normal token here, removing it from EOG list
+# exit=0 end: 2026-12-03T17:34:18+00:00

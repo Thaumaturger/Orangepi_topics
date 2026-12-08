@@ -1,0 +1,25 @@
+[load] first layers [0, 31)  260.1 s  rss 9040 MiB
+[ctx] n_ctx 239616, n_batch 8192, n_seq_max 52, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 25690 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[serve] trace results/traces/e1_newcomer.csv: 1 users; warm 48 x 4000 tok (shared); groups 3; policies stw,mix16,mix48,mix112,mix240
+[serve] warm-up: 48 users x 4000 tok (shared) 259.9 s, rss 26092 MiB
+[serve stw] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve stw] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26093 MiB
+[serve stw] t 133 s  queued 0  prefill 1  decode 48  done 0/1  gen 864 tok  prompt 1536 tok  rss 26093 MiB
+[serve stw] t 194 s  queued 0  prefill 1  decode 48  done 0/1  gen 864 tok  prompt 2560 tok  rss 26093 MiB
+[serve stw] t 260 s  queued 0  prefill 1  decode 48  done 0/1  gen 864 tok  prompt 3584 tok  rss 26093 MiB
+[serve stw] t 320 s  queued 0  prefill 0  decode 49  done 0/1  gen 865 tok  prompt 4000 tok  rss 26093 MiB
+[serve stw] t 360 s  queued 0  prefill 0  decode 49  done 0/1  gen 1420 tok  prompt 4000 tok  rss 26093 MiB
+[serve stw] t 420 s  queued 0  prefill 0  decode 49  done 0/1  gen 2236 tok  prompt 4000 tok  rss 26094 MiB
+[serve stw] run 434.4 s | generated 2432 tok, 5.60 t/s | prompt 4000 tok | users done 1/1 | busy A 93%  B 90%
+[serve stw] warm interval s, before window: n 768 mean 3.40 p50 3.40 p90 3.40 p99 3.40 max 3.40
+[serve stw] warm interval s, window 60.0-319.5 s: n 48 mean 23.35 p50 21.55 p90 45.09 p99 45.09 max 45.09 | 1.0 tok per warm user, 0.18 t/s warm total
+[serve stw] warm interval s, after window:  n 1536 mean 10.97 p50 3.59 p90 3.61 p99 259.56 max 259.56
+[serve stw] first-token wait s: n 1 mean 259.54 p50 259.54 p90 259.54 p99 259.54 max 259.54
+[serve stw] new users' token interval s: n 31 mean 3.63 p50 3.59 p90 3.61 p99 4.72 max 4.72
+[serve stw user 0] arrive 60.0  prompt 4000  wait 259.5 s  gen 32/32  done 432.1  mean interval 3.63 s
+[serve mix16] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve mix16] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26094 MiB
+[serve mix16] t 121 s  queued 0  prefill 1  decode 48  done 0/1  gen 1376 tok  prompt 544 tok  rss 26094 MiB
+[serve mix16] t 181 s  queued 0  prefill 1  decode 48  done 0/1  gen 1872 tok  prompt 1040 tok  rss 26094 MiB

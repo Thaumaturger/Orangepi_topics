@@ -1,0 +1,94 @@
+# start: 2026-12-03T18:05:29+00:00
+# exit=0 end: 2026-12-03T17:34:18+00:00
+
+llama_batched_bench: n_kv_max = 8192, n_batch = 2048, n_ubatch = 512, flash_attn = 1, is_pp_shared = 0, is_tg_separate = 0, n_gpu_layers = -1, n_threads = 8, n_threads_batch = 8
+
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |    1 |   4032 |  435.702 |     9.18 |   16.768 |     1.91 |  452.470 |     8.91 |
+|  4000 |     32 |    1 |   4032 |  435.691 |     9.18 |   16.757 |     1.91 |  452.448 |     8.91 |
+
+min avail MiB 12439 tmax 78000
+[e1b] start 05:01:53 UTC
+[e1b] exit 0
+[pp] === e1b: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 52 --ctx-seq 4608 --kv-type q8_0 --serve --trace results/traces/e1_newcomer.csv --warm 48 --warm-prefix 4000 --warm-shared --groups 3 --policies mix48,mix16,mix112,mix240 --no-verify --events results/e1b_ev (05:01:57 UTC)
+e1b_first_1203_1734.log
+# start: 2026-12-03T17:34:41+00:00
+# exit=0 end: 2026-12-03T18:18:37+00:00
+[ctx] n_ctx 239616, n_batch 8192, n_seq_max 52, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 25690 MiB
+[serve] trace results/traces/e1_newcomer.csv: 1 users; warm 48 x 4000 tok (shared); groups 3; policies mix48,mix16,mix112,mix240
+[serve] warm-up: 48 users x 4000 tok (shared) 257.5 s, rss 26092 MiB
+[serve mix48] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve mix48] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26093 MiB
+[serve mix48] t 121 s  queued 0  prefill 1  decode 48  done 0/1  gen 1136 tok  prompt 912 tok  rss 26093 MiB
+[serve mix48] t 182 s  queued 0  prefill 1  decode 48  done 0/1  gen 1392 tok  prompt 1680 tok  rss 26093 MiB
+[serve mix48] t 243 s  queued 0  prefill 1  decode 48  done 0/1  gen 1632 tok  prompt 2400 tok  rss 26093 MiB
+[serve mix48] t 302 s  queued 0  prefill 1  decode 48  done 0/1  gen 1856 tok  prompt 3072 tok  rss 26093 MiB
+[serve mix48] t 360 s  queued 0  prefill 1  decode 48  done 0/1  gen 2064 tok  prompt 3696 tok  rss 26094 MiB
+[serve mix48] t 420 s  queued 0  prefill 0  decode 49  done 0/1  gen 2568 tok  prompt 4000 tok  rss 26094 MiB
+[serve mix48] t 481 s  queued 0  prefill 0  decode 49  done 0/1  gen 3384 tok  prompt 4000 tok  rss 26094 MiB
+[serve mix48] run 509.7 s | generated 3776 tok, 7.41 t/s | prompt 4000 tok | users done 1/1 | busy A 99%  B 97%
+[serve mix48] warm interval s, before window: n 768 mean 3.38 p50 3.38 p90 3.39 p99 3.39 max 3.39
+[serve mix48] warm interval s, window 60.0-394.0 s: n 1392 mean 11.49 p50 11.96 p90 13.39 p99 13.73 max 13.73 | 29.0 tok per warm user, 4.17 t/s warm total
+[serve mix48] warm interval s, after window:  n 1536 mean 3.65 p50 3.62 p90 3.63 p99 5.54 max 5.54
+[serve mix48] first-token wait s: n 1 mean 334.02 p50 334.02 p90 334.02 p99 334.02 max 334.02
+[serve mix48] new users' token interval s: n 31 mean 3.66 p50 3.62 p90 3.63 p99 4.76 max 4.76
+[serve mix48 user 0] arrive 60.0  prompt 4000  wait 334.0 s  gen 32/32  done 507.4  mean interval 3.66 s
+[serve mix16] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve mix16] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26094 MiB
+[serve mix16] t 121 s  queued 0  prefill 1  decode 48  done 0/1  gen 1376 tok  prompt 544 tok  rss 26094 MiB
+[serve mix16] t 181 s  queued 0  prefill 1  decode 48  done 0/1  gen 1872 tok  prompt 1040 tok  rss 26094 MiB
+[serve mix16] t 241 s  queued 0  prefill 1  decode 48  done 0/1  gen 2336 tok  prompt 1504 tok  rss 26094 MiB
+[serve mix16] t 302 s  queued 0  prefill 1  decode 48  done 0/1  gen 2800 tok  prompt 1968 tok  rss 26094 MiB
+[serve mix16] t 360 s  queued 0  prefill 1  decode 48  done 0/1  gen 3232 tok  prompt 2400 tok  rss 26094 MiB
+[serve mix16] t 422 s  queued 0  prefill 1  decode 48  done 0/1  gen 3680 tok  prompt 2848 tok  rss 26094 MiB
+[serve mix16] t 481 s  queued 0  prefill 1  decode 48  done 0/1  gen 4096 tok  prompt 3264 tok  rss 26094 MiB
+[serve mix16] t 540 s  queued 0  prefill 1  decode 48  done 0/1  gen 4512 tok  prompt 3680 tok  rss 26094 MiB
+[serve mix16] t 600 s  queued 0  prefill 0  decode 49  done 0/1  gen 5012 tok  prompt 4000 tok  rss 26094 MiB
+[serve mix16] t 660 s  queued 0  prefill 0  decode 49  done 0/1  gen 5812 tok  prompt 4000 tok  rss 26094 MiB
+[serve mix16] run 705.3 s | generated 6416 tok, 9.10 t/s | prompt 4000 tok | users done 1/1 | busy A 99%  B 98%
+[serve mix16] warm interval s, before window: n 768 mean 3.38 p50 3.38 p90 3.39 p99 3.39 max 3.39
+[serve mix16] warm interval s, window 60.0-589.3 s: n 4048 mean 6.28 p50 6.40 p90 6.92 p99 7.04 max 7.05 | 84.3 tok per warm user, 7.65 t/s warm total
+[serve mix16] warm interval s, after window:  n 1520 mean 3.66 p50 3.66 p90 3.68 p99 3.69 max 3.69
+[serve mix16] first-token wait s: n 1 mean 529.33 p50 529.33 p90 529.33 p99 529.33 max 529.33
+[serve mix16] new users' token interval s: n 31 mean 3.66 p50 3.66 p90 3.68 p99 3.68 max 3.68
+[serve mix16 user 0] arrive 60.0  prompt 4000  wait 529.3 s  gen 32/32  done 702.9  mean interval 3.66 s
+[serve mix112] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve mix112] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26095 MiB
+[serve mix112] t 122 s  queued 0  prefill 1  decode 48  done 0/1  gen 992 tok  prompt 1120 tok  rss 26095 MiB
+[serve mix112] t 182 s  queued 0  prefill 1  decode 48  done 0/1  gen 1120 tok  prompt 2016 tok  rss 26095 MiB
+[serve mix112] t 247 s  queued 0  prefill 1  decode 48  done 0/1  gen 1248 tok  prompt 2912 tok  rss 26095 MiB
+[serve mix112] t 308 s  queued 0  prefill 1  decode 48  done 0/1  gen 1360 tok  prompt 3696 tok  rss 26095 MiB
+[serve mix112] t 361 s  queued 0  prefill 0  decode 49  done 0/1  gen 1718 tok  prompt 4000 tok  rss 26095 MiB
+[serve mix112] t 421 s  queued 0  prefill 0  decode 49  done 0/1  gen 2535 tok  prompt 4000 tok  rss 26095 MiB
+[serve mix112] run 456.0 s | generated 3008 tok, 6.60 t/s | prompt 4000 tok | users done 1/1 | busy A 98%  B 95%
+[serve mix112] warm interval s, before window: n 768 mean 3.38 p50 3.38 p90 3.38 p99 3.39 max 3.39
+[serve mix112] warm interval s, window 60.0-340.7 s: n 624 mean 21.32 p50 22.93 p90 26.16 p99 26.82 max 26.82 | 13.0 tok per warm user, 2.22 t/s warm total
+[serve mix112] warm interval s, after window:  n 1536 mean 3.72 p50 3.61 p90 3.62 p99 9.48 max 9.48
+[serve mix112] first-token wait s: n 1 mean 280.69 p50 280.69 p90 280.69 p99 280.69 max 280.69
+[serve mix112] new users' token interval s: n 31 mean 3.64 p50 3.61 p90 3.62 p99 4.74 max 4.74
+[serve mix112 user 0] arrive 60.0  prompt 4000  wait 280.7 s  gen 32/32  done 453.7  mean interval 3.64 s
+[serve mix240] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve mix240] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26095 MiB
+[serve mix240] t 121 s  queued 0  prefill 1  decode 48  done 0/1  gen 912 tok  prompt 1200 tok  rss 26095 MiB
+[serve mix240] t 180 s  queued 0  prefill 1  decode 48  done 0/1  gen 976 tok  prompt 2160 tok  rss 26095 MiB
+[serve mix240] t 246 s  queued 0  prefill 1  decode 48  done 0/1  gen 1040 tok  prompt 3120 tok  rss 26095 MiB
+[serve mix240] t 310 s  queued 0  prefill 1  decode 48  done 0/1  gen 1104 tok  prompt 4000 tok  rss 26095 MiB
+[serve mix240] t 360 s  queued 0  prefill 0  decode 49  done 0/1  gen 1593 tok  prompt 4000 tok  rss 26095 MiB
+[serve mix240] t 420 s  queued 0  prefill 0  decode 49  done 0/1  gen 2410 tok  prompt 4000 tok  rss 26095 MiB
+[serve mix240] run 442.9 s | generated 2720 tok, 6.14 t/s | prompt 4000 tok | users done 1/1 | busy A 96%  B 93%
+[serve mix240] warm interval s, before window: n 768 mean 3.38 p50 3.38 p90 3.38 p99 3.39 max 3.39
+[serve mix240] warm interval s, window 60.0-326.5 s: n 320 mean 38.79 p50 44.47 p90 50.30 p99 52.25 max 52.25 | 6.7 tok per warm user, 1.20 t/s warm total
+[serve mix240] warm interval s, after window:  n 1552 mean 3.85 p50 3.60 p90 3.62 p99 14.13 max 17.47
+[serve mix240] first-token wait s: n 1 mean 266.54 p50 266.54 p90 266.54 p99 266.54 max 266.54
+[serve mix240] new users' token interval s: n 31 mean 3.68 p50 3.60 p90 3.62 p99 5.88 max 5.88
+[serve mix240 user 0] arrive 60.0  prompt 4000  wait 266.5 s  gen 32/32  done 440.6  mean interval 3.68 s
+min avail MiB 4866 tmax 78000
+e1b_last_1203_1734.log
+# start: 2026-12-03T17:34:38+00:00
+# exit=143 end: 2026-12-03T18:18:43+00:00
+min avail MiB 6391 tmax 78000
+[pp] e1b done (05:46:09 UTC)
+[e1b] all done 05:46:09 UTC
+
+[exited with code 0]

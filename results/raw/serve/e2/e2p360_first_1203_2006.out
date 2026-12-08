@@ -1,0 +1,117 @@
+[load] first layers [0, 31)  263.4 s  rss 9040 MiB
+[ctx] n_ctx 69632, n_batch 8192, n_seq_max 16, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 14160 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[serve] trace results/traces/e2_poisson360.csv: 7 users; warm 0 x 0 tok (own); groups 2; policies stw,mix48
+[serve stw] start: 0 warm users, 7 trace users, groups 2, in flight 2
+[serve stw] t 96 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 1024 tok  rss 14423 MiB
+[serve stw] t 124 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 1536 tok  rss 14423 MiB
+[serve stw] t 184 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 2560 tok  rss 14423 MiB
+[serve stw] t 250 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 3584 tok  rss 14423 MiB
+[serve stw] t 309 s  queued 0  prefill 0  decode 1  done 0/7  gen 1 tok  prompt 4000 tok  rss 14423 MiB
+[serve stw] t 360 s  queued 0  prefill 0  decode 1  done 0/7  gen 99 tok  prompt 4000 tok  rss 14423 MiB
+[serve stw] t 420 s  queued 0  prefill 0  decode 1  done 0/7  gen 212 tok  prompt 4000 tok  rss 14423 MiB
+[serve stw] t 773 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 5024 tok  rss 14423 MiB
+[serve stw] t 801 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 5536 tok  rss 14423 MiB
+[serve stw] t 830 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 6048 tok  rss 14423 MiB
+[serve stw] t 861 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 6560 tok  rss 14423 MiB
+[serve stw] t 893 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 7072 tok  rss 14423 MiB
+[serve stw] t 927 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 7584 tok  rss 14423 MiB
+[serve stw] t 959 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 8000 tok  rss 14423 MiB
+[serve stw] t 986 s  queued 0  prefill 0  decode 1  done 1/7  gen 257 tok  prompt 8000 tok  rss 14423 MiB
+[serve stw] t 986 s  queued 0  prefill 0  decode 1  done 1/7  gen 258 tok  prompt 8000 tok  rss 14423 MiB
+[serve stw] t 1020 s  queued 0  prefill 0  decode 1  done 1/7  gen 323 tok  prompt 8000 tok  rss 14423 MiB
+[serve stw] t 1080 s  queued 0  prefill 0  decode 1  done 1/7  gen 436 tok  prompt 8000 tok  rss 14423 MiB
+[serve stw] t 1292 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 9024 tok  rss 14423 MiB
+[serve stw] t 1320 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 9536 tok  rss 14423 MiB
+[serve stw] t 1350 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 10048 tok  rss 14423 MiB
+[serve stw] t 1381 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 10560 tok  rss 14423 MiB
+[serve stw] t 1413 s  queued 0  prefill 2  decode 0  done 2/7  gen 512 tok  prompt 11072 tok  rss 14423 MiB
+[serve stw] t 1446 s  queued 0  prefill 2  decode 0  done 2/7  gen 512 tok  prompt 11584 tok  rss 14423 MiB
+[serve stw] t 1508 s  queued 0  prefill 1  decode 1  done 2/7  gen 513 tok  prompt 12608 tok  rss 14423 MiB
+[serve stw] t 1562 s  queued 0  prefill 1  decode 1  done 2/7  gen 513 tok  prompt 13632 tok  rss 14424 MiB
+[serve stw] t 1623 s  queued 0  prefill 1  decode 1  done 2/7  gen 513 tok  prompt 14656 tok  rss 14424 MiB
+[serve stw] t 1689 s  queued 0  prefill 2  decode 1  done 2/7  gen 513 tok  prompt 15680 tok  rss 14424 MiB
+[serve stw] t 1748 s  queued 0  prefill 1  decode 2  done 2/7  gen 514 tok  prompt 16704 tok  rss 14424 MiB
+[serve stw] t 1803 s  queued 0  prefill 1  decode 2  done 2/7  gen 514 tok  prompt 17728 tok  rss 14424 MiB
+[serve stw] t 1865 s  queued 0  prefill 2  decode 2  done 2/7  gen 514 tok  prompt 18752 tok  rss 14425 MiB
+[serve stw] t 1932 s  queued 0  prefill 2  decode 2  done 2/7  gen 514 tok  prompt 19776 tok  rss 14425 MiB
+[serve stw] t 1988 s  queued 0  prefill 1  decode 3  done 2/7  gen 515 tok  prompt 20800 tok  rss 14425 MiB
+[serve stw] t 2044 s  queued 0  prefill 1  decode 3  done 2/7  gen 515 tok  prompt 21824 tok  rss 14425 MiB
+[serve stw] t 2106 s  queued 0  prefill 1  decode 3  done 2/7  gen 515 tok  prompt 22848 tok  rss 14425 MiB
+[serve stw] t 2173 s  queued 0  prefill 1  decode 3  done 2/7  gen 515 tok  prompt 23872 tok  rss 14426 MiB
+[serve stw] t 2225 s  queued 0  prefill 1  decode 4  done 2/7  gen 516 tok  prompt 24512 tok  rss 14426 MiB
+[serve stw] t 2307 s  queued 0  prefill 1  decode 4  done 2/7  gen 516 tok  prompt 26048 tok  rss 14426 MiB
+[serve stw] t 2370 s  queued 0  prefill 1  decode 4  done 2/7  gen 516 tok  prompt 27072 tok  rss 14426 MiB
+[serve stw] t 2404 s  queued 0  prefill 1  decode 4  done 2/7  gen 516 tok  prompt 27584 tok  rss 14426 MiB
+[serve stw] t 2463 s  queued 0  prefill 0  decode 5  done 2/7  gen 517 tok  prompt 28000 tok  rss 14426 MiB
+[serve stw] t 2520 s  queued 0  prefill 0  decode 5  done 2/7  gen 767 tok  prompt 28000 tok  rss 14426 MiB
+[serve stw] t 2580 s  queued 0  prefill 0  decode 5  done 2/7  gen 1027 tok  prompt 28000 tok  rss 14426 MiB
+[serve stw] t 2640 s  queued 0  prefill 0  decode 5  done 2/7  gen 1287 tok  prompt 28000 tok  rss 14426 MiB
+[serve stw] t 2700 s  queued 0  prefill 0  decode 5  done 2/7  gen 1544 tok  prompt 28000 tok  rss 14426 MiB
+[serve stw] run 2757.7 s | generated 1792 tok, 0.65 t/s | prompt 28000 tok | users done 7/7 | busy A 71%  B 68%
+[serve stw] first-token wait s: n 7 mean 318.86 p50 267.56 p90 394.00 p99 409.65 max 409.65
+[serve stw] new users' token interval s: n 1785 mean 2.31 p50 1.16 p90 1.16 p99 1.17 max 955.57
+[serve stw user 0] arrive 51.9  prompt 4000  wait 256.8 s  gen 256/256  done 443.5  mean interval 0.53 s
+[serve stw user 1] arrive 728.8  prompt 4000  wait 256.8 s  gen 256/256  done 1120.4  mean interval 0.53 s
+[serve stw user 2] arrive 1248.3  prompt 4000  wait 259.8 s  gen 256/256  done 2757.7  mean interval 4.90 s
+[serve stw user 3] arrive 1354.3  prompt 4000  wait 394.0 s  gen 256/256  done 2757.1  mean interval 3.96 s
+[serve stw user 4] arrive 1600.5  prompt 4000  wait 387.4 s  gen 256/256  done 2757.7  mean interval 3.02 s
+[serve stw user 5] arrive 1815.4  prompt 4000  wait 409.7 s  gen 256/256  done 2757.1  mean interval 2.09 s
+[serve stw user 6] arrive 2195.0  prompt 4000  wait 267.6 s  gen 256/256  done 2757.7  mean interval 1.16 s
+[serve mix48] start: 0 warm users, 7 trace users, groups 2, in flight 2
+[serve mix48] t 96 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 1024 tok  rss 14426 MiB
+[serve mix48] t 124 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 1536 tok  rss 14426 MiB
+[serve mix48] t 184 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 2560 tok  rss 14426 MiB
+[serve mix48] t 250 s  queued 0  prefill 1  decode 0  done 0/7  gen 0 tok  prompt 3584 tok  rss 14426 MiB
+[serve mix48] t 309 s  queued 0  prefill 0  decode 1  done 0/7  gen 1 tok  prompt 4000 tok  rss 14426 MiB
+[serve mix48] t 360 s  queued 0  prefill 0  decode 1  done 0/7  gen 99 tok  prompt 4000 tok  rss 14426 MiB
+[serve mix48] t 420 s  queued 0  prefill 0  decode 1  done 0/7  gen 212 tok  prompt 4000 tok  rss 14426 MiB
+[serve mix48] t 773 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 5024 tok  rss 14426 MiB
+[serve mix48] t 801 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 5536 tok  rss 14426 MiB
+[serve mix48] t 830 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 6048 tok  rss 14426 MiB
+[serve mix48] t 861 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 6560 tok  rss 14426 MiB
+[serve mix48] t 893 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 7072 tok  rss 14426 MiB
+[serve mix48] t 927 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 7584 tok  rss 14426 MiB
+[serve mix48] t 958 s  queued 0  prefill 1  decode 0  done 1/7  gen 256 tok  prompt 8000 tok  rss 14426 MiB
+[serve mix48] t 985 s  queued 0  prefill 0  decode 1  done 1/7  gen 257 tok  prompt 8000 tok  rss 14426 MiB
+[serve mix48] t 986 s  queued 0  prefill 0  decode 1  done 1/7  gen 258 tok  prompt 8000 tok  rss 14426 MiB
+[serve mix48] t 1020 s  queued 0  prefill 0  decode 1  done 1/7  gen 324 tok  prompt 8000 tok  rss 14426 MiB
+[serve mix48] t 1080 s  queued 0  prefill 0  decode 1  done 1/7  gen 437 tok  prompt 8000 tok  rss 14426 MiB
+[serve mix48] t 1292 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 9024 tok  rss 14426 MiB
+[serve mix48] t 1320 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 9536 tok  rss 14426 MiB
+[serve mix48] t 1350 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 10048 tok  rss 14426 MiB
+[serve mix48] t 1380 s  queued 0  prefill 1  decode 0  done 2/7  gen 512 tok  prompt 10560 tok  rss 14426 MiB
+[serve mix48] t 1413 s  queued 0  prefill 2  decode 0  done 2/7  gen 512 tok  prompt 11072 tok  rss 14426 MiB
+[serve mix48] t 1446 s  queued 0  prefill 2  decode 0  done 2/7  gen 512 tok  prompt 11584 tok  rss 14426 MiB
+[serve mix48] t 1508 s  queued 0  prefill 1  decode 1  done 2/7  gen 513 tok  prompt 12608 tok  rss 14426 MiB
+[serve mix48] t 1562 s  queued 0  prefill 1  decode 1  done 2/7  gen 519 tok  prompt 13274 tok  rss 14426 MiB
+[serve mix48] t 1623 s  queued 0  prefill 2  decode 1  done 2/7  gen 527 tok  prompt 14225 tok  rss 14426 MiB
+[serve mix48] t 1681 s  queued 0  prefill 2  decode 1  done 2/7  gen 535 tok  prompt 15050 tok  rss 14426 MiB
+[serve mix48] t 1744 s  queued 0  prefill 2  decode 1  done 2/7  gen 542 tok  prompt 15890 tok  rss 14426 MiB
+[serve mix48] t 1803 s  queued 0  prefill 1  decode 2  done 2/7  gen 560 tok  prompt 17057 tok  rss 14426 MiB
+[serve mix48] t 1861 s  queued 0  prefill 2  decode 2  done 2/7  gen 576 tok  prompt 18065 tok  rss 14426 MiB
+[serve mix48] t 1920 s  queued 0  prefill 2  decode 2  done 2/7  gen 591 tok  prompt 19010 tok  rss 14426 MiB
+[serve mix48] t 1984 s  queued 0  prefill 2  decode 2  done 2/7  gen 606 tok  prompt 19955 tok  rss 14426 MiB
+[serve mix48] t 2043 s  queued 0  prefill 1  decode 3  done 2/7  gen 634 tok  prompt 21144 tok  rss 14426 MiB
+[serve mix48] t 2102 s  queued 0  prefill 1  decode 3  done 2/7  gen 658 tok  prompt 22144 tok  rss 14426 MiB
+[serve mix48] t 2162 s  queued 0  prefill 1  decode 3  done 2/7  gen 680 tok  prompt 23081 tok  rss 14426 MiB
+[serve mix48] t 2222 s  queued 0  prefill 2  decode 3  done 2/7  gen 701 tok  prompt 23956 tok  rss 14426 MiB
+[serve mix48] t 2281 s  queued 0  prefill 1  decode 4  done 2/7  gen 739 tok  prompt 25135 tok  rss 14426 MiB
+[serve mix48] t 2341 s  queued 0  prefill 1  decode 4  done 2/7  gen 771 tok  prompt 26127 tok  rss 14426 MiB
+[serve mix48] t 2402 s  queued 0  prefill 1  decode 4  done 2/7  gen 801 tok  prompt 27057 tok  rss 14426 MiB
+[serve mix48] t 2462 s  queued 0  prefill 1  decode 4  done 2/7  gen 829 tok  prompt 27925 tok  rss 14426 MiB
+[serve mix48] t 2520 s  queued 0  prefill 0  decode 5  done 2/7  gen 1041 tok  prompt 28000 tok  rss 14426 MiB
+[serve mix48] t 2580 s  queued 0  prefill 0  decode 5  done 2/7  gen 1298 tok  prompt 28000 tok  rss 14426 MiB
+[serve mix48] t 2640 s  queued 0  prefill 0  decode 4  done 3/7  gen 1560 tok  prompt 28000 tok  rss 14426 MiB
+[serve mix48] t 2700 s  queued 0  prefill 0  decode 1  done 6/7  gen 1770 tok  prompt 28000 tok  rss 14426 MiB
+[serve mix48] run 2712.2 s | generated 1792 tok, 0.66 t/s | prompt 28000 tok | users done 7/7 | busy A 72%  B 69%
+[serve mix48] first-token wait s: n 7 mean 322.76 p50 277.43 p90 402.54 p99 415.03 max 415.03
+[serve mix48] new users' token interval s: n 1785 mean 2.05 p50 1.16 p90 7.52 p99 8.78 max 21.41
+[serve mix48 user 0] arrive 51.9  prompt 4000  wait 256.8 s  gen 256/256  done 443.4  mean interval 0.53 s
+[serve mix48 user 1] arrive 728.8  prompt 4000  wait 256.3 s  gen 256/256  done 1119.8  mean interval 0.53 s
+[serve mix48 user 2] arrive 1248.3  prompt 4000  wait 259.5 s  gen 256/256  done 2621.5  mean interval 4.37 s
+[serve mix48 user 3] arrive 1354.3  prompt 4000  wait 402.5 s  gen 256/256  done 2648.9  mean interval 3.50 s
+[serve mix48 user 4] arrive 1600.5  prompt 4000  wait 391.8 s  gen 256/256  done 2677.6  mean interval 2.69 s
+[serve mix48 user 5] arrive 1815.4  prompt 4000  wait 415.0 s  gen 256/256  done 2694.8  mean interval 1.82 s
+[serve mix48 user 6] arrive 2195.0  prompt 4000  wait 277.4 s  gen 256/256  done 2712.2  mean interval 0.94 s

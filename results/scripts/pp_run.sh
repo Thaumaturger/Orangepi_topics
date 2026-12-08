@@ -10,7 +10,11 @@ SSH="ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30"
 MODEL=${PP_MODEL:-models/gemma-4-31B-it-Q4_0-embq4.gguf}
 BIN=/home/orangepi/llama.cpp-pp/build-pp/bin/llama-pp-stage
 REF=/home/orangepi/stage_ref_31b.bin
-busy() { $SSH $1 "pgrep -f '^bash /home/orangepi/run_bench.sh $2' >/dev/null"; local rc=$?; [ $rc -eq 0 ] || [ $rc -eq 255 ]; }
+# ssh failure (255) counts as still running, but 30 failures in a row (about 10 min of polling) abort the wait
+fails=0
+busy() { $SSH $1 "pgrep -f '^bash /home/orangepi/run_bench.sh $2' >/dev/null"; local rc=$?
+    if [ $rc -eq 255 ]; then fails=$((fails+1)); [ $fails -ge 30 ] && { echo "[pp] ssh to $1 failing for 10 min, stop waiting"; return 1; }; return 0; fi
+    fails=0; [ $rc -eq 0 ]; }
 for n in node1 node2; do
     $SSH $n 'pgrep -x llama-batched-b >/dev/null || pgrep -x llama-pp-stage >/dev/null || pgrep -x llama-cap-test >/dev/null || pgrep -x llama-stage-tes >/dev/null' && { echo "[pp] $n busy, abort"; return 1 2>/dev/null || exit 1; }
     $SSH $n "cat /sys/devices/system/cpu/cpufreq/policy*/scaling_governor | sort -u" | grep -qx performance || { echo "[pp] $n governor not performance, abort"; return 2 2>/dev/null || exit 2; }

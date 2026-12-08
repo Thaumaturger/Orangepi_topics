@@ -1,0 +1,41 @@
+[e2] start 05:46:48 UTC
+[e2] exit 0
+[pp] === e2p600: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 16 --ctx-seq 4352 --kv-type q8_0 --serve --trace results/traces/e2_poisson600.csv --groups 2 --policies stw,mix48 --duration 5400 --no-verify --events results/e2p600_ev (05:46:53 UTC)
+# exit=0 end: 2026-12-03T20:06:23+00:00
+[serve stw] run 3086.4 s | generated 1280 tok, 0.41 t/s | prompt 20000 tok | users done 5/5 | busy A 47%  B 45%
+[serve stw] first-token wait s: n 5 mean 269.24 p50 256.86 p90 316.22 p99 316.22 max 316.22
+[serve stw] new users' token interval s: n 1275 mean 1.18 p50 0.53 p90 0.87 p99 0.87 max 257.02
+[serve mix48] run 3056.2 s | generated 1280 tok, 0.42 t/s | prompt 20000 tok | users done 5/5 | busy A 47%  B 45%
+[serve mix48] first-token wait s: n 5 mean 268.63 p50 256.83 p90 332.34 p99 332.34 max 332.34
+[serve mix48] new users' token interval s: n 1275 mean 1.10 p50 0.53 p90 0.87 p99 8.52 max 21.42
+min avail MiB 16541 tmax 77000
+# exit=143 end: 2026-12-03T20:06:34+00:00
+min avail MiB 17335 tmax 76000
+[pp] e2p600 done (07:34:01 UTC)
+[pp] === e2p360: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 16 --ctx-seq 4352 --kv-type q8_0 --serve --trace results/traces/e2_poisson360.csv --groups 2 --policies stw,mix48 --duration 5400 --no-verify --events results/e2p360_ev (07:34:04 UTC)
+# exit=0 end: 2026-12-03T21:42:21+00:00
+[serve stw] run 2757.7 s | generated 1792 tok, 0.65 t/s | prompt 28000 tok | users done 7/7 | busy A 71%  B 68%
+[serve stw] first-token wait s: n 7 mean 318.86 p50 267.56 p90 394.00 p99 409.65 max 409.65
+[serve stw] new users' token interval s: n 1785 mean 2.31 p50 1.16 p90 1.16 p99 1.17 max 955.57
+[serve mix48] run 2712.2 s | generated 1792 tok, 0.66 t/s | prompt 28000 tok | users done 7/7 | busy A 72%  B 69%
+[serve mix48] first-token wait s: n 7 mean 322.76 p50 277.43 p90 402.54 p99 415.03 max 415.03
+[serve mix48] new users' token interval s: n 1785 mean 2.05 p50 1.16 p90 7.52 p99 8.78 max 21.41
+min avail MiB 16522 tmax 77000
+# exit=143 end: 2026-12-03T21:42:35+00:00
+min avail MiB 17334 tmax 77000
+[pp] e2p360 done (09:10:02 UTC)
+[pp] === e2p240: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 16 --ctx-seq 4352 --kv-type q8_0 --serve --trace results/traces/e2_poisson240.csv --groups 2 --policies stw,mix48 --duration 5400 --no-verify --events results/e2p240_ev (09:10:04 UTC)
+# exit=0 end: 2026-12-03T23:45:02+00:00
+[serve stw] run 3536.9 s | generated 3072 tok, 0.87 t/s | prompt 48000 tok | users done 12/12 | busy A 88%  B 84%
+[serve stw] first-token wait s: n 12 mean 530.46 p50 594.27 p90 782.66 p99 888.14 max 888.14
+[serve stw] new users' token interval s: n 3060 mean 5.38 p50 1.16 p90 1.42 p99 1.43 max 2388.25
+[serve mix48] run 3533.0 s | generated 3072 tok, 0.87 t/s | prompt 48000 tok | users done 12/12 | busy A 90%  B 86%
+[serve mix48] first-token wait s: n 12 mean 546.41 p50 585.69 p90 864.81 p99 925.59 max 925.59
+[serve mix48] new users' token interval s: n 3060 mean 4.19 p50 1.22 p90 8.52 p99 8.99 max 9.09
+min avail MiB 16508 tmax 78000
+# exit=143 end: 2026-12-03T23:45:21+00:00
+min avail MiB 17305 tmax 78000
+[pp] e2p240 done (11:12:47 UTC)
+[e2] all done 11:12:47 UTC
+
+[exited with code 0]

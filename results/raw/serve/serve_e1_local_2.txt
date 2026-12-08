@@ -1,0 +1,139 @@
+[pp] === e1new: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 52 --ctx-seq 4608 --kv-type q8_0 --serve --trace results/traces/e1_newcomer.csv --warm 48 --warm-prefix 4000 --warm-shared --groups 3 --policies stw,mix16,mix48,mix112,mix240 --no-verify --events results/e1new_ev (03:20:53 UTC)
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+ssh: connect to host 192.168.137.30 port 22: Connection timed out
+e1new_first_1203_1648.log
+# start: 2026-12-03T16:48:17+00:00
+[ctx] n_ctx 239616, n_batch 8192, n_seq_max 52, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 25690 MiB
+[serve] trace results/traces/e1_newcomer.csv: 1 users; warm 48 x 4000 tok (shared); groups 3; policies stw,mix16,mix48,mix112,mix240
+[serve] warm-up: 48 users x 4000 tok (shared) 259.9 s, rss 26092 MiB
+[serve stw] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve stw] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26093 MiB
+[serve stw] t 133 s  queued 0  prefill 1  decode 48  done 0/1  gen 864 tok  prompt 1536 tok  rss 26093 MiB
+[serve stw] t 194 s  queued 0  prefill 1  decode 48  done 0/1  gen 864 tok  prompt 2560 tok  rss 26093 MiB
+[serve stw] t 260 s  queued 0  prefill 1  decode 48  done 0/1  gen 864 tok  prompt 3584 tok  rss 26093 MiB
+[serve stw] t 320 s  queued 0  prefill 0  decode 49  done 0/1  gen 865 tok  prompt 4000 tok  rss 26093 MiB
+[serve stw] t 360 s  queued 0  prefill 0  decode 49  done 0/1  gen 1420 tok  prompt 4000 tok  rss 26093 MiB
+[serve stw] t 420 s  queued 0  prefill 0  decode 49  done 0/1  gen 2236 tok  prompt 4000 tok  rss 26094 MiB
+[serve stw] run 434.4 s | generated 2432 tok, 5.60 t/s | prompt 4000 tok | users done 1/1 | busy A 93%  B 90%
+[serve stw] warm interval s, before window: n 768 mean 3.40 p50 3.40 p90 3.40 p99 3.40 max 3.40
+[serve stw] warm interval s, window 60.0-319.5 s: n 48 mean 23.35 p50 21.55 p90 45.09 p99 45.09 max 45.09 | 1.0 tok per warm user, 0.18 t/s warm total
+[serve stw] warm interval s, after window:  n 1536 mean 10.97 p50 3.59 p90 3.61 p99 259.56 max 259.56
+[serve stw] first-token wait s: n 1 mean 259.54 p50 259.54 p90 259.54 p99 259.54 max 259.54
+[serve stw] new users' token interval s: n 31 mean 3.63 p50 3.59 p90 3.61 p99 4.72 max 4.72
+[serve stw user 0] arrive 60.0  prompt 4000  wait 259.5 s  gen 32/32  done 432.1  mean interval 3.63 s
+[serve mix16] start: 48 warm users, 1 trace users, groups 3, in flight 3
+[serve mix16] t 61 s  queued 0  prefill 0  decode 48  done 0/1  gen 832 tok  prompt 0 tok  rss 26094 MiB
+[serve mix16] t 121 s  queued 0  prefill 1  decode 48  done 0/1  gen 1376 tok  prompt 544 tok  rss 26094 MiB
+[serve mix16] t 181 s  queued 0  prefill 1  decode 48  done 0/1  gen 1872 tok  prompt 1040 tok  rss 26094 MiB
+min avail MiB 4861 tmax 78000
+e1new_last_1203_1648.log
+# start: 2026-12-03T16:48:14+00:00
+# exit=143 end: 2026-12-03T17:51:41+00:00
+min avail MiB 6359 tmax 78000
+[pp] e1new done (04:28:30 UTC)
+[pp] === e3pp: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 4 --ctx-seq 4608 --kv-type q8_0 --serve --trace results/traces/e3_single.csv --policies mix48 --groups 2 --no-verify --events results/e3pp_ev (04:28:32 UTC)
+e3pp_first_1203_1701.log
+# start: 2026-12-03T17:01:16+00:00
+# exit=0 end: 2026-12-03T17:10:21+00:00
+[ctx] n_ctx 18432, n_batch 8192, n_seq_max 4, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 10430 MiB
+[serve] trace results/traces/e3_single.csv: 1 users; warm 0 x 0 tok (own); groups 2; policies mix48
+[serve mix48] start: 0 warm users, 1 trace users, groups 2, in flight 2
+[serve mix48] t 78 s  queued 0  prefill 1  decode 0  done 0/1  gen 0 tok  prompt 1536 tok  rss 10647 MiB
+[serve mix48] t 138 s  queued 0  prefill 1  decode 0  done 0/1  gen 0 tok  prompt 2560 tok  rss 10647 MiB
+[serve mix48] t 205 s  queued 0  prefill 1  decode 0  done 0/1  gen 0 tok  prompt 3584 tok  rss 10647 MiB
+[serve mix48] t 263 s  queued 0  prefill 0  decode 1  done 0/1  gen 1 tok  prompt 4000 tok  rss 10647 MiB
+[serve mix48] run 279.2 s | generated 32 tok, 0.11 t/s | prompt 4000 tok | users done 1/1 | busy A 84%  B 78%
+[serve mix48] first-token wait s: n 1 mean 257.83 p50 257.83 p90 257.83 p99 257.83 max 257.83
+[serve mix48] new users' token interval s: n 31 mean 0.53 p50 0.53 p90 0.53 p99 0.53 max 0.53
+[serve mix48 user 0] arrive 5.0  prompt 4000  wait 257.8 s  gen 32/32  done 279.2  mean interval 0.53 s
+min avail MiB 20360 tmax 75000
+e3pp_last_1203_1755.log
+# start: 2026-12-03T17:55:53+00:00
+# exit=143 end: 2026-12-03T18:05:22+00:00
+min avail MiB 20928 tmax 75000
+[pp] e3pp done (04:38:09 UTC)
+[e3] dp start 04:38:09 UTC
+== node2 e3dp_1203_1805.log
+# start: 2026-12-03T18:05:29+00:00
+min avail MiB 30122 tmax 49000
+[e1] all done 04:38:40 UTC

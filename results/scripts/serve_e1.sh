@@ -30,6 +30,6 @@ B="OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-batched-
 echo "[e3] dp start $(date -u +%T) UTC"
 $SSH node2 "cd ~/llama.cpp; dd if=$M iflag=nocache count=0 status=none; setsid nohup bash ~/run_bench.sh e3dp '$B' > /dev/null 2>&1 < /dev/null & disown"
 sleep 30
-for i in $(seq 1 270); do busy node2 e3dp_ || break; sleep 20; done
+for i in $(seq 1 270); do busy node2 'e3dp ' || break; sleep 20; done
 $SSH node2 "cd ~/llama.cpp/results; f=\$(ls -t e3dp_*.log | head -1); echo \"== node2 \$f\"; grep -E '^# (start|exit)|killed' \$f; grep -E '^\|' \${f%.log}.out; m=\${f%.log}.mem; echo \"min avail MiB \$(grep -o 'avail_kb=[0-9]*' \$m | cut -d= -f2 | sort -n | head -1 | awk '{print int(\$1/1024)}') tmax \$(grep -o 'tmax=[0-9]*' \$m | cut -d= -f2 | sort -n | tail -1)\""
 echo "[e1] all done $(date -u +%T) UTC"
