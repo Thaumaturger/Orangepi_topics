@@ -1,0 +1,18 @@
+== e4pp_c48_ev_mix48.csv: 288 turns arrived, 288 finished, run 7493.8 s, generated 36864 tok (4.92 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 48  mean 346.03  p50 388.28  p90 518.78  p99 630.69  max 630.69
+  first-token wait s, later, cache kept : n 240  mean 25.87  p50 10.33  p90 17.16  p99 491.81  max 563.61
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 240  mean 25.87  p50 10.33  p90 17.16  p99 491.81  max 563.61
+  turn time s (arrival to last token), later: n 240  mean 522.77  p50 541.27  p90 589.49  p99 1030.04  max 1224.31
+  token interval s                      : n 36576  mean 4.82  p50 3.39  p90 10.72  p99 13.45  max 25.74
+  turns in progress every 600 s: 0:0 600:21 1200:31 1800:44 2400:42 3000:21 3600:27 4200:32 4800:35 5400:31 6000:31 6600:14 7200:1
+== e4dp20_c48_ev.csv: 286 turns arrived, 286 finished, run 21673.8 s, generated 36608 tok (1.69 t/s)
+  re-prefills: 219 later turns (349176 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 48  mean 345.42  p50 353.37  p90 589.41  p99 699.73  max 699.73
+  first-token wait s, later, cache kept : n 19  mean 270.46  p50 101.25  p90 646.66  p99 850.97  max 850.97
+  first-token wait s, later, re-prefill : n 219  mean 614.45  p50 606.20  p90 889.96  p99 1239.22  max 1424.20
+  first-token wait s, all later turns   : n 238  mean 586.98  p50 598.56  p90 879.46  p99 1239.22  max 1424.20
+  turn time s (arrival to last token), later: n 238  mean 3343.24  p50 3611.73  p90 4501.16  p99 4941.71  max 4988.07
+  token interval s                      : n 36322  mean 20.16  p50 2.74  p90 106.40  p99 199.17  max 204.91
+  turns in progress every 600 s: 0:0 600:21 1200:31 1800:48 2400:40 3000:39 3600:43 4200:46 4800:32 5400:43 6000:45 6600:48 7200:43 7800:44 8400:45 9000:43 9600:46 10200:44 10800:46 11400:45 12000:45 12600:44 13200:46 13800:46 14400:45 15000:44 15600:44 16200:43 16800:44 17400:45 18000:45 18600:44 19200:45 19800:45 20400:34 21000:21 21600:13
