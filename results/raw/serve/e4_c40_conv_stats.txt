@@ -1,0 +1,18 @@
+== e4pp_c40_ev_mix48.csv: 240 turns arrived, 240 finished, run 6784.0 s, generated 30720 tok (4.53 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 40  mean 222.31  p50 233.88  p90 327.07  p99 370.63  max 370.63
+  first-token wait s, later, cache kept : n 200  mean 14.35  p50 9.58  p90 14.10  p99 175.34  max 280.11
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 200  mean 14.35  p50 9.58  p90 14.10  p99 175.34  max 280.11
+  turn time s (arrival to last token), later: n 200  mean 432.06  p50 442.09  p90 531.41  p99 585.03  max 834.04
+  token interval s                      : n 30480  mean 4.14  p50 2.90  p90 10.11  p99 13.21  max 23.99
+  turns in progress every 600 s: 0:0 600:19 1200:28 1800:36 2400:23 3000:23 3600:28 4200:24 4800:28 5400:21 6000:7 6600:0
+== e4dp20_c40_ev.csv: 240 turns arrived, 240 finished, run 5905.2 s, generated 30720 tok (5.20 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 40  mean 217.20  p50 212.18  p90 371.50  p99 520.26  max 520.26
+  first-token wait s, later, cache kept : n 200  mean 11.33  p50 10.12  p90 16.75  p99 24.72  max 26.02
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 200  mean 11.33  p50 10.12  p90 16.75  p99 24.72  max 26.02
+  turn time s (arrival to last token), later: n 200  mean 280.89  p50 273.99  p90 364.02  p99 398.24  max 1820.47
+  token interval s                      : n 30480  mean 3.06  p50 1.77  p90 2.36  p99 15.59  max 168.26
+  turns in progress every 600 s: 0:0 600:19 1200:28 1800:40 2400:23 3000:20 3600:20 4200:19 4800:12 5400:1

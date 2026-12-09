@@ -1,0 +1,125 @@
+[dp] === e4dp20_c40: np 20 ctx/slot 2304 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_conv40.csv (03:21:21 UTC)
+[dp] node1: {"status":"ok"} avail MiB 2852
+[dp] node2: {"status":"ok"} avail MiB 2865
+[dp] 240 turns in 40 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 40 conversations still running
+[dp] t 120 s, 40 conversations still running
+[dp] t 180 s, 40 conversations still running
+[dp] t 240 s, 40 conversations still running
+[dp] t 300 s, 40 conversations still running
+[dp] t 360 s, 40 conversations still running
+[dp] t 420 s, 40 conversations still running
+[dp] t 480 s, 40 conversations still running
+[dp] t 540 s, 40 conversations still running
+[dp] t 600 s, 40 conversations still running
+[dp] t 660 s, 40 conversations still running
+[dp] t 720 s, 40 conversations still running
+[dp] t 780 s, 40 conversations still running
+[dp] t 840 s, 40 conversations still running
+[dp] t 900 s, 40 conversations still running
+[dp] t 960 s, 40 conversations still running
+[dp] t 1020 s, 40 conversations still running
+[dp] t 1080 s, 40 conversations still running
+[dp] t 1140 s, 40 conversations still running
+[dp] t 1200 s, 40 conversations still running
+[dp] t 1260 s, 40 conversations still running
+[dp] t 1320 s, 40 conversations still running
+[dp] t 1380 s, 40 conversations still running
+[dp] t 1440 s, 40 conversations still running
+[dp] t 1500 s, 40 conversations still running
+[dp] t 1560 s, 40 conversations still running
+[dp] t 1620 s, 40 conversations still running
+[dp] t 1680 s, 40 conversations still running
+[dp] t 1740 s, 40 conversations still running
+[dp] t 1800 s, 40 conversations still running
+[dp] t 1860 s, 40 conversations still running
+[dp] t 1920 s, 40 conversations still running
+[dp] t 1980 s, 40 conversations still running
+[dp] t 2040 s, 40 conversations still running
+[dp] t 2100 s, 40 conversations still running
+[dp] t 2160 s, 40 conversations still running
+[dp] t 2220 s, 40 conversations still running
+[dp] t 2280 s, 40 conversations still running
+[dp] t 2340 s, 40 conversations still running
+[dp] t 2400 s, 40 conversations still running
+[dp] t 2460 s, 40 conversations still running
+[dp] t 2520 s, 40 conversations still running
+[dp] t 2580 s, 40 conversations still running
+[dp] t 2640 s, 40 conversations still running
+[dp] t 2700 s, 40 conversations still running
+[dp] t 2760 s, 40 conversations still running
+[dp] t 2820 s, 40 conversations still running
+[dp] t 2880 s, 40 conversations still running
+[dp] t 2940 s, 40 conversations still running
+[dp] t 3000 s, 40 conversations still running
+[dp] t 3060 s, 40 conversations still running
+[dp] t 3120 s, 40 conversations still running
+[dp] t 3180 s, 40 conversations still running
+[dp] t 3240 s, 40 conversations still running
+[dp] t 3300 s, 40 conversations still running
+[dp] t 3360 s, 40 conversations still running
+[dp] t 3420 s, 40 conversations still running
+[dp] t 3480 s, 40 conversations still running
+[dp] t 3540 s, 40 conversations still running
+[dp] t 3600 s, 40 conversations still running
+[dp] t 3660 s, 40 conversations still running
+[dp] t 3720 s, 40 conversations still running
+[dp] t 3780 s, 40 conversations still running
+[dp] t 3840 s, 40 conversations still running
+[dp] t 3900 s, 40 conversations still running
+[dp] t 3960 s, 40 conversations still running
+[dp] t 4020 s, 40 conversations still running
+[dp] t 4080 s, 38 conversations still running
+[dp] t 4140 s, 37 conversations still running
+[dp] t 4200 s, 37 conversations still running
+[dp] t 4260 s, 37 conversations still running
+[dp] t 4320 s, 34 conversations still running
+[dp] t 4380 s, 30 conversations still running
+[dp] t 4441 s, 29 conversations still running
+[dp] t 4501 s, 29 conversations still running
+[dp] t 4561 s, 29 conversations still running
+[dp] t 4621 s, 29 conversations still running
+[dp] t 4681 s, 26 conversations still running
+[dp] t 4741 s, 25 conversations still running
+[dp] t 4801 s, 24 conversations still running
+[dp] t 4861 s, 22 conversations still running
+[dp] t 4921 s, 20 conversations still running
+[dp] t 4981 s, 20 conversations still running
+[dp] t 5041 s, 17 conversations still running
+[dp] t 5101 s, 17 conversations still running
+[dp] t 5161 s, 15 conversations still running
+[dp] t 5221 s, 14 conversations still running
+[dp] t 5281 s, 12 conversations still running
+[dp] t 5341 s, 7 conversations still running
+[dp] t 5401 s, 7 conversations still running
+[dp] t 5461 s, 7 conversations still running
+[dp] t 5521 s, 6 conversations still running
+[dp] t 5581 s, 6 conversations still running
+[dp] t 5641 s, 6 conversations still running
+[dp] t 5701 s, 3 conversations still running
+[dp] t 5761 s, 2 conversations still running
+[dp] t 5821 s, 1 conversations still running
+[dp] t 5881 s, 1 conversations still running
+[dp] done in 5905.7 s, 0 errors
+== node1 e4dp20_c40_srv_1209_0321.log
+# start: 2026-12-09T03:21:22+00:00
+0.00.002.797 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+8.32.184.951 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-09T05:08:29+00:00
+min avail MiB 2553 tmax 77000 swap_kb max 3208
+== node2 e4dp20_c40_srv_1209_0321.log
+# start: 2026-12-09T03:21:22+00:00
+0.00.002.939 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+8.37.190.115 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-09T05:08:30+00:00
+min avail MiB 2557 tmax 77000 swap_kb max 0
+== ../raw/serve/e4dp20_c40_ev.csv: 240 turns arrived, 240 finished, run 5905.2 s, generated 30720 tok (5.20 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 40  mean 217.20  p50 212.18  p90 371.50  p99 520.26  max 520.26
+  first-token wait s, later, cache kept : n 200  mean 11.33  p50 10.12  p90 16.75  p99 24.72  max 26.02
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 200  mean 11.33  p50 10.12  p90 16.75  p99 24.72  max 26.02
+  turn time s (arrival to last token), later: n 200  mean 280.89  p50 273.99  p90 364.02  p99 398.24  max 1820.47
+  token interval s                      : n 30480  mean 3.06  p50 1.77  p90 2.36  p99 15.59  max 168.26
+  turns in progress every 600 s: 0:0 600:19 1200:28 1800:40 2400:23 3000:20 3600:20 4200:19 4800:12 5400:1
+[dp] e4dp20_c40 done rc 0 (05:08:36 UTC)
