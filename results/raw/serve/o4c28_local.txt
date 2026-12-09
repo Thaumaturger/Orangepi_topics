@@ -1,0 +1,136 @@
+[pp] === o4c28: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 2304 --kv-type q8_0 --serve --trace results/traces/o4_conv28.csv --policies mix48,dmix48 --groups 4 --no-verify --duration 2400 --events results/o4c28_ev (16:48:52 UTC)
+o4c28_first_1209_1648.log
+# start: 2026-12-09T16:48:55+00:00
+# exit=0 end: 2026-12-09T17:44:27+00:00
+[ctx] n_ctx 147456, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 26438 MiB
+[serve] trace results/traces/o4_conv28.csv: 112 users; warm 0 x 0 tok (own); groups 4; policies mix48,dmix48
+[serve mix48] start: 0 warm users, 112 trace users, groups 4, in flight 4
+[serve mix48] t 62 s  queued 0  prefill 7  decode 4  done 0/112  gen 13 tok  prompt 1444 tok  rss 26676 MiB
+[serve mix48] t 120 s  queued 0  prefill 17  decode 11  done 0/112  gen 64 tok  prompt 3060 tok  rss 26676 MiB
+[serve mix48] t 181 s  queued 0  prefill 11  decode 17  done 0/112  gen 158 tok  prompt 4695 tok  rss 26677 MiB
+[serve mix48] t 240 s  queued 0  prefill 5  decode 23  done 0/112  gen 290 tok  prompt 6229 tok  rss 26677 MiB
+[serve mix48] t 300 s  queued 0  prefill 0  decode 28  done 0/112  gen 641 tok  prompt 7168 tok  rss 26677 MiB
+[serve mix48] t 360 s  queued 0  prefill 0  decode 28  done 0/112  gen 1299 tok  prompt 7168 tok  rss 26677 MiB
+[serve mix48] t 420 s  queued 0  prefill 0  decode 28  done 0/112  gen 1950 tok  prompt 7168 tok  rss 26678 MiB
+[serve mix48] t 482 s  queued 0  prefill 1  decode 13  done 15/112  gen 2598 tok  prompt 7229 tok  rss 26678 MiB
+[serve mix48] t 540 s  queued 0  prefill 2  decode 13  done 27/112  gen 2759 tok  prompt 8078 tok  rss 26678 MiB
+[serve mix48] t 601 s  queued 0  prefill 1  decode 22  done 28/112  gen 3088 tok  prompt 8663 tok  rss 26678 MiB
+[serve mix48] t 660 s  queued 0  prefill 0  decode 26  done 28/112  gen 3617 tok  prompt 8858 tok  rss 26678 MiB
+[serve mix48] t 720 s  queued 0  prefill 0  decode 27  done 28/112  gen 4211 tok  prompt 8923 tok  rss 26678 MiB
+[serve mix48] t 780 s  queued 0  prefill 0  decode 24  done 31/112  gen 4834 tok  prompt 8923 tok  rss 26679 MiB
+[serve mix48] t 840 s  queued 0  prefill 0  decode 17  done 45/112  gen 5170 tok  prompt 9378 tok  rss 26679 MiB
+[serve mix48] t 901 s  queued 0  prefill 3  decode 18  done 53/112  gen 5388 tok  prompt 10158 tok  rss 26679 MiB
+[serve mix48] t 960 s  queued 0  prefill 0  decode 26  done 54/112  gen 5781 tok  prompt 10548 tok  rss 26679 MiB
+[serve mix48] t 1020 s  queued 0  prefill 0  decode 27  done 55/112  gen 6313 tok  prompt 10678 tok  rss 26679 MiB
+[serve mix48] t 1080 s  queued 0  prefill 0  decode 28  done 55/112  gen 6869 tok  prompt 10743 tok  rss 26679 MiB
+[serve mix48] t 1140 s  queued 0  prefill 0  decode 25  done 58/112  gen 7449 tok  prompt 10743 tok  rss 26679 MiB
+[serve mix48] t 1200 s  queued 0  prefill 0  decode 11  done 76/112  gen 7881 tok  prompt 11003 tok  rss 26680 MiB
+[serve mix48] t 1260 s  queued 0  prefill 0  decode 16  done 80/112  gen 8102 tok  prompt 11588 tok  rss 26680 MiB
+[serve mix48] t 1320 s  queued 0  prefill 1  decode 21  done 82/112  gen 8407 tok  prompt 12108 tok  rss 26680 MiB
+[serve mix48] t 1381 s  queued 0  prefill 0  decode 24  done 83/112  gen 8865 tok  prompt 12303 tok  rss 26680 MiB
+[serve mix48] t 1441 s  queued 0  prefill 0  decode 27  done 83/112  gen 9319 tok  prompt 12498 tok  rss 26680 MiB
+[serve mix48] t 1500 s  queued 0  prefill 0  decode 25  done 86/112  gen 9832 tok  prompt 12563 tok  rss 26680 MiB
+[serve mix48] t 1560 s  queued 0  prefill 0  decode 12  done 99/112  gen 10363 tok  prompt 12563 tok  rss 26680 MiB
+[serve mix48] t 1620 s  queued 0  prefill 0  decode 3  done 109/112  gen 10643 tok  prompt 12628 tok  rss 26680 MiB
+[serve mix48] run 1658.6 s | generated 10752 tok, 6.48 t/s | prompt 12628 tok | users done 112/112 | busy A 91%  B 93%
+[serve mix48] first-token wait s: n 112 mean 29.11 p50 10.20 p90 98.46 p99 160.53 max 164.71
+[serve mix48] new users' token interval s: n 10640 mean 3.06 p50 2.59 p90 5.07 p99 9.26 max 15.89
+[serve mix48] conv: 28 conversations, 112 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve mix48] conv first-token wait s, turn 0:              n 28 mean 88.00 p50 86.81 p90 144.50 p99 164.71 max 164.71
+[serve mix48] conv first-token wait s, later turns, KV kept: n 84 mean 9.48 p50 8.63 p90 14.45 p99 18.61 max 19.12
+[serve mix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve mix48] conv turn time s (arrival to last token), later turns: n 84 mean 285.76 p50 292.29 p90 320.10 p99 328.08 max 328.82
+[serve mix48 conv 0] tokens 832 hash dbf28cf316c9d045
+[serve mix48 conv 1] tokens 832 hash 77a38c11de78eb4a
+[serve mix48 conv 2] tokens 832 hash 45536bfa3049ea5e
+[serve mix48 conv 3] tokens 832 hash 02d6c10c2f7d22e9
+[serve mix48 conv 4] tokens 832 hash 0a258ce1606a929a
+[serve mix48 conv 5] tokens 832 hash d1ddcad72ed1ddd8
+[serve mix48 conv 6] tokens 832 hash 4776204e20685706
+[serve mix48 conv 7] tokens 832 hash e573eab7fa950db4
+[serve mix48 conv 8] tokens 832 hash 50aed4a2303dfaa8
+[serve mix48 conv 9] tokens 832 hash 87cd7a010090780d
+[serve mix48 conv 10] tokens 832 hash fb4ddfbafbcff909
+[serve mix48 conv 11] tokens 832 hash c9b536b6b3d3655f
+[serve mix48 conv 12] tokens 832 hash 8988919e321d958a
+[serve mix48 conv 13] tokens 832 hash 5e3b695e8cead8a6
+[serve mix48 conv 14] tokens 832 hash 96320efbd47a92da
+[serve mix48 conv 15] tokens 832 hash d773be31bace2b5e
+[serve mix48 conv 16] tokens 832 hash 0b184730debc6c50
+[serve mix48 conv 17] tokens 832 hash 5e353f3d2c6f95bf
+[serve mix48 conv 18] tokens 832 hash 960c18f9df3b77bf
+[serve mix48 conv 19] tokens 832 hash 4943903fb1fe25e7
+[serve mix48 conv 20] tokens 832 hash 8601f7fde0c7f7de
+[serve mix48 conv 21] tokens 832 hash 3719aecd3a47d48e
+[serve mix48 conv 22] tokens 832 hash 069e31b3d841d773
+[serve mix48 conv 23] tokens 832 hash 34506d088ad9109f
+[serve mix48 conv 24] tokens 832 hash ef0624e1a828992c
+[serve mix48 conv 25] tokens 832 hash e814bc0638643c7e
+[serve mix48 conv 26] tokens 832 hash 731ffbcc4b36a80a
+[serve mix48 conv 27] tokens 832 hash e2cec7481bd2402a
+[serve dmix48] start: 0 warm users, 112 trace users, groups 4, in flight 4
+[serve dmix48] t 62 s  queued 0  prefill 6  decode 5  done 0/112  gen 14 tok  prompt 1459 tok  rss 26681 MiB
+[serve dmix48] t 122 s  queued 0  prefill 17  decode 11  done 0/112  gen 68 tok  prompt 3090 tok  rss 26681 MiB
+[serve dmix48] t 180 s  queued 0  prefill 11  decode 17  done 0/112  gen 167 tok  prompt 4657 tok  rss 26681 MiB
+[serve dmix48] t 242 s  queued 0  prefill 5  decode 23  done 0/112  gen 303 tok  prompt 6241 tok  rss 26681 MiB
+[serve dmix48] t 300 s  queued 0  prefill 0  decode 28  done 0/112  gen 839 tok  prompt 7168 tok  rss 26681 MiB
+[serve dmix48] t 360 s  queued 0  prefill 0  decode 28  done 0/112  gen 2099 tok  prompt 7168 tok  rss 26681 MiB
+[serve dmix48] t 422 s  queued 0  prefill 2  decode 11  done 22/112  gen 2674 tok  prompt 7617 tok  rss 26681 MiB
+[serve dmix48] t 482 s  queued 0  prefill 1  decode 17  done 28/112  gen 2940 tok  prompt 8338 tok  rss 26681 MiB
+[serve dmix48] t 540 s  queued 0  prefill 0  decode 25  done 28/112  gen 3344 tok  prompt 8793 tok  rss 26681 MiB
+[serve dmix48] t 601 s  queued 0  prefill 0  decode 26  done 28/112  gen 4035 tok  prompt 8858 tok  rss 26681 MiB
+[serve dmix48] t 660 s  queued 0  prefill 0  decode 27  done 28/112  gen 4714 tok  prompt 8923 tok  rss 26681 MiB
+[serve dmix48] t 721 s  queued 0  prefill 4  decode 7  done 51/112  gen 5210 tok  prompt 9296 tok  rss 26681 MiB
+[serve dmix48] t 783 s  queued 0  prefill 1  decode 20  done 53/112  gen 5420 tok  prompt 10158 tok  rss 26681 MiB
+[serve dmix48] t 841 s  queued 0  prefill 1  decode 26  done 54/112  gen 5869 tok  prompt 10613 tok  rss 26681 MiB
+[serve dmix48] t 900 s  queued 0  prefill 0  decode 27  done 55/112  gen 6594 tok  prompt 10678 tok  rss 26681 MiB
+[serve dmix48] t 961 s  queued 0  prefill 0  decode 28  done 55/112  gen 7488 tok  prompt 10743 tok  rss 26681 MiB
+[serve dmix48] t 1020 s  queued 0  prefill 0  decode 9  done 79/112  gen 7906 tok  prompt 11068 tok  rss 26681 MiB
+[serve dmix48] t 1081 s  queued 0  prefill 1  decode 18  done 81/112  gen 8095 tok  prompt 11839 tok  rss 26681 MiB
+[serve dmix48] t 1141 s  queued 0  prefill 3  decode 21  done 82/112  gen 8485 tok  prompt 12221 tok  rss 26681 MiB
+[serve dmix48] t 1200 s  queued 0  prefill 0  decode 26  done 83/112  gen 9050 tok  prompt 12433 tok  rss 26681 MiB
+[serve dmix48] t 1261 s  queued 0  prefill 0  decode 27  done 83/112  gen 9705 tok  prompt 12498 tok  rss 26681 MiB
+[serve dmix48] t 1320 s  queued 0  prefill 0  decode 11  done 100/112  gen 10332 tok  prompt 12563 tok  rss 26681 MiB
+[serve dmix48] t 1380 s  queued 0  prefill 0  decode 2  done 110/112  gen 10681 tok  prompt 12628 tok  rss 26681 MiB
+[serve dmix48] run 1407.6 s | generated 10752 tok, 7.64 t/s | prompt 12628 tok | users done 112/112 | busy A 89%  B 89%
+[serve dmix48] first-token wait s: n 112 mean 29.55 p50 11.54 p90 97.41 p99 161.33 max 165.74
+[serve dmix48] new users' token interval s: n 10640 mean 2.43 p50 1.89 p90 4.90 p99 9.76 max 13.67
+[serve dmix48] conv: 28 conversations, 112 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve dmix48] conv first-token wait s, turn 0:              n 28 mean 87.79 p50 86.34 p90 146.35 p99 165.74 max 165.74
+[serve dmix48] conv first-token wait s, later turns, KV kept: n 84 mean 10.14 p50 9.10 p90 15.24 p99 18.68 max 20.61
+[serve dmix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve dmix48] conv turn time s (arrival to last token), later turns: n 84 mean 235.51 p50 241.85 p90 276.63 p99 292.58 max 293.35
+[serve dmix48 conv 0] tokens 832 hash dbf28cf316c9d045
+[serve dmix48 conv 1] tokens 832 hash 77a38c11de78eb4a
+[serve dmix48 conv 2] tokens 832 hash 45536bfa3049ea5e
+[serve dmix48 conv 3] tokens 832 hash 02d6c10c2f7d22e9
+[serve dmix48 conv 4] tokens 832 hash 0a258ce1606a929a
+[serve dmix48 conv 5] tokens 832 hash d1ddcad72ed1ddd8
+[serve dmix48 conv 6] tokens 832 hash 4776204e20685706
+[serve dmix48 conv 7] tokens 832 hash e573eab7fa950db4
+[serve dmix48 conv 8] tokens 832 hash 50aed4a2303dfaa8
+[serve dmix48 conv 9] tokens 832 hash 87cd7a010090780d
+[serve dmix48 conv 10] tokens 832 hash fb4ddfbafbcff909
+[serve dmix48 conv 11] tokens 832 hash c9b536b6b3d3655f
+[serve dmix48 conv 12] tokens 832 hash 8988919e321d958a
+[serve dmix48 conv 13] tokens 832 hash 5e3b695e8cead8a6
+[serve dmix48 conv 14] tokens 832 hash 96320efbd47a92da
+[serve dmix48 conv 15] tokens 832 hash d773be31bace2b5e
+[serve dmix48 conv 16] tokens 832 hash 0b184730debc6c50
+[serve dmix48 conv 17] tokens 832 hash 5e353f3d2c6f95bf
+[serve dmix48 conv 18] tokens 832 hash 960c18f9df3b77bf
+[serve dmix48 conv 19] tokens 832 hash 4943903fb1fe25e7
+[serve dmix48 conv 20] tokens 832 hash 8601f7fde0c7f7de
+[serve dmix48 conv 21] tokens 832 hash 3719aecd3a47d48e
+[serve dmix48 conv 22] tokens 832 hash 069e31b3d841d773
+[serve dmix48 conv 23] tokens 832 hash 34506d088ad9109f
+[serve dmix48 conv 24] tokens 832 hash ef0624e1a828992c
+[serve dmix48 conv 25] tokens 832 hash e814bc0638643c7e
+[serve dmix48 conv 26] tokens 832 hash 731ffbcc4b36a80a
+[serve dmix48 conv 27] tokens 832 hash e2cec7481bd2402a
+min avail MiB 4224 tmax 80000
+o4c28_last_1209_1648.log
+# start: 2026-12-09T16:48:53+00:00
+# exit=143 end: 2026-12-09T17:44:41+00:00
+min avail MiB 5872 tmax 79000
+[pp] o4c28 done (17:44:47 UTC)

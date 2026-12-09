@@ -1,0 +1,42 @@
+[pp] === o4sm: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 2304 --kv-type q8_0 --serve --trace results/traces/e4_smoke.csv --policies mix48,dmix48 --groups 4 --no-verify --events results/o4sm_ev (16:26:48 UTC)
+o4sm_first_1209_1626.log
+# start: 2026-12-09T16:26:51+00:00
+# exit=0 end: 2026-12-09T16:36:29+00:00
+[ctx] n_ctx 147456, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 26437 MiB
+[serve] trace results/traces/e4_smoke.csv: 12 users; warm 0 x 0 tok (own); groups 4; policies mix48,dmix48
+[serve mix48] start: 0 warm users, 12 trace users, groups 4, in flight 4
+[serve mix48] t 60 s  queued 0  prefill 0  decode 4  done 0/12  gen 22 tok  prompt 1200 tok  rss 26705 MiB
+[serve mix48] t 120 s  queued 0  prefill 0  decode 1  done 8/12  gen 142 tok  prompt 1365 tok  rss 26705 MiB
+[serve mix48] run 156.9 s | generated 192 tok, 1.22 t/s | prompt 1464 tok | users done 12/12 | busy A 59%  B 58%
+[serve mix48] first-token wait s: n 12 mean 10.78 p50 4.00 p90 28.95 p99 33.69 max 33.69
+[serve mix48] new users' token interval s: n 180 mean 1.00 p50 0.69 p90 0.95 p99 7.98 max 8.55
+[serve mix48] conv: 4 conversations, 12 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve mix48] conv first-token wait s, turn 0:              n 4 mean 25.77 p50 28.95 p90 33.69 p99 33.69 max 33.69
+[serve mix48] conv first-token wait s, later turns, KV kept: n 8 mean 3.28 p50 2.73 p90 4.00 p99 5.71 max 5.71
+[serve mix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve mix48] conv turn time s (arrival to last token), later turns: n 8 mean 12.91 p50 12.68 p90 16.79 p99 18.18 max 18.18
+[serve mix48 conv 0] tokens 412 hash f34061936bd13e6e
+[serve mix48 conv 1] tokens 412 hash 215171e6dab92a05
+[serve mix48 conv 2] tokens 412 hash 0ffba5db42529bbe
+[serve mix48 conv 3] tokens 412 hash 8e403d9cc016ff31
+[serve dmix48] start: 0 warm users, 12 trace users, groups 4, in flight 4
+[serve dmix48] t 60 s  queued 0  prefill 0  decode 4  done 0/12  gen 30 tok  prompt 1200 tok  rss 26705 MiB
+[serve dmix48] t 128 s  queued 0  prefill 0  decode 1  done 9/12  gen 145 tok  prompt 1398 tok  rss 26705 MiB
+[serve dmix48] run 153.3 s | generated 192 tok, 1.25 t/s | prompt 1464 tok | users done 12/12 | busy A 56%  B 55%
+[serve dmix48] first-token wait s: n 12 mean 10.73 p50 3.51 p90 28.92 p99 33.66 max 33.66
+[serve dmix48] new users' token interval s: n 180 mean 0.91 p50 0.52 p90 0.90 p99 7.98 max 8.55
+[serve dmix48] conv: 4 conversations, 12 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve dmix48] conv first-token wait s, turn 0:              n 4 mean 25.74 p50 28.92 p90 33.66 p99 33.66 max 33.66
+[serve dmix48] conv first-token wait s, later turns, KV kept: n 8 mean 3.22 p50 2.73 p90 3.51 p99 5.52 max 5.52
+[serve dmix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve dmix48] conv turn time s (arrival to last token), later turns: n 8 mean 12.79 p50 12.44 p90 16.52 p99 17.69 max 17.69
+[serve dmix48 conv 0] tokens 412 hash f34061936bd13e6e
+[serve dmix48 conv 1] tokens 412 hash 215171e6dab92a05
+[serve dmix48 conv 2] tokens 412 hash 0ffba5db42529bbe
+[serve dmix48 conv 3] tokens 412 hash 8e403d9cc016ff31
+min avail MiB 4214 tmax 76000
+o4sm_last_1209_1626.log
+# start: 2026-12-09T16:26:48+00:00
+# exit=143 end: 2026-12-09T16:36:40+00:00
+min avail MiB 5847 tmax 76000
+[pp] o4sm done (16:36:47 UTC)

@@ -52,6 +52,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <functional>
+#include <map>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -590,6 +592,9 @@ static void config_pass(first_t & F, const ref_t & r, int R, int M) {
 //                     pauses; the behaviour of --configs and of a server without chunked prefill)
 //             mix<C>: every batch holds the ready decode users of one group plus up to C prompt tokens, rounded so
 //                     that the batch is a multiple of 16 rows (6.23); with no decode user anywhere, chunks of 512
+//             dmix<C>: as mix<C>, but without fixed groups (O4): each batch takes the ready decode users that have
+//                     waited longest, up to a size chosen from the 6.23 cost model (dyn_target) so that one round
+//                     of all decode users is shortest; --groups is then unused, --inflight D caps the batches
 //         --groups M     decode users are split into M groups (one batch each, like micro-batches; default 3)
 //         --inflight D   batches in flight (default M)
 //         --warm N --warm-prefix P [--warm-shared]   N users already sit with a P-token context and keep
@@ -639,7 +644,44 @@ static std::vector<arrival_t> load_trace(const std::string & path) {
     return v;
 }
 
-struct policy_t { std::string name; bool stw = false; int chunk = 0; };
+struct policy_t { std::string name; bool stw = false, dyn = false; int chunk = 0; };
+
+// O4 (dmix<C>): cost of one decode batch of s rows on the whole model, the 6.23 model in seconds: a 16-row gemm group
+// 1.27, a 4-row group 0.39, a leftover row (one gemv each) 0.25, plus about 0.1 per batch (B=8 0.875 s, B=12 1.254 s)
+static double batch_cost(int s) {
+    return s <= 0 ? 0.0 : 0.10 + 1.27 * (s / 16) + 0.39 * ((s % 16) / 4) + 0.25 * (s % 4);
+}
+
+// O4: split n decode users into at most D batches so that the period of one round (every user gets one token) is
+// shortest. A batch cannot be sent again before its reply is back, so the period is at least the whole cost of the
+// largest batch, and every stage works through 1/n_stages of every batch: period = max(max cost, sum cost / n_stages).
+// Returns { size of the largest batch, number of batches }: at most that many decode batches are in flight, each filled
+// up to that size from the users that have waited longest (a straggler waits for the next batch instead of going alone).
+static std::pair<int, int> dyn_target(int n, int D, int n_stages) {
+    static std::map<std::pair<int, int>, std::pair<int, int>> memo;
+    if (n <= 0) return { 0, 0 };
+    const auto key = std::make_pair(n, D);
+    const auto it = memo.find(key);
+    if (it != memo.end()) return it->second;
+    double best = 1e18; int best_s = n, best_g = 1;
+    // parts in non-increasing order: s1 >= s2 >= ... (at most D parts)
+    std::function<void(int, int, int, double, double, int)> rec = [&](int left, int maxp, int parts, double sum, double mx, int s1) {
+        if (left == 0) {
+            const double per = std::max(mx, sum / n_stages);
+            if (per < best - 1e-9) { best = per; best_s = s1; best_g = parts; }
+            return;
+        }
+        if (parts == D) return;
+        for (int p = std::min(left, maxp); p >= 1; --p) {
+            if ((long) p * (D - parts) < left) break; // the remaining parts cannot hold the rest
+            const double c = batch_cost(p);
+            rec(left - p, p, parts + 1, sum + c, std::max(mx, c), parts == 0 ? p : s1);
+        }
+    };
+    rec(n, n, 0, 0.0, 0.0, 0);
+    memo[key] = { best_s, best_g };
+    return memo[key];
+}
 
 static std::vector<policy_t> parse_policies(const std::string & s) {
     std::vector<policy_t> v;
@@ -650,7 +692,8 @@ static std::vector<policy_t> parse_policies(const std::string & s) {
         p.name = it;
         if (it == "stw") p.stw = true;
         else if (it.rfind("mix", 0) == 0 && std::atoi(it.c_str() + 3) > 0) p.chunk = std::min(512, std::atoi(it.c_str() + 3));
-        else die("--policies: use stw or mix<C>");
+        else if (it.rfind("dmix", 0) == 0 && std::atoi(it.c_str() + 4) > 0) { p.dyn = true; p.chunk = std::min(512, std::atoi(it.c_str() + 4)); }
+        else die("--policies: use stw, mix<C> or dmix<C>");
         v.push_back(p);
     }
     if (v.empty()) die("--policies is empty");
@@ -888,6 +931,36 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
             int budget = 0; // prompt tokens in this batch
             if (pol.stw && any_pre) {
                 budget = 512;
+            } else if (pol.dyn) {
+                // O4: no fixed groups; take up to dyn_target ready users, those that have waited longest first
+                int n_act = 0;
+                std::vector<std::pair<double, int>> ready;
+                for (size_t i = 0; i < us.size(); ++i) {
+                    const user_t & u = us[i];
+                    if (u.state != U_DECODE) continue;
+                    n_act++;
+                    if (!u.inflight) ready.push_back({ u.t_tok.empty() ? -1.0 : u.t_tok.back(), (int) i });
+                }
+                std::sort(ready.begin(), ready.end());
+                const std::pair<int, int> tg = dyn_target(n_act, D, 2);
+                const int target = std::min(512, tg.first);
+                int n_dec_bat = 0;
+                for (const flight_t & q : fl) if (!q.ctrl && q.n_dec > 0) n_dec_bat++;
+                if (n_dec_bat >= tg.second) ready.clear(); // enough decode batches in flight: the ready users wait
+                for (const auto & rd : ready) {
+                    if (f.n_dec >= target) break;
+                    user_t & u = us[rd.second];
+                    tk.push_back(u.next);
+                    meta.push_back({ u.pos, u.seat, 1 });
+                    f.out.push_back(rd.second);
+                    u.inflight = true;
+                    f.n_dec++;
+                }
+                if (any_pre) {
+                    budget = any_dec ? pol.chunk : 512;
+                    if (f.n_dec > 0) budget = (f.n_dec + budget + 15) / 16 * 16 - f.n_dec;
+                    budget = std::min(budget, 512 - f.n_dec);
+                }
             } else {
                 for (int k = 0; k < M && f.n_dec == 0; ++k) {
                     const int g = (next_group + k) % M;

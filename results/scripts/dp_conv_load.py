@@ -13,6 +13,13 @@ of the same conversation finished (closed loop, the same rule as llama-pp-stage 
 The events file has the columns of llama-pp-stage --serve (t,kind,uid,seat,pos,conv,turn,plen,p0), seat = server
 index. The "fin" row carries plen = prompt tokens the server processed (timings.prompt_n) and p0 = prompt tokens it
 reused from its cache, so a turn > 0 with a small p0 is a re-prefill.
+
+--swap NP (O2): this script assigns the NP slots of every server itself (id_slot). A conversation goes back to the
+slot that still holds it; otherwise it takes an empty slot or the least recently used idle one. Before that slot is
+given away, its conversation's KV is saved to the server's disk (POST /slots/<id>?action=save, needs llama-server
+--slot-save-path), and a conversation that was saved is restored into its new slot (action=restore) before its
+turn is sent, so it does not re-prefill. After a restore the file is deleted (--swap-ssh host list, ssh rm), so a
+board holds at most (its conversations - NP) files. Events "save" / "restore": pos = tokens, plen = time in ms.
 """
 import argparse
 import http.client
@@ -28,6 +35,9 @@ ap.add_argument("--servers", required=True, help="host:port,host:port,...")
 ap.add_argument("--events", required=True)
 ap.add_argument("--duration", type=float, default=0.0, help="stop starting turns after this many seconds")
 ap.add_argument("--seed", type=int, default=1)
+ap.add_argument("--swap", type=int, default=0, help="O2: slots per server; save/restore evicted conversations")
+ap.add_argument("--swap-ssh", default="", help="ssh host of every server (comma separated), to delete restored files")
+ap.add_argument("--swap-dir", default="/home/orangepi/kvswap", help="--slot-save-path of the servers")
 a = ap.parse_args()
 
 servers = [s.strip() for s in a.servers.split(",") if s.strip()]
@@ -85,6 +95,77 @@ def event(t, kind, uid, seat, pos, conv, turn, plen, p0):
         ev.write(f"{t:.4f},{kind},{uid},{seat},{pos},{conv},{turn},{plen},{p0}\n")
 
 
+class Board:
+    """O2 slot manager of one server: which conversation every slot holds, which are busy, which are on disk."""
+
+    def __init__(self, idx, n):
+        self.idx, self.n = idx, n
+        self.conv = [None] * n        # conversation whose KV the slot holds
+        self.busy = [False] * n
+        self.t_last = [0.0] * n
+        self.saved, self.saving = set(), set()
+        self.cv = threading.Condition()
+
+    def acquire(self, c):
+        with self.cv:
+            while True:
+                if c in self.saving:          # its own save is still being written
+                    self.cv.wait()
+                    continue
+                if c in self.conv:
+                    s = self.conv.index(c)
+                    if not self.busy[s]:
+                        self.busy[s] = True
+                        return s, None, False
+                free = [s for s in range(self.n) if not self.busy[s]]
+                if not free:
+                    self.cv.wait()
+                    continue
+                empty = [s for s in free if self.conv[s] is None]
+                s = empty[0] if empty else min(free, key=lambda x: self.t_last[x])
+                victim = self.conv[s]
+                if victim is not None:
+                    self.saving.add(victim)
+                self.conv[s], self.busy[s] = c, True
+                restore = c in self.saved
+                return s, victim, restore
+
+    def saved_done(self, victim, ok):
+        with self.cv:
+            self.saving.discard(victim)
+            if ok:
+                self.saved.add(victim)
+            self.cv.notify_all()
+
+    def restored(self, c):
+        with self.cv:
+            self.saved.discard(c)
+
+    def release(self, s):
+        with self.cv:
+            self.busy[s] = False
+            self.t_last[s] = now()
+            self.cv.notify_all()
+
+
+boards = [Board(i, a.swap) for i in range(len(servers))] if a.swap > 0 else []
+ssh_hosts = [h for h in a.swap_ssh.split(",") if h]
+
+
+def slot_action(server, s, action, fname):
+    conn, resp = post(server, f"/slots/{s}?action={action}", {"filename": fname})
+    d = json.loads(resp.read())
+    conn.close()
+    return d
+
+
+def rm_file(seat, fname):
+    if seat < len(ssh_hosts):
+        import subprocess
+        subprocess.run(["ssh", "-o", "BatchMode=yes", ssh_hosts[seat], f"rm -f {a.swap_dir}/{fname}"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def run_conv(c, turns):
     seat = c % len(servers)
     server = servers[seat]
@@ -102,6 +183,35 @@ def run_conv(c, turns):
         event(due, "arr", uid, seat, 0, c, k, len(prompt), 0)
         body = {"prompt": prompt, "n_predict": g, "stream": True, "cache_prompt": True, "ignore_eos": True,
                 "temperature": 0.0, "top_k": 1, "return_tokens": True, "n_probs": 0}
+        slot = -1
+        if boards:
+            B = boards[seat]
+            slot, victim, restore = B.acquire(c)
+            body["id_slot"] = slot
+            if victim is not None:
+                try:
+                    d = slot_action(server, slot, "save", f"conv{victim}.bin")
+                    event(now(), "save", -1, seat, int(d.get("n_saved", d.get("n_tokens", -1))), victim, -1,
+                          int(d.get("timings", {}).get("save_ms", -1)), slot)
+                    B.saved_done(victim, True)
+                    print(f"[dp] t {now():.0f} s save conv {victim} server {seat} slot {slot}: {d.get('n_saved')} tok "
+                          f"{d.get('n_written', 0) / 1e6:.0f} MB {d.get('timings', {}).get('save_ms', 0):.0f} ms", flush=True)
+                except Exception as e:
+                    B.saved_done(victim, False)
+                    with lock:
+                        errors.append(f"save conv {victim} slot {slot}: {e}")
+            if restore:
+                try:
+                    d = slot_action(server, slot, "restore", f"conv{c}.bin")
+                    event(now(), "restore", uid, seat, int(d.get("n_restored", d.get("n_tokens", -1))), c, k,
+                          int(d.get("timings", {}).get("restore_ms", -1)), slot)
+                    B.restored(c)
+                    print(f"[dp] t {now():.0f} s restore conv {c} server {seat} slot {slot}: {d.get('n_restored')} tok "
+                          f"{d.get('n_read', 0) / 1e6:.0f} MB {d.get('timings', {}).get('restore_ms', 0):.0f} ms", flush=True)
+                    threading.Thread(target=rm_file, args=(seat, f"conv{c}.bin"), daemon=True).start()
+                except Exception as e:
+                    with lock:
+                        errors.append(f"restore conv {c} slot {slot}: {e}")
         try:
             conn, resp = post(server, "/completion", body, stream=True)
             gen, timings, first = [], None, True
@@ -128,7 +238,11 @@ def run_conv(c, turns):
         except Exception as e:  # keep the other conversations running, report at the end
             with lock:
                 errors.append(f"conv {c} turn {k}: {e}")
+            if slot >= 0:
+                boards[seat].release(slot)
             return
+        if slot >= 0:
+            boards[seat].release(slot)
         if len(gen) != g:
             with lock:
                 errors.append(f"conv {c} turn {k}: {len(gen)} tokens instead of {g} (no token ids in the stream?)")

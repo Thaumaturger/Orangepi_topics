@@ -6,7 +6,9 @@
 # while the history is shorter than the 1024-token window (pos_min_thold clamps to 0, so pos_min 0 >= 0 always asks for one).
 # SRV defaults to ~/llama.cpp-srv/build-srv/bin/llama-server: 330f0189c + a one-line fix (pos_min > 0 && ...) in
 # tools/server/server-context.cpp:4252, so an appended prompt reuses the whole slot KV, as the pipeline does.
-# usage: serve_e4_dp.sh <name> <trace (local path)> [NP] [CTX] [duration_s]
+# SWAP=1 (O2): servers get --slot-save-path ~/kvswap (emptied first) and dp_conv_load.py --swap NP assigns the slots,
+# saving an evicted conversation's KV to disk and restoring it on its next turn instead of re-prefilling it.
+# usage: [SWAP=1] serve_e4_dp.sh <name> <trace (local path)> [NP] [CTX] [duration_s]
 #   e.g. serve_e4_dp.sh e4dp traces/e4_conv64.csv 24 2304 14400
 cd "$(dirname "$0")"
 NAME=${1:?name}; TRACE=${2:?trace}; NP=${3:-24}; CTX=${4:-2304}; DUR=${5:-0}
@@ -19,9 +21,13 @@ for n in node1 node2; do
     $SSH $n "cat /sys/devices/system/cpu/cpufreq/policy*/scaling_governor | sort -u" | grep -qx performance || { echo "[dp] $n governor not performance, abort"; exit 2; }
     a=$($SSH $n 'grep -c "^aipu " /proc/modules'); [ "$a" = "0" ] || { echo "[dp] $n aipu loaded, abort"; exit 5; }
 done
-echo "[dp] === $NAME: np $NP ctx/slot $CTX server $SRV trace $TRACE ($(date -u +%T) UTC)"
+echo "[dp] === $NAME: np $NP ctx/slot $CTX swap ${SWAP:-0} server $SRV trace $TRACE ($(date -u +%T) UTC)"
 for n in node1 node2; do
     S="OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 $SRV -m $M -np $NP -kvu --kv-unified-per-slot $CTX --cache-ram 0 --ctx-checkpoints 0 -ctk q8_0 -ctv q8_0 -fa on -lm dio -t 8 -tb 8 --host ${IP[$n]} --port 8080 --no-webui"
+    if [ "${SWAP:-0}" = 1 ]; then
+        $SSH $n 'mkdir -p ~/kvswap && rm -f ~/kvswap/conv*.bin'
+        S="$S --slot-save-path /home/orangepi/kvswap"
+    fi
     $SSH $n "cd ~/llama.cpp; dd if=$M iflag=nocache count=0 status=none; setsid nohup bash ~/run_bench.sh ${NAME}_srv '$S' > /dev/null 2>&1 < /dev/null & disown"
 done
 # wait until both servers answer /health (model load about 4-5 min)
@@ -33,10 +39,11 @@ for n in node1 node2; do
     done
     echo "[dp] $n: $(curl -s -m 5 http://${IP[$n]}:8080/health) avail MiB $($SSH $n "free -m | awk 'NR==2{print \$7}'")"
 done
-python dp_conv_load.py --trace "$TRACE" --servers "${IP[node1]}:8080,${IP[node2]}:8080" --events "../raw/serve/${NAME}_ev.csv" ${DUR:+--duration $DUR}
+SW=""; [ "${SWAP:-0}" = 1 ] && SW="--swap $NP --swap-ssh node1,node2 --swap-dir /home/orangepi/kvswap"
+python dp_conv_load.py --trace "$TRACE" --servers "${IP[node1]}:8080,${IP[node2]}:8080" --events "../raw/serve/${NAME}_ev.csv" ${DUR:+--duration $DUR} $SW
 RC=$?
 for n in node1 node2; do
-    $SSH $n 'p=$(pgrep -x llama-server); [ -n "$p" ] && kill $p'
+    $SSH $n 'p=$(pgrep -x llama-server); [ -n "$p" ] && kill $p; rm -f ~/kvswap/conv*.bin 2>/dev/null; true'
 done
 sleep 5
 for n in node1 node2; do

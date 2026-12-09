@@ -1,0 +1,44 @@
+[dp] === o2sm: np 1 ctx/slot 512 swap 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_smoke.csv (16:36:59 UTC)
+[dp] node1: {"status":"ok"} avail MiB 13279
+[dp] node2: {"status":"ok"} avail MiB 13276
+[dp] 12 turns in 4 conversations, 2 servers, token pool 7444
+[dp] t 30 s save conv 1 server 1 slot 0: 315 tok 151 MB 67 ms
+[dp] t 48 s save conv 2 server 0 slot 0: 315 tok 151 MB 76 ms
+[dp] t 60 s, 4 conversations still running
+[dp] t 66 s save conv 3 server 1 slot 0: 315 tok 151 MB 65 ms
+[dp] t 66 s restore conv 1 server 1 slot 0: 315 tok 151 MB 30 ms
+[dp] t 75 s save conv 0 server 0 slot 0: 315 tok 151 MB 73 ms
+[dp] t 75 s restore conv 2 server 0 slot 0: 315 tok 151 MB 31 ms
+[dp] t 99 s save conv 1 server 1 slot 0: 363 tok 174 MB 22622 ms
+[dp] t 99 s restore conv 3 server 1 slot 0: 315 tok 151 MB 27 ms
+[dp] t 120 s, 3 conversations still running
+[dp] t 122 s save conv 3 server 1 slot 0: 363 tok 174 MB 13241 ms
+[dp] t 122 s restore conv 1 server 1 slot 0: 363 tok 174 MB 34 ms
+[dp] t 147 s save conv 1 server 1 slot 0: 411 tok 197 MB 16023 ms
+[dp] t 147 s restore conv 3 server 1 slot 0: 363 tok 174 MB 32 ms
+[dp] t 155 s save conv 2 server 0 slot 0: 411 tok 197 MB 20741 ms
+[dp] t 155 s restore conv 0 server 0 slot 0: 315 tok 151 MB 28 ms
+[dp] t 180 s, 0 conversations still running
+[dp] done in 180.0 s, 0 errors
+== node1 o2sm_srv_1209_1637.log
+# start: 2026-12-09T16:37:00+00:00
+0.00.003.274 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.32.498.971 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-09T16:48:42+00:00
+min avail MiB 13169 tmax 73000 swap_kb max 3208
+== node2 o2sm_srv_1209_1637.log
+# start: 2026-12-09T16:37:01+00:00
+0.00.002.916 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.29.295.563 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-09T16:48:43+00:00
+min avail MiB 13174 tmax 75000 swap_kb max 0
+== ../raw/serve/o2sm_ev.csv: 12 turns arrived, 12 finished, run 179.5 s, generated 192 tok (1.07 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 4  mean 28.37  p50 32.58  p90 39.66  p99 39.66  max 39.66
+  first-token wait s, later, cache kept : n 8  mean 17.43  p50 23.02  p90 26.13  p99 36.82  max 36.82
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 8  mean 17.43  p50 23.02  p90 26.13  p99 36.82  max 36.82
+  turn time s (arrival to last token), later: n 8  mean 24.43  p50 30.02  p90 33.14  p99 43.85  max 43.85
+  token interval s                      : n 180  mean 0.47  p50 0.47  p90 0.47  p99 0.47  max 0.47
+  turns in progress every 600 s: 0:0
+[dp] o2sm done rc 0 (16:48:49 UTC)
