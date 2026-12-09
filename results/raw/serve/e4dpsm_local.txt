@@ -1,0 +1,30 @@
+[dp] === e4dpsm: np 1 ctx/slot 512 trace traces/e4_smoke.csv (14:18:04 UTC)
+[dp] node1: {"status":"ok"} avail MiB 13361
+[dp] node2: {"status":"ok"} avail MiB 13337
+[dp] 12 turns in 4 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 4 conversations still running
+[dp] t 120 s, 4 conversations still running
+[dp] t 180 s, 2 conversations still running
+[dp] done in 200.0 s, 0 errors
+== node1 e4dpsm_srv_1208_1418.log
+# start: 2026-12-08T14:18:22+00:00
+0.00.007.561 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.29.284.406 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-08T14:30:24+00:00
+min avail MiB 12779 tmax 73000 swap_kb max 0
+== node2 e4dpsm_srv_1208_1418.log
+# start: 2026-12-08T14:18:23+00:00
+0.00.066.505 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.30.846.832 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-08T14:30:25+00:00
+min avail MiB 13056 tmax 75000 swap_kb max 0
+== ../raw/serve/e4dpsm_ev.csv: 12 turns arrived, 12 finished, run 199.2 s, generated 192 tok (0.96 t/s)
+  re-prefills: 6 later turns (2184 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 4  mean 28.63  p50 32.77  p90 40.11  p99 40.11  max 40.11
+  first-token wait s, later, cache kept : n 2  mean 4.52  p50 4.53  p90 4.53  p99 4.53  max 4.53
+  first-token wait s, later, re-prefill : n 6  mean 39.00  p50 44.92  p90 58.16  p99 58.16  max 58.16
+  first-token wait s, all later turns   : n 8  mean 30.38  p50 32.81  p90 46.70  p99 58.16  max 58.16
+  turn time s (arrival to last token), later: n 8  mean 37.38  p50 39.83  p90 53.68  p99 65.18  max 65.18
+  token interval s                      : n 180  mean 0.47  p50 0.47  p90 0.47  p99 0.47  max 0.47
+  turns in progress every 600 s: 0:0
+[dp] e4dpsm done rc 0 (14:30:13 UTC)

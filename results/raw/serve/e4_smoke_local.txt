@@ -1,0 +1,56 @@
+[pp] === e4smA: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 4 --ctx-seq 512 --kv-type q8_0 --serve --trace results/traces/e4_smoke.csv --policies mix48 --groups 2 --no-verify --events results/e4smA_ev (14:01:17 UTC)
+e4smA_first_1208_1401.log
+# start: 2026-12-08T14:01:38+00:00
+# exit=0 end: 2026-12-08T14:08:40+00:00
+[ctx] n_ctx 2048, n_batch 2048, n_seq_max 4, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 9537 MiB
+[serve] trace results/traces/e4_smoke.csv: 12 users; warm 0 x 0 tok (own); groups 2; policies mix48
+[serve mix48] start: 0 warm users, 12 trace users, groups 2, in flight 2
+[serve mix48] t 60 s  queued 0  prefill 0  decode 4  done 0/12  gen 19 tok  prompt 1200 tok  rss 9672 MiB
+[serve mix48] t 120 s  queued 0  prefill 0  decode 0  done 9/12  gen 144 tok  prompt 1365 tok  rss 9672 MiB
+[serve mix48] run 156.8 s | generated 192 tok, 1.22 t/s | prompt 1464 tok | users done 12/12 | busy A 57%  B 56%
+[serve mix48] first-token wait s: n 12 mean 11.10 p50 5.79 p90 31.51 p99 32.13 max 32.13
+[serve mix48] new users' token interval s: n 180 mean 0.97 p50 0.74 p90 0.86 p99 4.76 max 5.00
+[serve mix48] conv: 4 conversations, 12 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve mix48] conv first-token wait s, turn 0:              n 4 mean 25.83 p50 31.51 p90 32.13 p99 32.13 max 32.13
+[serve mix48] conv first-token wait s, later turns, KV kept: n 8 mean 3.74 p50 2.75 p90 5.79 p99 7.54 max 7.54
+[serve mix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve mix48] conv turn time s (arrival to last token), later turns: n 8 mean 13.28 p50 12.69 p90 18.70 p99 18.74 max 18.74
+[serve mix48 conv 0] tokens 412 hash f34061936bd13e6e
+[serve mix48 conv 1] tokens 412 hash 215171e6dab92a05
+[serve mix48 conv 2] tokens 412 hash 0ffba5db42529bbe
+[serve mix48 conv 3] tokens 412 hash 8e403d9cc016ff31
+min avail MiB 21340 tmax 69000
+e4smA_last_1208_1401.log
+# start: 2026-12-08T14:01:36+00:00
+# exit=143 end: 2026-12-08T14:08:41+00:00
+min avail MiB 21867 tmax 67000
+[pp] e4smA done (14:08:30 UTC)
+[pp] === e4smB: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 2 --ctx-seq 512 --kv-type q8_0 --serve --trace results/traces/e4_smoke.csv --policies mix48 --groups 2 --no-verify --events results/e4smB_ev (14:08:32 UTC)
+e4smB_first_1208_1408.log
+# start: 2026-12-08T14:08:54+00:00
+# exit=0 end: 2026-12-08T14:17:45+00:00
+[ctx] n_ctx 1024, n_batch 1024, n_seq_max 2, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 9293 MiB
+[serve] trace results/traces/e4_smoke.csv: 12 users; warm 0 x 0 tok (own); groups 2; policies mix48
+[serve mix48] start: 0 warm users, 12 trace users, groups 2, in flight 2
+[serve mix48] t 60 s  queued 0  prefill 1  decode 1  done 2/12  gen 34 tok  prompt 1011 tok  rss 9434 MiB
+[serve mix48] t 120 s  queued 1  prefill 0  decode 2  done 4/12  gen 87 tok  prompt 1896 tok  rss 9460 MiB
+[serve mix48] t 181 s  queued 2  prefill 1  decode 1  done 7/12  gen 127 tok  prompt 2973 tok  rss 9460 MiB
+[serve mix48] t 248 s  queued 0  prefill 1  decode 1  done 10/12  gen 161 tok  prompt 4176 tok  rss 9480 MiB
+[serve mix48] run 268.4 s | generated 192 tok, 0.72 t/s | prompt 4176 tok | users done 12/12 | busy A 71%  B 67%
+[serve mix48] first-token wait s: n 12 mean 40.78 p50 39.98 p90 61.38 p99 74.30 max 74.30
+[serve mix48] new users' token interval s: n 180 mean 1.15 p50 0.48 p90 4.11 p99 11.84 max 13.62
+[serve mix48] conv: 4 conversations, 12 turns, 10 evictions, 8 re-prefills (2720 tok)
+[serve mix48] conv first-token wait s, turn 0:              n 4 mean 29.32 p50 37.95 p90 41.53 p99 41.53 max 41.53
+[serve mix48] conv first-token wait s, later turns, KV kept: n 0
+[serve mix48] conv first-token wait s, later turns, re-prefill: n 8 mean 46.51 p50 48.28 p90 61.38 p99 74.30 max 74.30
+[serve mix48] conv turn time s (arrival to last token), later turns: n 8 mean 62.45 p50 68.58 p90 75.39 p99 94.64 max 94.64
+[serve mix48 conv 0] tokens 412 hash f34061936bd13e6e
+[serve mix48 conv 1] tokens 412 hash 215171e6dab92a05
+[serve mix48 conv 2] tokens 412 hash 0ffba5db42529bbe
+[serve mix48 conv 3] tokens 412 hash 8e403d9cc016ff31
+min avail MiB 21520 tmax 73000
+e4smB_last_1208_1408.log
+# start: 2026-12-08T14:08:51+00:00
+# exit=143 end: 2026-12-08T14:18:01+00:00
+min avail MiB 22043 tmax 73000
+[pp] e4smB done (14:17:49 UTC)

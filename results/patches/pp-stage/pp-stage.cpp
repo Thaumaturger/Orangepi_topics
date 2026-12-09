@@ -599,20 +599,43 @@ static void config_pass(first_t & F, const ref_t & r, int R, int M) {
 //         --events PFX   write every event to PFX_<policy>.csv (t,kind,uid,seat,pos; uid -1 = warm user)
 // Users take the lowest free seat (= sequence id) first come first served; a user that has generated gen_len
 // tokens leaves and its seat is freed on every stage (PP_SEQFREE, queued behind the batches in flight).
+//
+// Conversations (multi-turn, E4): a trace whose lines are conv,turn,t,msg_len,gen_len. Turn 0 arrives at t (absolute);
+// turn k > 0 arrives t seconds after turn k-1 of the same conversation finished (think time). A conversation keeps
+// its seat and its KV between turns, so a later turn only prefills its new message (plus the last generated token,
+// which was never fed). With no free seat, the conversation that has been idle longest loses its seat (PP_SEQFREE,
+// event "evict"); when it comes back its whole history is prefilled again (event "adm" with p0 0, counted as a
+// re-prefill). Events get the extra columns conv,turn,plen,p0.
 
-struct arrival_t { double t; int plen; int glen; };
+struct arrival_t { double t; int plen; int glen; int conv = -1; int turn = 0; };
 
 static std::vector<arrival_t> load_trace(const std::string & path) {
     std::vector<arrival_t> v;
     std::ifstream f(path);
     if (!f) die("cannot read --trace file");
     std::string line;
+    int n_conv_lines = 0;
     while (std::getline(f, line)) {
         if (line.empty() || line[0] == '#') continue;
         arrival_t a;
+        if (sscanf(line.c_str(), "%d,%d,%lf,%d,%d", &a.conv, &a.turn, &a.t, &a.plen, &a.glen) == 5 && a.glen > 0 && a.plen > 0) {
+            v.push_back(a); n_conv_lines++;
+            continue;
+        }
+        a.conv = -1; a.turn = 0;
         if (sscanf(line.c_str(), "%lf,%d,%d", &a.t, &a.plen, &a.glen) == 3 && a.glen > 0) v.push_back(a);
     }
-    std::stable_sort(v.begin(), v.end(), [](const arrival_t & x, const arrival_t & y) { return x.t < y.t; });
+    if (n_conv_lines > 0 && n_conv_lines != (int) v.size()) die("--trace mixes conversation lines and single-user lines");
+    if (n_conv_lines > 0) {
+        // conversation, then turn order; the turns of a conversation must be 0, 1, 2, ...
+        std::stable_sort(v.begin(), v.end(), [](const arrival_t & x, const arrival_t & y) { return x.conv != y.conv ? x.conv < y.conv : x.turn < y.turn; });
+        for (size_t i = 0; i < v.size(); ++i) {
+            const int want = (i > 0 && v[i - 1].conv == v[i].conv) ? v[i - 1].turn + 1 : 0;
+            if (v[i].turn != want) die("--trace: the turns of a conversation must be numbered 0, 1, 2, ...");
+        }
+    } else {
+        std::stable_sort(v.begin(), v.end(), [](const arrival_t & x, const arrival_t & y) { return x.t < y.t; });
+    }
     return v;
 }
 
@@ -646,12 +669,24 @@ struct user_t {
     double t_arr = 0.0, t_first = -1.0, t_fin = -1.0;
     std::vector<llama_token> gen;
     std::vector<double> t_tok;         // time of every generated token (the first one included)
+    // conversations: this turn's prompt tokens (fed at positions p0 ..), conversation and turn, re-prefilled tokens
+    int conv = -1, turn = 0, p0 = 0, msg = 0, reprefill = 0;
+    std::vector<llama_token> ptok;
+};
+
+// a conversation of a conversation trace: its seat, the tokens in the KV of that seat, all its tokens so far
+struct conv_t {
+    int seat = -1, kv_len = 0;
+    bool busy = false;                 // a turn is queued or being served
+    double t_last = 0.0;               // when its last turn finished (for evicting the longest idle)
+    std::vector<llama_token> toks;     // every token of the conversation (the last generated one is not in the KV)
 };
 
 struct flight_t { bool ctrl = false; std::vector<int> out; int n_dec = 0, n_pre = 0; };
 
 static llama_token prompt_tok(const ref_t & r, const user_t & u, int p) {
     const int n = (int) r.prompt.size();
+    if (!u.ptok.empty()) return u.ptok[p];
     return u.ref ? r.prompt[p] : r.prompt[(p + 7 * u.uid + 3) % n];
 }
 
@@ -692,8 +727,20 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
     const int N = o.warm, M = o.groups, D = o.inflight > 0 ? o.inflight : o.groups;
     const int n_ref = (int) r.prompt.size(), n_arr = (int) arr.size();
 
+    // conversation trace: turn 0 is due at its t, a later turn when the previous one has finished (+ think time)
+    const bool conv_mode = n_arr > 0 && arr[0].conv >= 0;
+    if (conv_mode && N > 0) die("--warm cannot be combined with a conversation trace");
+    std::vector<conv_t> convs;
+    std::vector<double> t_due(n_arr, 1e18);
+    std::vector<char> arrived(n_arr, 0);
+    for (int i = 0; i < n_arr; ++i) {
+        if (!conv_mode || arr[i].turn == 0) t_due[i] = arr[i].t;
+        if (conv_mode && arr[i].conv >= (int) convs.size()) convs.resize(arr[i].conv + 1);
+    }
+    int n_evict = 0;
+
     std::vector<user_t> us;
-    std::vector<int> seat_user(o.n_seq, -1);
+    std::vector<int> seat_user(o.n_seq, -1); // >= 0: seat taken (by a user, or by a conversation in conv_mode)
     for (int s = 0; s < N; ++s) {
         user_t u;
         u.seat = s; u.group = s % M; u.state = U_DECODE; u.pos = o.warm_prefix; u.next = r.prompt[s % n_ref];
@@ -706,34 +753,47 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
         const std::string path = o.events + "_" + pol.name + ".csv";
         ev = fopen(path.c_str(), "w");
         if (!ev) die("cannot write --events file");
-        fprintf(ev, "t,kind,uid,seat,pos\n");
+        fprintf(ev, "t,kind,uid,seat,pos,conv,turn,plen,p0\n");
     }
     auto event = [&](double t, const char * k, const user_t & u, int pos) {
-        if (ev) fprintf(ev, "%.4f,%s,%d,%d,%d\n", t, k, u.uid, u.seat, pos);
+        if (ev) fprintf(ev, "%.4f,%s,%d,%d,%d,%d,%d,%d,%d\n", t, k, u.uid, u.seat, pos, u.conv, u.turn, u.plen, u.p0);
     };
 
     std::deque<flight_t> fl;
-    int n_bat = 0, next_arr = 0, next_group = 0, n_done = 0;
+    int n_bat = 0, next_group = 0, n_done = 0;
     long n_tok_gen = 0, n_tok_pre = 0;
     bool stop = false;
     double t_print = 60.0, t_last = 0.0;
     std::vector<llama_token> tk;
     std::vector<pp_row> meta;
 
-    // a trace user that has generated gen_len tokens leaves: free its seat everywhere without waiting
+    // free a seat on every stage without waiting: the PP_SEQFREE is queued behind the batches in flight
+    auto free_seat = [&](int seat) {
+        llama_memory_seq_rm(llama_get_memory(F.c), seat, -1, -1);
+        pp_req rq = { PP_MAGIC, PP_SEQFREE, seat, F.n_embd, 0 };
+        if (!send_all(F.fd, &rq, sizeof(rq))) die("send failed");
+        flight_t f;
+        f.ctrl = true;
+        fl.push_back(f);
+        seat_user[seat] = -1;
+    };
+
+    // a trace user that has generated gen_len tokens leaves and frees its seat; a conversation turn keeps the seat
+    // and the KV, and the conversation's next turn becomes due after its think time
     auto finish = [&](int ui, double t) {
         user_t & u = us[ui];
         u.state = U_DONE; u.t_fin = t;
         event(t, "fin", u, u.pos);
         if (u.uid < 0) return;
         n_done++;
-        llama_memory_seq_rm(llama_get_memory(F.c), u.seat, -1, -1);
-        pp_req rq = { PP_MAGIC, PP_SEQFREE, u.seat, F.n_embd, 0 };
-        if (!send_all(F.fd, &rq, sizeof(rq))) die("send failed");
-        flight_t f;
-        f.ctrl = true;
-        fl.push_back(f);
-        seat_user[u.seat] = -1;
+        if (!conv_mode) { free_seat(u.seat); return; }
+        conv_t & cv = convs[u.conv];
+        cv.toks.insert(cv.toks.end(), u.gen.begin(), u.gen.end());
+        cv.kv_len = u.p0 + u.plen + u.ngen - 1; // the last generated token is not fed
+        if ((int) cv.toks.size() != cv.kv_len + 1) die("conversation token count does not match its KV");
+        cv.busy = false; cv.t_last = t;
+        const int nx = u.uid + 1;
+        if (nx < n_arr && arr[nx].conv == u.conv) t_due[nx] = t + arr[nx].t;
     };
 
     printf("[serve %s] start: %d warm users, %d trace users, groups %d, in flight %d\n", pol.name.c_str(), N, n_arr, M, D);
@@ -744,28 +804,77 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
     while (true) {
         const double t = now_s() - t0;
 
-        // arrivals (time stamped with the trace time, not when they are noticed)
-        while (next_arr < n_arr && arr[next_arr].t <= t) {
+        // arrivals (time stamped with the due time, not when they are noticed)
+        for (int i = 0; i < n_arr; ++i) {
+            if (arrived[i] || t_due[i] > t) continue;
+            arrived[i] = 1;
             user_t u;
-            u.uid = next_arr; u.plen = arr[next_arr].plen; u.glen = arr[next_arr].glen; u.t_arr = arr[next_arr].t;
-            if (u.plen <= 0) { u.ref = true; u.plen = n_ref; }
-            if (u.plen + u.glen > o.n_ctx_seq) die("trace user longer than --ctx-seq");
+            u.uid = i; u.plen = arr[i].plen; u.glen = arr[i].glen; u.t_arr = t_due[i];
+            if (conv_mode) {
+                u.conv = arr[i].conv; u.turn = arr[i].turn; u.msg = arr[i].plen;
+                conv_t & cv = convs[u.conv];
+                if ((int) cv.toks.size() + u.msg + u.glen > o.n_ctx_seq) die("conversation longer than --ctx-seq");
+                cv.busy = true;
+            } else {
+                if (u.plen <= 0) { u.ref = true; u.plen = n_ref; }
+                if (u.plen + u.glen > o.n_ctx_seq) die("trace user longer than --ctx-seq");
+            }
             us.push_back(u);
             event(u.t_arr, "arr", us.back(), 0);
-            next_arr++;
         }
-        // admission: lowest free seat, first come first served; join the group with the fewest active users
+        // admission: first come first served; lowest free seat; join the group with the fewest active users.
+        // A conversation reuses its own seat; with no free seat it takes the seat of the longest idle conversation.
         for (size_t i = 0; i < us.size(); ++i) {
             if (us[i].state != U_QUEUED) continue;
             int seat = -1;
+            if (conv_mode && convs[us[i].conv].seat >= 0) seat = convs[us[i].conv].seat;
             for (int s = 0; s < o.n_seq && seat < 0; ++s) if (seat_user[s] < 0) seat = s;
-            if (seat < 0) break;
+            if (seat < 0 && conv_mode) {
+                int victim = -1;
+                for (int c = 0; c < (int) convs.size(); ++c) {
+                    const conv_t & cv = convs[c];
+                    if (cv.seat < 0 || cv.busy) continue;
+                    if (victim < 0 || cv.t_last < convs[victim].t_last) victim = c;
+                }
+                if (victim >= 0) {
+                    conv_t & vc = convs[victim];
+                    seat = vc.seat;
+                    user_t tmp; tmp.uid = -1; tmp.conv = victim; tmp.seat = seat;
+                    event(t, "evict", tmp, vc.kv_len);
+                    free_seat(seat);
+                    vc.seat = -1; vc.kv_len = 0;
+                    n_evict++;
+                }
+            }
+            if (seat < 0) { if (conv_mode) continue; break; }
             std::vector<int> cnt(M, 0);
             for (const user_t & v : us) if (v.state != U_QUEUED && v.state != U_DONE) cnt[v.group]++;
             user_t & u = us[i];
             u.seat = seat; u.group = (int) (std::min_element(cnt.begin(), cnt.end()) - cnt.begin()); u.state = U_PREFILL;
-            seat_user[seat] = (int) i;
-            event(t, "adm", u, 0);
+            if (conv_mode) {
+                conv_t & cv = convs[u.conv];
+                if (cv.seat == seat) {
+                    // the KV holds all but the last generated token: feed it, then the new message
+                    u.p0 = cv.kv_len;
+                    u.ptok.assign(cv.toks.begin() + cv.kv_len, cv.toks.end());
+                } else {
+                    // no KV for this conversation: prefill its whole history (a re-prefill unless it is the first turn)
+                    u.p0 = 0;
+                    u.ptok = cv.toks;
+                    u.reprefill = (int) cv.toks.size();
+                    cv.seat = seat; cv.kv_len = 0;
+                }
+                for (int j = 0; j < u.msg; ++j) {
+                    const llama_token tkn = r.prompt[(j + 131 * u.conv + 17 * u.turn + 3) % n_ref];
+                    u.ptok.push_back(tkn);
+                    cv.toks.push_back(tkn);
+                }
+                u.plen = (int) u.ptok.size();
+                seat_user[seat] = u.conv;
+            } else {
+                seat_user[seat] = (int) i;
+            }
+            event(t, "adm", u, u.p0);
         }
 
         if (!stop && ((n_arr > 0 && n_done == n_arr) || (o.duration > 0.0 && t > o.duration))) stop = true;
@@ -807,7 +916,7 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
                     const int p = u.sent + j;
                     const bool last = p == u.plen - 1;
                     tk.push_back(prompt_tok(r, u, p));
-                    meta.push_back({ p, u.seat, last ? 1 : 0 });
+                    meta.push_back({ u.p0 + p, u.seat, last ? 1 : 0 });
                     if (last) f.out.push_back((int) i);
                 }
                 u.sent += k; budget -= k; f.n_pre += k;
@@ -822,8 +931,10 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
 
         if (fl.empty()) {
             if (stop) break;
-            if (next_arr < n_arr) {
-                const double dt = arr[next_arr].t - (now_s() - t0);
+            double t_next = 1e18;
+            for (int i = 0; i < n_arr; ++i) if (!arrived[i]) t_next = std::min(t_next, t_due[i]);
+            if (t_next < 1e17) {
+                const double dt = t_next - (now_s() - t0);
                 if (dt > 0) usleep((useconds_t) (std::min(dt, 1.0) * 1e6));
                 continue;
             }
@@ -847,7 +958,7 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
             u.gen.push_back(tok); u.t_tok.push_back(tr); u.next = tok; u.ngen++;
             n_tok_gen++;
             if (u.state == U_WAITFIRST) {
-                u.state = U_DECODE; u.pos = u.plen; u.t_first = tr;
+                u.state = U_DECODE; u.pos = u.p0 + u.plen; u.t_first = tr;
                 event(tr, "first", u, u.pos);
             } else {
                 u.inflight = false; u.pos++;
@@ -868,9 +979,13 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
         }
     }
 
-    // users still holding a seat (time limit): free them now that nothing is in flight
-    for (const user_t & u : us) {
-        if (u.uid >= 0 && u.seat >= 0 && u.state != U_DONE && u.state != U_QUEUED) F.seq_free(u.seat);
+    // users still holding a seat (time limit), and conversations: free them now that nothing is in flight
+    if (conv_mode) {
+        for (conv_t & cv : convs) if (cv.seat >= 0) { F.seq_free(cv.seat); cv.seat = -1; }
+    } else {
+        for (const user_t & u : us) {
+            if (u.uid >= 0 && u.seat >= 0 && u.state != U_DONE && u.state != U_QUEUED) F.seq_free(u.seat);
+        }
     }
     if (ev) fclose(ev);
 
@@ -913,6 +1028,33 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
     }
     printf("[serve %s] first-token wait s: %s\n", pol.name.c_str(), stat5(ttft).c_str());
     printf("[serve %s] new users' token interval s: %s\n", pol.name.c_str(), stat5(tbt).c_str());
+    if (conv_mode) {
+        // first turns (whole first message), later turns that kept their KV, later turns that were re-prefilled
+        std::vector<double> w0t, wkeep, wre, dur_later;
+        long re_tok = 0;
+        for (const user_t & u : us) {
+            if (u.uid < 0 || u.t_first < 0.0) continue;
+            const double w = u.t_first - u.t_arr;
+            if (u.turn == 0) w0t.push_back(w);
+            else if (u.reprefill > 0) { wre.push_back(w); re_tok += u.reprefill; }
+            else wkeep.push_back(w);
+            if (u.turn > 0 && u.t_fin >= 0.0) dur_later.push_back(u.t_fin - u.t_arr);
+        }
+        printf("[serve %s] conv: %zu conversations, %d turns, %d evictions, %zu re-prefills (%ld tok)\n",
+               pol.name.c_str(), convs.size(), n_arr, n_evict, wre.size(), re_tok);
+        printf("[serve %s] conv first-token wait s, turn 0:              %s\n", pol.name.c_str(), stat5(w0t).c_str());
+        printf("[serve %s] conv first-token wait s, later turns, KV kept: %s\n", pol.name.c_str(), stat5(wkeep).c_str());
+        printf("[serve %s] conv first-token wait s, later turns, re-prefill: %s\n", pol.name.c_str(), stat5(wre).c_str());
+        printf("[serve %s] conv turn time s (arrival to last token), later turns: %s\n", pol.name.c_str(), stat5(dur_later).c_str());
+        // every conversation's tokens (prompts + replies), to compare runs with and without evictions
+        for (size_t c = 0; c < convs.size(); ++c) {
+            uint64_t h = 1469598103934665603ULL;
+            for (llama_token tkn : convs[c].toks) { h ^= (uint32_t) tkn; h *= 1099511628211ULL; }
+            printf("[serve %s conv %zu] tokens %zu hash %016llx\n", pol.name.c_str(), c, convs[c].toks.size(), (unsigned long long) h);
+        }
+        fflush(stdout);
+        return; // one line per turn would be hundreds of lines: they are in the events file
+    }
     for (const user_t & u : us) {
         if (u.uid < 0) continue;
         std::string refs;

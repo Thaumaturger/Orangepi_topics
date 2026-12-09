@@ -1,16 +1,16 @@
 #!/bin/bash
-# One-time board setup. Run on each board with sudo:  sudo bash ~/board_setup.sh node1   (or node2)
+# One-time board setup. Run on each board with sudo:  sudo bash ~/board_setup.sh node1   (or node2 / node3 / node4)
 #  1. performance governor at every boot (systemd oneshot; replaces running ~/set_perf.sh after each boot)
 #  2. vm.swappiness 100 -> 10 (node1 has a 4 GB swapfile; with 100 the kernel swaps out llama.cpp's weights
 #     instead of dropping page cache). Persistent in /etc/sysctl.d/99-sysctl.conf, applied now as well.
-#  3. cluster time: node1 serves NTP to 192.168.137.0/24 (also without internet); node2 syncs from node1 and
+#  3. cluster time: node1 serves NTP to 192.168.137.0/24 (also without internet); node2-4 sync from node1 and
 #     steps its clock whenever it is more than 1 s off (makestep 1 -1 in /etc/chrony/chrony.conf).
 # Safe to run again. Undo: systemctl disable --now cpu-performance; rm /etc/systemd/system/cpu-performance.service;
 #   set vm.swappiness=100 back in /etc/sysctl.d/99-sysctl.conf; rm /etc/chrony/conf.d/cluster.conf;
-#   (node2) set "makestep 1 3" back in /etc/chrony/chrony.conf; systemctl restart chrony
+#   (node2-4) set "makestep 1 3" back in /etc/chrony/chrony.conf; systemctl restart chrony
 set -e
 ROLE=$1
-[ "$ROLE" = node1 ] || [ "$ROLE" = node2 ] || { echo "usage: sudo bash $0 node1|node2"; exit 1; }
+case "$ROLE" in node1|node2|node3|node4) ;; *) echo "usage: sudo bash $0 node1|node2|node3|node4"; exit 1;; esac
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
 
 # 1. performance governor at boot

@@ -17,12 +17,14 @@
 | --- | --- | --- | --- | --- |
 | node1 | 192.168.137.30（`enp97s0`，100Mb/s） | Master + Stage 0 | gemma-4-31B-it-Q4_0、gemma-4-31B-it-Q4_0-embq4（2026-11-27，詞嵌入改 Q4_0，`6.25`；系統碟剩約 6.5 GB）（26B-A4B 已於 2026-11-21 經使用者同意刪除，系統碟 88% → 57%） | 330f0189c（已確認，2026-11-08） |
 | node2 | 192.168.137.31（`enp97s0`，100Mb/s）；hostname 已改為 `node2` | Stage 1 | gemma-4-31B-it-Q4_0（2026-11-10 從 node1 複製，SHA-256 相同）、gemma-4-31B-it-Q4_0-embq4（2026-11-27 自行量化，與 node1 SHA-256 相同） | 330f0189c（已確認，2026-11-10） |
-| node3 | TODO | Stage 2 | TODO | TODO |
+| node3 | 192.168.137.32（`enp97s0`，2500Mb/s，固定 IP）；hostname `node3`（2026-12-08 改） | Stage 2 | gemma-4-31B-it-Q4_0-embq4（2026-12-08 從 node2 以 nc 複製，SHA-256 與 `6.25` 相同）、MTP 草稿模型 `mtp-gemma-4-31B-it-Q8_0.gguf`（12-08 使用者同意下載）；另有前使用者的 dLlama 檔約 9 GB（未動） | 330f0189c（已確認，2026-12-08） |
 | node4 | TODO | Stage 3 | TODO | TODO |
+
+node3（2026-12-08 加入）：Ubuntu 24.04.4、kernel `6.6.89-cix`、GCC 13.3；系統碟同為 USB 2.0 隨身碟（`05e3:0761`，58 GB，剩 35 GB），無 swap；A720 最高頻與 node1 相同（cpu0–1 2.6、10–11 2.5、6–7 2.3、8–9 2.2 GHz）；node1 → node3 RTT 0.36 ms。板子沒有外網，llama.cpp 是在 PC 上 `git fetch --depth 1` 330f0189c 後傳過去（shallow repo）；`~/llama.cpp-pp` 的 14 個改動檔與 node2 MD5 相同，`llama-pp-stage` 執行檔 MD5 也與 node2 相同。已執行 `free_npu_mem.sh`、`install_unload_npu.sh`、`board_setup.sh node3`（`~/node3_sudo.sh`）：`aipu` 已卸載（可用 30.3 GB）、`performance`、swappiness 10、向 node1 對時。**2026-12-08 重開機後確認**：`aipu` 未載入、可用 30.3 GB、`performance`、swappiness 10、固定 IP 生效、向 node1 對時。
 
 node2 即先前記錄的「IP 曾為 192.168.137.31、放有 Qwen2.5-7B 與 Llama-3.3-70B」的那張板子。Qwen2.5-7B 已於 2026-11-10、Llama-3.3-70B 與舊的 `build`、`build-cpu`、dLlama 舊檔已於 2026-11-19 經使用者同意刪除（系統碟 94% → 48%）。系統碟同為 USB 隨身碟（54 GB），無 swap，時鐘無法 NTP 同步（已手動校正）。
 
-切層版本：兩張板子都有 `~/llama.cpp-pp`（git worktree，branch `pp-layer-range`，尚未 commit）與 `build-pp`（同第 4 節參數）。內含 `llama-stage-test`（同程序兩段驗證）與 `llama-pp-stage`（跨程序 / 跨板 TCP 兩段）。改動也存在本機 `results/patches/`。
+切層版本：三張板子都有 `~/llama.cpp-pp`（git worktree，branch `pp-layer-range`，尚未 commit）與 `build-pp`（同第 4 節參數）。內含 `llama-stage-test`（同程序兩段驗證）與 `llama-pp-stage`（跨程序 / 跨板 TCP 兩段）。改動也存在本機 `results/patches/`。
 第一次連線時，請先在每張板子執行 `hostname; ip -br addr; git -C ~/llama.cpp rev-parse --short HEAD; ls -lh ~/llama.cpp/models/*.gguf | grep -v vocab; df -h /`，把上表補完並回報。
 
 ---
@@ -113,6 +115,8 @@ RPC worker 啟動：`taskset -c 0,1,6-11 ./build-cpu-opt/bin/ggml-rpc-server -H 
 | **切點 31 與資料平行 32 人（2026-12-02 – 12-03，新模型、q8_0、各自 4K）** | 切點 31 長對話 32x2 / 48x3 / 64x4 **13.58 / 13.71 / 13.72 t/s**（切點 32 +1.6–1.9%），忙碌 98–99% / 98–99%（兩段平衡）。資料平行 32 人（每板 16）**13.96 t/s**（每板 20 人 13.58）：同 32 人管線 0.97 倍，坐滿 64 vs 40 人 1.01 倍。切點 31 容量 q8_0 **85 / 67 / 52 / 22 人**（切點 32：81 / 64 / 50 / 22；資料平行 1.63–1.83 倍），f16 45 / 35 / 27 / 12。短對話切點 31 慢 1.1–1.8%（`6.25`）。最高 79°C，無 swap。12-02 網路斷約 10 小時，腳本改為 SSH 連續失敗 10 分鐘就停止（`results/6.27_split31_and_dp32.md`） |
 | **llama.cpp 原生 RPC 對照組（2026-12-03，兩板、短對話）** | node1 前 32 層 + node2 `ggml-rpc-server`（`-ngl 28`）：生成 1 / 4 / 8 / 16 / 32 人 2.14 / 5.44 / 5.83 / 6.50 / **6.52 t/s**，prefill 7.6–10.0 t/s。**32 人只有單板（13.59）的 0.48 倍，管線（28.29）是 RPC 的 4.3 倍**。原因：依序執行 + `ggml-rpc.cpp` 沒有 repack 緩衝區，遠端權重走不到 i8mm 重排 gemm；單板 `--no-repack` 生成 4 人以上只剩約 4.2 t/s、prefill 4.66 t/s（重排 15.7）。「一半重排 + 一半不重排依序相加」推算與實測差 ≤1.4%。node2 單板重排測試最高 80°C（`results/6.28_rpc_baseline.md`） |
 | **連續批次 + 分段 prefill（2026-12-05，`llama-pp-stage --serve`，q8_0、切點 31）** | E1（48 人生成中來 1 個 4K 新人）：`stw` 新人首字 259.5 s、其他人停約 260 s；`mix48` 首字 334.0 s（+29%）、其他人最長間隔 13.7 s；`mix16` / `mix112` / `mix240` 首字 529 / 281 / 267 s、最長間隔 7.0 / 27 / 52 s。混合批次比直接相加只快 3–8%：**只是重新分配等待，不省計算量**。E3（空系統 1 人 4K）：管線首字 **257.8 s** vs 單板 **435.7 s（1.69 倍）**。E2（Poisson，每人 4K + 256）：每小時 6.7 / 11.5 人兩政策首字相近（約 269 / 320 s）；17.7 人時超載（系統人數增到 11），`stw` 生成最長停 2388 s、`mix48` 9.1 s，首字平均 530 vs 546 s。推測可持續約每小時 12–13 人。建議預設 `mix48`（`results/6.29_continuous_batching.md`） |
+| **推測解碼（Gemma 4 MTP 草稿），node3 單板（2026-12-08）** | 草稿長度 3：1 人 2.15 → **4.03 t/s（1.88 倍）**，輸出 48/48 與不用草稿逐字相同；草稿 2 / 4 只有 0.95 / 1.32 倍。原因同 `6.23`：驗證 1 + 3 = 4 個 token 剛好一組 gemm，每步成本只有單 token 的 1.21 倍（推算）。2 人時草稿 3 仍快 1.71 倍（2.70 → 4.62 t/s），**4 人同時時都變慢**（7.42 → 5.48 / 6.40 / 5.21 t/s）。接受率 0.34–0.51。node3 不用草稿時 1 人 2.20、4 人 7.42 t/s，與其他兩板相同（`results/6.30_speculative_mtp_node3.md`） |
+| **多輪對話 E4（2026-12-08 – 12-09，64 個對話 × 6 輪，1000 token 開頭 + 每輪 64 / 生成 128）** | 管線（64 座位，`mix48`）384 輪 9,185 s 做完，生成 **5.35 t/s**，之後各輪首字中位數 **13 s**、0 次重算；`llama-server` 資料平行（每板 20 座位，記憶體上限）坐不下，266 輪中 265 輪整段重算（397K token），首字中位數 **1,788 s**、生成 **1.75 t/s**，6 小時只做完 330 輪。容量差（`6.27`）在實際使用時變成約 3 倍吞吐、百倍首字。`llama-server` 需 `--ctx-checkpoints 0`（否則每板 20 座位記憶體不足）+ 一行修正才能沿用座位 KV（`results/patches/llama-server-swa-pos0.patch`）。40 個對話（兩邊都坐得下）進行中（`results/6.31_multiturn_e4.md`） |
 
 **進度總報告**：`results/REPORT_2026-11-13.md`。
 

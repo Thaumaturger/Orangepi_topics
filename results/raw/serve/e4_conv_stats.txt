@@ -1,0 +1,18 @@
+== e4pp2_ev_mix48.csv: 384 turns arrived, 384 finished, run 9185.0 s, generated 49152 tok (5.35 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 64  mean 705.87  p50 702.43  p90 1277.74  p99 1415.11  max 1462.35
+  first-token wait s, later, cache kept : n 320  mean 82.23  p50 12.97  p90 30.36  p99 1294.67  max 1339.12
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 320  mean 82.23  p50 12.97  p90 30.36  p99 1294.67  max 1339.12
+  turn time s (arrival to last token), later: n 320  mean 779.34  p50 772.16  p90 854.04  p99 1997.46  max 2135.15
+  token interval s                      : n 48768  mean 6.30  p50 4.92  p90 11.67  p99 14.99  max 26.82
+  turns in progress every 600 s: 0:0 600:25 1200:41 1800:60 2400:58 3000:59 3600:53 4200:44 4800:39 5400:53 6000:44 6600:42 7200:46 7800:44 8400:20 9000:2
+== e4dp20_ev.csv: 330 turns arrived, 330 finished, run 24200.9 s, generated 42240 tok (1.75 t/s)
+  re-prefills: 265 later turns (397480 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 64  mean 694.11  p50 629.03  p90 1212.91  p99 1394.08  max 1425.77
+  first-token wait s, later, cache kept : n 1  mean 223.95  p50 223.95  p90 223.95  p99 223.95  max 223.95
+  first-token wait s, later, re-prefill : n 265  mean 1799.98  p50 1788.08  p90 2328.83  p99 2587.00  max 2706.12
+  first-token wait s, all later turns   : n 266  mean 1794.05  p50 1788.08  p90 2328.83  p99 2587.00  max 2706.12
+  turn time s (arrival to last token), later: n 266  mean 4497.23  p50 4498.78  p90 5753.40  p99 6179.72  max 6277.82
+  token interval s                      : n 41910  mean 19.95  p50 2.63  p90 100.75  p99 198.22  max 205.75
+  turns in progress every 600 s: 0:0 600:25 1200:41 1800:64 2400:56 3000:59 3600:57 4200:60 4800:60 5400:58 6000:55 6600:61 7200:59 7800:60 8400:59 9000:63 9600:61 10200:58 10800:59 11400:61 12000:63 12600:62 13200:61 13800:60 14400:61 15000:63 15600:63 16200:60 16800:60 17400:57 18000:61 18600:60 19200:64 19800:57 20400:59 21000:61 21600:60 22200:53 22800:49 23400:45 24000:20

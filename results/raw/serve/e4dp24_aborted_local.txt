@@ -1,0 +1,2 @@
+[dp] === e4dp: np 24 ctx/slot 2304 trace traces/e4_conv64.csv (16:20:13 UTC)
+[dp] node1: {"status":"ok"} avail MiB 822

@@ -1,0 +1,78 @@
+[dp] === e4dp20: np 20 ctx/slot 2304 trace traces/e4_conv64.csv (16:29:29 UTC)
+[dp] node1: {"status":"ok"} avail MiB 2915
+[dp] node2: {"status":"ok"} avail MiB 2869
+[dp] 384 turns in 64 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 64 conversations still running
+[dp] t 120 s, 64 conversations still running
+[dp] t 180 s, 64 conversations still running
+[dp] t 240 s, 64 conversations still running
+[dp] t 300 s, 64 conversations still running
+[dp] t 360 s, 64 conversations still running
+[dp] t 420 s, 64 conversations still running
+[dp] t 480 s, 64 conversations still running
+[dp] t 540 s, 61 conversations still running
+[dp] t 600 s, 58 conversations still running
+[dp] t 660 s, 56 conversations still running
+[dp] t 720 s, 56 conversations still running
+[dp] t 780 s, 53 conversations still running
+[dp] t 840 s, 53 conversations still running
+[dp] t 900 s, 52 conversations still running
+[dp] t 960 s, 49 conversations still running
+[dp] t 1020 s, 38 conversations still running
+[dp] t 1080 s, 35 conversations still running
+[dp] t 1140 s, 33 conversations still running
+[dp] t 1200 s, 30 conversations still running
+[dp] t 1260 s, 24 conversations still running
+[dp] t 1320 s, 23 conversations still running
+[dp] t 1380 s, 20 conversations still running
+[dp] t 1440 s, 18 conversations still running
+[dp] t 1500 s, 16 conversations still running
+[dp] t 1560 s, 14 conversations still running
+[dp] t 1620 s, 11 conversations still running
+[dp] t 1680 s, 6 conversations still running
+[dp] t 1740 s, 3 conversations still running
+[dp] done in 1785.2 s, 79 errors
+[dp] error: conv 39 turn 0: 0 tokens instead of 128 (no token ids in the stream?)
+[dp] error: conv 45 turn 0: 1 tokens instead of 128 (no token ids in the stream?)
+[dp] error: conv 7 turn 0: 0 tokens instead of 128 (no token ids in the stream?)
+[dp] error: conv 5 turn 0: Remote end closed connection without response
+[dp] error: conv 19 turn 0: 0 tokens instead of 128 (no token ids in the stream?)
+[dp] error: conv 27 turn 0: Remote end closed connection without response
+[dp] error: conv 25 turn 1: 1 tokens instead of 128 (no token ids in the stream?)
+[dp] error: conv 57 turn 0: 0 tokens instead of 128 (no token ids in the stream?)
+[dp] error: conv 33 turn 0: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 25 turn 2: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 29 turn 0: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 23 turn 0: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 7 turn 1: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 63 turn 0: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 57 turn 1: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 39 turn 1: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 19 turn 1: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 55 turn 0: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 13 turn 0: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+[dp] error: conv 9 turn 0: [WinError 10061] 無法連線，因為目標電腦拒絕連線。
+== node1 e4dp20_srv_1208_1629.log
+# start: 2026-12-08T16:29:47+00:00
+0.00.002.951 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+8.31.430.395 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# killed by watchdog 2026-12-08T16:54:58+00:00 swap_kb=2097148 psi_full10=22.16 hi=0
+# killed by watchdog 2026-12-08T16:55:13+00:00 swap_kb=2106216 psi_full10=11.16 hi=0
+# exit=1 end: 2026-12-08T16:55:22+00:00
+min avail MiB 0 tmax 75000 swap_kb max 2106216
+== node2 e4dp20_srv_1208_1629.log
+# start: 2026-12-08T16:29:48+00:00
+0.00.002.894 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+8.33.165.551 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=137 end: 2026-12-08T16:46:58+00:00
+min avail MiB 203 tmax 77000 swap_kb max 0
+== ../raw/serve/e4dp20_ev.csv: 80 turns arrived, 16 finished, run 1778.7 s, generated 135 tok (0.08 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 4  mean 194.13  p50 207.29  p90 322.77  p99 322.77  max 322.77
+  first-token wait s, later, cache kept : n 1  mean 295.75  p50 295.75  p90 295.75  p99 295.75  max 295.75
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 1  mean 295.75  p50 295.75  p90 295.75  p99 295.75  max 295.75
+  turn time s (arrival to last token), later: n 1  mean 297.01  p50 297.01  p90 297.01  p99 297.01  max 297.01
+  token interval s                      : n 130  mean 3.55  p50 0.49  p90 0.49  p99 164.42  max 164.42
+  turns in progress every 600 s: 0:0 600:20 1200:34
+[dp] e4dp20 done rc 1 (17:08:07 UTC)

@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "par": 2,
+  "n": 256,
+  "requests": 8,
+  "wall_s": 443.48,
+  "gen_tok": 2048,
+  "total_tps": 4.618,
+  "per_req_tps_mean": 2.455,
+  "draft_n": 2702,
+  "draft_accepted": 1128,
+  "accept_rate": 0.417
+ },
+ "requests": [
+  {
+   "i": 0,
+   "wall_s": 101.765,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 35,
+   "prompt_ms": 6122.63,
+   "predicted_n": 256,
+   "predicted_ms": 95635.11,
+   "predicted_per_second": 2.666384761830671,
+   "draft_n": 313,
+   "draft_n_accepted": 149
+  },
+  {
+   "i": 1,
+   "wall_s": 107.259,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 42,
+   "prompt_ms": 6228.358,
+   "predicted_n": 256,
+   "predicted_ms": 100289.819,
+   "predicted_per_second": 2.542630972342267,
+   "draft_n": 325,
+   "draft_n_accepted": 146
+  },
+  {
+   "i": 2,
+   "wall_s": 120.698,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 35,
+   "prompt_ms": 4906.925,
+   "predicted_n": 256,
+   "predicted_ms": 115206.521,
+   "predicted_per_second": 2.2134163742345803,
+   "draft_n": 357,
+   "draft_n_accepted": 134
+  },
+  {
+   "i": 3,
+   "wall_s": 105.55,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 40,
+   "prompt_ms": 4491.043,
+   "predicted_n": 256,
+   "predicted_ms": 100513.194,
+   "predicted_per_second": 2.5369803689652923,
+   "draft_n": 329,
+   "draft_n_accepted": 144
+  },
+  {
+   "i": 4,
+   "wall_s": 104.924,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 51,
+   "prompt_ms": 6119.087,
+   "predicted_n": 256,
+   "predicted_ms": 98218.712,
+   "predicted_per_second": 2.5962466296646203,
+   "draft_n": 313,
+   "draft_n_accepted": 149
+  },
+  {
+   "i": 5,
+   "wall_s": 107.523,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 31,
+   "prompt_ms": 4284.539,
+   "predicted_n": 256,
+   "predicted_ms": 102683.407,
+   "predicted_per_second": 2.483361308804255,
+   "draft_n": 324,
+   "draft_n_accepted": 145
+  },
+  {
+   "i": 6,
+   "wall_s": 118.61,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 40,
+   "prompt_ms": 4566.204,
+   "predicted_n": 256,
+   "predicted_ms": 113457.437,
+   "predicted_per_second": 2.2475388722204257,
+   "draft_n": 368,
+   "draft_n_accepted": 132
+  },
+  {
+   "i": 7,
+   "wall_s": 113.489,
+   "text": "",
+   "finish": "length",
+   "prompt_n": 34,
+   "prompt_ms": 4404.753,
+   "predicted_n": 256,
+   "predicted_ms": 108526.918,
+   "predicted_per_second": 2.3496474856127394,
+   "draft_n": 373,
+   "draft_n_accepted": 129
+  }
+ ]
+}

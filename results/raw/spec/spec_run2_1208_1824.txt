@@ -1,0 +1,32 @@
+=== N=0 18:24:34 OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-server -m models/gemma-4-31B-it-Q4_0-embq4.gguf  -np 4 -c 16384 -fa on -lm dio -t 8 -tb 8 --cache-ram 0 --host 127.0.0.1 --port 8080 --no-webui
+ready 18:33:05: {"status":"ok"} avail MiB 6679
+{"par": 2, "n": 256, "requests": 8, "wall_s": 759.59, "gen_tok": 2048, "total_tps": 2.696, "per_req_tps_mean": 1.386, "draft_n": 0, "draft_accepted": 0, "accept_rate": null}
+  req 0: gen 256 tok 1.39 t/s draft None acc None finish length
+  req 1: gen 256 tok 1.39 t/s draft None acc None finish length
+  req 2: gen 256 tok 1.39 t/s draft None acc None finish length
+  req 3: gen 256 tok 1.39 t/s draft None acc None finish length
+  req 4: gen 256 tok 1.38 t/s draft None acc None finish length
+  req 5: gen 256 tok 1.38 t/s draft None acc None finish length
+  req 6: gen 256 tok 1.39 t/s draft None acc None finish length
+  req 7: gen 256 tok 1.39 t/s draft None acc None finish length
+{"par": 3, "n": 256, "requests": 8, "wall_s": 685.86, "gen_tok": 2048, "total_tps": 2.986, "per_req_tps_mean": 1.147, "draft_n": 0, "draft_accepted": 0, "accept_rate": null}
+  req 0: gen 256 tok 1.07 t/s draft None acc None finish length
+  req 1: gen 256 tok 1.07 t/s draft None acc None finish length
+  req 2: gen 256 tok 1.07 t/s draft None acc None finish length
+  req 3: gen 256 tok 1.06 t/s draft None acc None finish length
+  req 4: gen 256 tok 1.06 t/s draft None acc None finish length
+  req 5: gen 256 tok 1.07 t/s draft None acc None finish length
+  req 6: gen 256 tok 1.39 t/s draft None acc None finish length
+  req 7: gen 256 tok 1.39 t/s draft None acc None finish length
+server log: results/spec_n0_srv_1208_1824.log
+=== N=3 18:57:36 OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-server -m models/gemma-4-31B-it-Q4_0-embq4.gguf -md models/mtp-gemma-4-31B-it-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 -np 4 -c 16384 -fa on -lm dio -t 8 -tb 8 --cache-ram 0 --host 127.0.0.1 --port 8080 --no-webui
+ready 19:06:37: {"status":"ok"} avail MiB 5796
+{"par": 2, "n": 256, "requests": 8, "wall_s": 443.48, "gen_tok": 2048, "total_tps": 4.618, "per_req_tps_mean": 2.455, "draft_n": 2702, "draft_accepted": 1128, "accept_rate": 0.417}
+  req 0: gen 256 tok 2.67 t/s draft 313 acc 149 finish length
+  req 1: gen 256 tok 2.54 t/s draft 325 acc 146 finish length
+  req 2: gen 256 tok 2.21 t/s draft 357 acc 134 finish length
+  req 3: gen 256 tok 2.54 t/s draft 329 acc 144 finish length
+  req 4: gen 256 tok 2.60 t/s draft 313 acc 149 finish length
+  req 5: gen 256 tok 2.48 t/s draft 324 acc 145 finish length
+  req 6: gen 256 tok 2.25 t/s draft 368 acc 132 finish length
+  req 7: gen 256 tok 2.35 t/s draft 373 acc 129 finish length
