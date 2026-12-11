@@ -1,0 +1,46 @@
+[dp] === o2sm3: np 1 ctx/slot 512 swap 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_smoke.csv (12:42:58 UTC)
+[dp] node1: {"status":"ok"} avail MiB 13307
+[dp] node2: {"status":"ok"} avail MiB 13305
+[dp] 12 turns in 4 conversations, 2 servers, token pool 7444
+[dp] t 30 s save conv 1 server 1 slot 0: 315 tok 151 MB 70 ms
+[dp] t 48 s save conv 2 server 0 slot 0: 315 tok 151 MB 73 ms
+[dp] t 60 s, 4 conversations still running
+[dp] t 66 s save conv 3 server 1 slot 0: 315 tok 151 MB 66 ms
+[dp] t 66 s restore conv 1 server 1 slot 0: 315 tok 151 MB 34 ms
+[dp] t 67 s rm node2:/home/orangepi/kvswap/conv1.bin rc 0 files left 1 
+[dp] t 75 s save conv 0 server 0 slot 0: 315 tok 151 MB 68 ms
+[dp] t 76 s restore conv 2 server 0 slot 0: 315 tok 151 MB 37 ms
+[dp] t 76 s rm node1:/home/orangepi/kvswap/conv2.bin rc 0 files left 1 
+[dp] t 77 s save conv 1 server 1 slot 0: 363 tok 174 MB 78 ms
+[dp] t 77 s restore conv 3 server 1 slot 0: 315 tok 151 MB 30 ms
+[dp] t 77 s rm node2:/home/orangepi/kvswap/conv3.bin rc 0 files left 1 
+[dp] t 103 s save conv 3 server 1 slot 0: 411 tok 197 MB 86 ms
+[dp] t 103 s restore conv 1 server 1 slot 0: 363 tok 174 MB 39 ms
+[dp] t 104 s rm node2:/home/orangepi/kvswap/conv1.bin rc 0 files left 1 
+[dp] t 120 s, 1 conversations still running
+[dp] t 135 s save conv 2 server 0 slot 0: 411 tok 197 MB 92 ms
+[dp] t 135 s restore conv 0 server 0 slot 0: 315 tok 151 MB 32 ms
+[dp] t 135 s rm node1:/home/orangepi/kvswap/conv0.bin rc 0 files left 1 
+[dp] done in 160.0 s, 0 errors
+== node1 o2sm3_srv_1210_0212.log
+# start: 2026-12-10T02:12:26+00:00
+0.00.003.126 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.55.241.463 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-10T02:24:09+00:00
+min avail MiB 13189 tmax 72000 swap_kb max 2728
+== node2 o2sm3_srv_1210_0212.log
+# start: 2026-12-10T02:12:27+00:00
+0.00.003.151 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.35.633.667 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-10T02:24:10+00:00
+min avail MiB 13197 tmax 72000 swap_kb max 0
+== ../raw/serve/o2sm3_ev.csv: 12 turns arrived, 12 finished, run 159.4 s, generated 192 tok (1.20 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 4  mean 28.36  p50 32.44  p90 39.76  p99 39.76  max 39.76
+  first-token wait s, later, cache kept : n 8  mean 5.86  p50 3.38  p90 4.86  p99 23.68  max 23.68
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 8  mean 5.86  p50 3.38  p90 4.86  p99 23.68  max 23.68
+  turn time s (arrival to last token), later: n 8  mean 12.84  p50 10.38  p90 11.82  p99 30.63  max 30.63
+  token interval s                      : n 180  mean 0.46  p50 0.46  p90 0.47  p99 0.47  max 0.48
+  turns in progress every 600 s: 0:0
+[dp] o2sm3 done rc 0 (12:54:48 UTC)

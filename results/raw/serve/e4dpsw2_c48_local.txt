@@ -1,0 +1,521 @@
+[dp] === e4dpsw2_c48: np 20 ctx/slot 2304 swap 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_conv48.csv (12:55:00 UTC)
+[dp] node1: {"status":"ok"} avail MiB 2852
+[dp] node2: {"status":"ok"} avail MiB 2872
+[dp] 288 turns in 48 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 48 conversations still running
+[dp] t 120 s, 48 conversations still running
+[dp] t 180 s, 48 conversations still running
+[dp] t 240 s, 48 conversations still running
+[dp] t 300 s, 48 conversations still running
+[dp] t 360 s, 48 conversations still running
+[dp] t 420 s, 48 conversations still running
+[dp] t 480 s, 48 conversations still running
+[dp] t 540 s, 48 conversations still running
+[dp] t 600 s, 48 conversations still running
+[dp] t 660 s, 48 conversations still running
+[dp] t 720 s, 48 conversations still running
+[dp] t 780 s, 48 conversations still running
+[dp] t 840 s, 48 conversations still running
+[dp] t 900 s, 48 conversations still running
+[dp] t 960 s, 48 conversations still running
+[dp] t 1020 s, 48 conversations still running
+[dp] t 1080 s, 48 conversations still running
+[dp] t 1140 s, 48 conversations still running
+[dp] t 1200 s, 48 conversations still running
+[dp] t 1260 s, 48 conversations still running
+[dp] t 1320 s, 48 conversations still running
+[dp] t 1380 s, 48 conversations still running
+[dp] t 1440 s, 48 conversations still running
+[dp] t 1500 s, 48 conversations still running
+[dp] t 1560 s, 48 conversations still running
+[dp] t 1620 s, 48 conversations still running
+[dp] t 1680 s, 48 conversations still running
+[dp] t 1740 s, 48 conversations still running
+[dp] t 1800 s, 48 conversations still running
+[dp] t 1860 s, 48 conversations still running
+[dp] t 1920 s, 48 conversations still running
+[dp] t 1980 s, 48 conversations still running
+[dp] t 2013 s save conv 12 server 0 slot 0: 1127 tok 495 MB 493 ms
+[dp] t 2040 s, 48 conversations still running
+[dp] t 2041 s save conv 45 server 1 slot 1: 1127 tok 495 MB 422 ms
+[dp] t 2056 s save conv 28 server 0 slot 1: 1127 tok 495 MB 40314 ms
+[dp] t 2081 s save conv 7 server 1 slot 2: 1127 tok 495 MB 37246 ms
+[dp] t 2100 s, 48 conversations still running
+[dp] t 2120 s save conv 25 server 1 slot 0: 1319 tok 503 MB 38920 ms
+[dp] t 2147 s save conv 24 server 0 slot 2: 1127 tok 494 MB 3520 ms
+[dp] t 2160 s, 48 conversations still running
+[dp] t 2184 s save conv 0 server 0 slot 3: 1127 tok 494 MB 37140 ms
+[dp] t 2220 s, 48 conversations still running
+[dp] t 2280 s, 48 conversations still running
+[dp] t 2293 s save conv 39 server 1 slot 3: 1127 tok 494 MB 3939 ms
+[dp] t 2335 s save conv 19 server 1 slot 4: 1127 tok 494 MB 41764 ms
+[dp] t 2340 s, 48 conversations still running
+[dp] t 2353 s restore conv 28 server 0 slot 3: 1127 tok 495 MB 97 ms
+[dp] t 2354 s rm node1:/home/orangepi/kvswap/conv28.bin rc 0 files left 4 
+[dp] t 2357 s save conv 22 server 0 slot 4: 1127 tok 494 MB 4073 ms
+[dp] t 2372 s save conv 27 server 1 slot 5: 1127 tok 494 MB 37744 ms
+[dp] t 2400 s, 48 conversations still running
+[dp] t 2428 s restore conv 7 server 1 slot 4: 1127 tok 495 MB 55936 ms
+[dp] t 2430 s rm node2:/home/orangepi/kvswap/conv7.bin rc 0 files left 5 
+[dp] t 2445 s restore conv 25 server 1 slot 5: 1319 tok 503 MB 16510 ms
+[dp] t 2445 s rm node2:/home/orangepi/kvswap/conv25.bin rc 0 files left 4 
+[dp] t 2456 s save conv 10 server 0 slot 5: 1127 tok 494 MB 3189 ms
+[dp] t 2460 s, 48 conversations still running
+[dp] t 2507 s restore conv 12 server 0 slot 5: 1127 tok 495 MB 48926 ms
+[dp] t 2508 s rm node1:/home/orangepi/kvswap/conv12.bin rc 0 files left 4 
+[dp] t 2520 s, 48 conversations still running
+[dp] t 2580 s, 48 conversations still running
+[dp] t 2581 s save conv 32 server 0 slot 7: 1127 tok 494 MB 3229 ms
+[dp] t 2582 s restore conv 22 server 0 slot 7: 1127 tok 494 MB 100 ms
+[dp] t 2585 s rm node1:/home/orangepi/kvswap/conv22.bin rc 0 files left 4 
+[dp] t 2616 s save conv 4 server 0 slot 8: 1127 tok 494 MB 21810 ms
+[dp] t 2618 s restore conv 10 server 0 slot 8: 1127 tok 494 MB 101 ms
+[dp] t 2620 s save conv 5 server 1 slot 6: 1127 tok 494 MB 3542 ms
+[dp] t 2621 s rm node1:/home/orangepi/kvswap/conv10.bin rc 0 files left 5 
+[dp] t 2640 s, 48 conversations still running
+[dp] t 2655 s save conv 46 server 0 slot 9: 1127 tok 494 MB 37273 ms
+[dp] t 2656 s save conv 33 server 1 slot 7: 1127 tok 494 MB 36280 ms
+[dp] t 2656 s restore conv 19 server 1 slot 6: 1127 tok 494 MB 108 ms
+[dp] t 2656 s restore conv 27 server 1 slot 7: 1127 tok 494 MB 105 ms
+[dp] t 2658 s rm node2:/home/orangepi/kvswap/conv27.bin rc 0 files left 4 
+[dp] t 2658 s rm node2:/home/orangepi/kvswap/conv19.bin rc 0 files left 4 
+[dp] t 2664 s restore conv 4 server 0 slot 9: 1127 tok 494 MB 101 ms
+[dp] t 2668 s rm node1:/home/orangepi/kvswap/conv4.bin rc 0 files left 5 
+[dp] t 2693 s save conv 20 server 0 slot 10: 1127 tok 494 MB 29062 ms
+[dp] t 2695 s save conv 29 server 1 slot 8: 1127 tok 495 MB 25478 ms
+[dp] t 2700 s, 48 conversations still running
+[dp] t 2702 s restore conv 46 server 0 slot 10: 1127 tok 494 MB 104 ms
+[dp] t 2703 s rm node1:/home/orangepi/kvswap/conv46.bin rc 0 files left 4 
+[dp] t 2730 s save conv 23 server 1 slot 9: 1127 tok 495 MB 18857 ms
+[dp] t 2734 s save conv 14 server 0 slot 13: 1127 tok 495 MB 31036 ms
+[dp] t 2760 s, 48 conversations still running
+[dp] t 2773 s save conv 36 server 0 slot 12: 1127 tok 495 MB 38771 ms
+[dp] t 2773 s restore conv 32 server 0 slot 13: 1127 tok 494 MB 103 ms
+[dp] t 2776 s rm node1:/home/orangepi/kvswap/conv32.bin rc 0 files left 5 
+[dp] t 2788 s restore conv 0 server 0 slot 12: 1127 tok 494 MB 14581 ms
+[dp] t 2789 s rm node1:/home/orangepi/kvswap/conv0.bin rc 0 files left 4 
+[dp] t 2789 s restore conv 39 server 1 slot 8: 1127 tok 494 MB 58811 ms
+[dp] t 2790 s rm node2:/home/orangepi/kvswap/conv39.bin rc 0 files left 5 
+[dp] t 2804 s restore conv 5 server 1 slot 9: 1127 tok 494 MB 14614 ms
+[dp] t 2807 s rm node2:/home/orangepi/kvswap/conv5.bin rc 0 files left 5 
+[dp] t 2807 s save conv 13 server 1 slot 10: 1127 tok 495 MB 3515 ms
+[dp] t 2820 s, 48 conversations still running
+[dp] t 2840 s save conv 40 server 0 slot 17: 1127 tok 494 MB 3423 ms
+[dp] t 2863 s restore conv 45 server 1 slot 10: 1127 tok 495 MB 39485 ms
+[dp] t 2864 s rm node2:/home/orangepi/kvswap/conv45.bin rc 0 files left 5 
+[dp] t 2866 s save conv 9 server 1 slot 11: 1127 tok 494 MB 3045 ms
+[dp] t 2880 s, 48 conversations still running
+[dp] t 2899 s restore conv 24 server 0 slot 17: 1127 tok 494 MB 56450 ms
+[dp] t 2900 s save conv 11 server 1 slot 12: 1127 tok 495 MB 33912 ms
+[dp] t 2900 s rm node1:/home/orangepi/kvswap/conv24.bin rc 0 files left 4 
+[dp] t 2940 s, 48 conversations still running
+[dp] t 2959 s restore conv 33 server 1 slot 11: 1127 tok 494 MB 58866 ms
+[dp] t 2960 s rm node2:/home/orangepi/kvswap/conv33.bin rc 0 files left 5 
+[dp] t 2967 s restore conv 23 server 1 slot 12: 1127 tok 495 MB 7944 ms
+[dp] t 2968 s rm node2:/home/orangepi/kvswap/conv23.bin rc 0 files left 4 
+[dp] t 3000 s, 48 conversations still running
+[dp] t 3004 s save conv 41 server 1 slot 14: 1127 tok 495 MB 3432 ms
+[dp] t 3006 s restore conv 9 server 1 slot 14: 1127 tok 494 MB 117 ms
+[dp] t 3007 s rm node2:/home/orangepi/kvswap/conv9.bin rc 0 files left 4 
+[dp] t 3060 s, 48 conversations still running
+[dp] t 3071 s save conv 1 server 1 slot 15: 1127 tok 494 MB 3734 ms
+[dp] t 3074 s restore conv 41 server 1 slot 15: 1127 tok 495 MB 786 ms
+[dp] t 3074 s rm node2:/home/orangepi/kvswap/conv41.bin rc 0 files left 4 
+[dp] t 3119 s save conv 6 server 0 slot 0: 1127 tok 495 MB 2918 ms
+[dp] t 3120 s, 48 conversations still running
+[dp] t 3122 s restore conv 40 server 0 slot 0: 1127 tok 494 MB 105 ms
+[dp] t 3124 s rm node1:/home/orangepi/kvswap/conv40.bin rc 0 files left 5 
+[dp] t 3156 s save conv 30 server 0 slot 1: 1127 tok 494 MB 34390 ms
+[dp] t 3180 s, 48 conversations still running
+[dp] t 3192 s save conv 42 server 0 slot 2: 1127 tok 494 MB 25741 ms
+[dp] t 3240 s, 48 conversations still running
+[dp] t 3253 s restore conv 20 server 0 slot 1: 1127 tok 494 MB 61347 ms
+[dp] t 3253 s restore conv 30 server 0 slot 2: 1127 tok 494 MB 171 ms
+[dp] t 3255 s rm node1:/home/orangepi/kvswap/conv20.bin rc 0 files left 4 
+[dp] t 3255 s rm node1:/home/orangepi/kvswap/conv30.bin rc 0 files left 4 
+[dp] t 3280 s save conv 35 server 1 slot 17: 1127 tok 494 MB 3625 ms
+[dp] t 3282 s restore conv 11 server 1 slot 17: 1127 tok 495 MB 105 ms
+[dp] t 3283 s rm node2:/home/orangepi/kvswap/conv11.bin rc 0 files left 4 
+[dp] t 3300 s, 48 conversations still running
+[dp] t 3309 s save conv 28 server 0 slot 3: 1319 tok 503 MB 3305 ms
+[dp] t 3311 s restore conv 42 server 0 slot 3: 1127 tok 494 MB 114 ms
+[dp] t 3312 s rm node1:/home/orangepi/kvswap/conv42.bin rc 0 files left 4 
+[dp] t 3360 s, 48 conversations still running
+[dp] t 3365 s save conv 44 server 0 slot 4: 1127 tok 494 MB 3346 ms
+[dp] t 3366 s restore conv 6 server 0 slot 4: 1127 tok 495 MB 98 ms
+[dp] t 3367 s rm node1:/home/orangepi/kvswap/conv6.bin rc 0 files left 4 
+[dp] t 3420 s, 48 conversations still running
+[dp] t 3424 s save conv 34 server 0 slot 6: 1319 tok 503 MB 3639 ms
+[dp] t 3425 s restore conv 44 server 0 slot 6: 1127 tok 494 MB 107 ms
+[dp] t 3426 s rm node1:/home/orangepi/kvswap/conv44.bin rc 0 files left 4 
+[dp] t 3458 s save conv 12 server 0 slot 5: 1319 tok 503 MB 23557 ms
+[dp] t 3462 s save conv 31 server 1 slot 19: 1127 tok 494 MB 2930 ms
+[dp] t 3464 s restore conv 1 server 1 slot 19: 1127 tok 494 MB 117 ms
+[dp] t 3465 s rm node2:/home/orangepi/kvswap/conv1.bin rc 0 files left 4 
+[dp] t 3480 s, 48 conversations still running
+[dp] t 3519 s restore conv 14 server 0 slot 5: 1127 tok 495 MB 51832 ms
+[dp] t 3519 s save conv 7 server 1 slot 4: 1319 tok 503 MB 3902 ms
+[dp] t 3520 s rm node1:/home/orangepi/kvswap/conv14.bin rc 0 files left 4 
+[dp] t 3540 s, 48 conversations still running
+[dp] t 3578 s restore conv 29 server 1 slot 4: 1127 tok 495 MB 56956 ms
+[dp] t 3581 s rm node2:/home/orangepi/kvswap/conv29.bin rc 0 files left 5 
+[dp] t 3583 s save conv 25 server 1 slot 5: 1511 tok 511 MB 4960 ms
+[dp] t 3600 s, 48 conversations still running
+[dp] t 3631 s restore conv 35 server 1 slot 5: 1127 tok 494 MB 30743 ms
+[dp] t 3632 s rm node2:/home/orangepi/kvswap/conv35.bin rc 0 files left 4 
+[dp] t 3660 s, 48 conversations still running
+[dp] t 3720 s, 48 conversations still running
+[dp] t 3726 s save conv 19 server 1 slot 6: 1319 tok 503 MB 3763 ms
+[dp] t 3729 s restore conv 25 server 1 slot 6: 1511 tok 511 MB 116 ms
+[dp] t 3730 s rm node2:/home/orangepi/kvswap/conv25.bin rc 0 files left 4 
+[dp] t 3780 s, 48 conversations still running
+[dp] t 3790 s save conv 38 server 0 slot 11: 1319 tok 503 MB 2189 ms
+[dp] t 3824 s save conv 11 server 1 slot 17: 1319 tok 503 MB 4085 ms
+[dp] t 3827 s restore conv 7 server 1 slot 17: 1319 tok 503 MB 121 ms
+[dp] t 3828 s rm node2:/home/orangepi/kvswap/conv7.bin rc 0 files left 4 
+[dp] t 3831 s restore conv 36 server 0 slot 11: 1127 tok 495 MB 38434 ms
+[dp] t 3832 s rm node1:/home/orangepi/kvswap/conv36.bin rc 0 files left 4 
+[dp] t 3840 s, 48 conversations still running
+[dp] t 3900 s, 48 conversations still running
+[dp] t 3945 s save conv 15 server 1 slot 1: 1319 tok 503 MB 4038 ms
+[dp] t 3946 s save conv 30 server 0 slot 2: 1319 tok 503 MB 3571 ms
+[dp] t 3948 s restore conv 19 server 1 slot 1: 1319 tok 503 MB 108 ms
+[dp] t 3949 s restore conv 38 server 0 slot 2: 1319 tok 503 MB 107 ms
+[dp] t 3949 s rm node2:/home/orangepi/kvswap/conv19.bin rc 0 files left 5 
+[dp] t 3950 s rm node1:/home/orangepi/kvswap/conv38.bin rc 0 files left 4 
+[dp] t 3960 s, 48 conversations still running
+[dp] t 3981 s save conv 3 server 1 slot 0: 1319 tok 503 MB 32234 ms
+[dp] t 4020 s, 48 conversations still running
+[dp] t 4038 s restore conv 13 server 1 slot 0: 1127 tok 495 MB 46775 ms
+[dp] t 4040 s rm node2:/home/orangepi/kvswap/conv13.bin rc 0 files left 5 
+[dp] t 4042 s save conv 39 server 1 slot 8: 1511 tok 511 MB 4683 ms
+[dp] t 4080 s, 48 conversations still running
+[dp] t 4081 s save conv 23 server 1 slot 12: 1511 tok 511 MB 38944 ms
+[dp] t 4120 s save conv 9 server 1 slot 14: 1511 tok 511 MB 39104 ms
+[dp] t 4121 s restore conv 3 server 1 slot 8: 1319 tok 503 MB 112 ms
+[dp] t 4122 s rm node2:/home/orangepi/kvswap/conv3.bin rc 0 files left 6 
+[dp] t 4141 s, 48 conversations still running
+[dp] t 4180 s restore conv 11 server 1 slot 12: 1319 tok 503 MB 59838 ms
+[dp] t 4181 s restore conv 39 server 1 slot 14: 1511 tok 511 MB 128 ms
+[dp] t 4181 s rm node2:/home/orangepi/kvswap/conv11.bin rc 0 files left 5 
+[dp] t 4181 s rm node2:/home/orangepi/kvswap/conv39.bin rc 0 files left 4 
+[dp] t 4201 s, 48 conversations still running
+[dp] t 4210 s save conv 46 server 0 slot 10: 1511 tok 511 MB 3801 ms
+[dp] t 4220 s save conv 43 server 1 slot 16: 1511 tok 511 MB 4666 ms
+[dp] t 4260 s save conv 37 server 1 slot 3: 1319 tok 503 MB 39644 ms
+[dp] t 4260 s restore conv 9 server 1 slot 16: 1511 tok 511 MB 135 ms
+[dp] t 4260 s restore conv 23 server 1 slot 3: 1511 tok 511 MB 112 ms
+[dp] t 4261 s, 48 conversations still running
+[dp] t 4261 s restore conv 28 server 0 slot 10: 1319 tok 503 MB 49975 ms
+[dp] t 4262 s rm node1:/home/orangepi/kvswap/conv28.bin rc 0 files left 5 
+[dp] t 4264 s rm node2:/home/orangepi/kvswap/conv9.bin rc 0 files left 5 
+[dp] t 4264 s rm node2:/home/orangepi/kvswap/conv23.bin rc 0 files left 5 
+[dp] t 4265 s save conv 26 server 0 slot 15: 1511 tok 511 MB 4162 ms
+[dp] t 4300 s save conv 5 server 1 slot 9: 1511 tok 511 MB 36585 ms
+[dp] t 4301 s save conv 2 server 0 slot 16: 1511 tok 511 MB 36172 ms
+[dp] t 4302 s restore conv 30 server 0 slot 15: 1319 tok 503 MB 122 ms
+[dp] t 4302 s restore conv 46 server 0 slot 16: 1511 tok 511 MB 115 ms
+[dp] t 4304 s rm node1:/home/orangepi/kvswap/conv46.bin rc 0 files left 4 
+[dp] t 4304 s rm node1:/home/orangepi/kvswap/conv30.bin rc 0 files left 4 
+[dp] t 4321 s, 48 conversations still running
+[dp] t 4350 s restore conv 31 server 1 slot 9: 1127 tok 494 MB 32143 ms
+[dp] t 4351 s rm node2:/home/orangepi/kvswap/conv31.bin rc 0 files left 4 
+[dp] t 4354 s save conv 10 server 0 slot 8: 1511 tok 511 MB 4223 ms
+[dp] t 4371 s restore conv 2 server 0 slot 8: 1511 tok 511 MB 122 ms
+[dp] t 4372 s rm node1:/home/orangepi/kvswap/conv2.bin rc 0 files left 4 
+[dp] t 4381 s, 48 conversations still running
+[dp] t 4405 s save conv 47 server 1 slot 2: 1319 tok 503 MB 4081 ms
+[dp] t 4441 s, 48 conversations still running
+[dp] t 4461 s restore conv 15 server 1 slot 2: 1319 tok 503 MB 54101 ms
+[dp] t 4464 s rm node2:/home/orangepi/kvswap/conv15.bin rc 0 files left 5 
+[dp] t 4466 s save conv 33 server 1 slot 11: 1511 tok 511 MB 4951 ms
+[dp] t 4471 s save conv 40 server 0 slot 0: 1511 tok 511 MB 4081 ms
+[dp] t 4474 s restore conv 10 server 0 slot 0: 1511 tok 511 MB 125 ms
+[dp] t 4475 s rm node1:/home/orangepi/kvswap/conv10.bin rc 0 files left 4 
+[dp] t 4483 s restore conv 5 server 1 slot 11: 1511 tok 511 MB 128 ms
+[dp] t 4485 s rm node2:/home/orangepi/kvswap/conv5.bin rc 0 files left 4 
+[dp] t 4501 s, 48 conversations still running
+[dp] t 4509 s save conv 42 server 0 slot 3: 1511 tok 511 MB 22412 ms
+[dp] t 4551 s save conv 38 server 0 slot 2: 1511 tok 511 MB 41980 ms
+[dp] t 4551 s restore conv 40 server 0 slot 3: 1511 tok 511 MB 122 ms
+[dp] t 4552 s rm node1:/home/orangepi/kvswap/conv40.bin rc 0 files left 5 
+[dp] t 4561 s, 48 conversations still running
+[dp] t 4576 s restore conv 12 server 0 slot 2: 1319 tok 503 MB 24440 ms
+[dp] t 4577 s rm node1:/home/orangepi/kvswap/conv12.bin rc 0 files left 4 
+[dp] t 4613 s save conv 44 server 0 slot 6: 1511 tok 511 MB 7224 ms
+[dp] t 4621 s, 48 conversations still running
+[dp] t 4648 s save conv 21 server 1 slot 18: 1511 tok 511 MB 4029 ms
+[dp] t 4669 s restore conv 34 server 0 slot 6: 1319 tok 503 MB 53734 ms
+[dp] t 4671 s rm node1:/home/orangepi/kvswap/conv34.bin rc 0 files left 4 
+[dp] t 4681 s, 48 conversations still running
+[dp] t 4684 s save conv 27 server 1 slot 7: 1511 tok 511 MB 36452 ms
+[dp] t 4691 s save conv 4 server 0 slot 9: 1703 tok 520 MB 5042 ms
+[dp] t 4694 s restore conv 42 server 0 slot 9: 1511 tok 511 MB 135 ms
+[dp] t 4696 s rm node1:/home/orangepi/kvswap/conv42.bin rc 0 files left 4 
+[dp] t 4739 s save conv 22 server 0 slot 7: 1703 tok 520 MB 5116 ms
+[dp] t 4741 s, 48 conversations still running
+[dp] t 4744 s restore conv 37 server 1 slot 18: 1319 tok 503 MB 59229 ms
+[dp] t 4744 s rm node2:/home/orangepi/kvswap/conv37.bin rc 0 files left 5 
+[dp] t 4756 s restore conv 47 server 1 slot 7: 1319 tok 503 MB 11983 ms
+[dp] t 4757 s rm node2:/home/orangepi/kvswap/conv47.bin rc 0 files left 5 
+[dp] t 4760 s save conv 45 server 1 slot 10: 1511 tok 511 MB 4491 ms
+[dp] t 4775 s save conv 32 server 0 slot 13: 1703 tok 520 MB 36276 ms
+[dp] t 4796 s save conv 29 server 1 slot 4: 1319 tok 503 MB 35736 ms
+[dp] t 4796 s restore conv 27 server 1 slot 10: 1511 tok 511 MB 120 ms
+[dp] t 4796 s restore conv 21 server 1 slot 4: 1511 tok 511 MB 121 ms
+[dp] t 4797 s rm node2:/home/orangepi/kvswap/conv27.bin rc 0 files left 4 
+[dp] t 4797 s rm node2:/home/orangepi/kvswap/conv21.bin rc 0 files left 4 
+[dp] t 4801 s, 48 conversations still running
+[dp] t 4830 s restore conv 38 server 0 slot 7: 1511 tok 511 MB 55113 ms
+[dp] t 4830 s restore conv 44 server 0 slot 13: 1511 tok 511 MB 128 ms
+[dp] t 4831 s rm node1:/home/orangepi/kvswap/conv38.bin rc 0 files left 4 
+[dp] t 4832 s rm node1:/home/orangepi/kvswap/conv44.bin rc 0 files left 4 
+[dp] t 4836 s save conv 35 server 1 slot 5: 1319 tok 503 MB 3960 ms
+[dp] t 4839 s restore conv 29 server 1 slot 5: 1319 tok 503 MB 119 ms
+[dp] t 4840 s rm node2:/home/orangepi/kvswap/conv29.bin rc 0 files left 4 
+[dp] t 4858 s save conv 20 server 0 slot 1: 1511 tok 511 MB 4004 ms
+[dp] t 4861 s, 48 conversations still running
+[dp] t 4862 s restore conv 32 server 0 slot 1: 1703 tok 520 MB 126 ms
+[dp] t 4863 s rm node1:/home/orangepi/kvswap/conv32.bin rc 0 files left 4 
+[dp] t 4873 s save conv 7 server 1 slot 17: 1511 tok 511 MB 4592 ms
+[dp] t 4913 s save conv 24 server 0 slot 17: 1703 tok 520 MB 5241 ms
+[dp] t 4916 s restore conv 4 server 0 slot 17: 1703 tok 520 MB 123 ms
+[dp] t 4917 s rm node1:/home/orangepi/kvswap/conv4.bin rc 0 files left 4 
+[dp] t 4921 s, 48 conversations still running
+[dp] t 4930 s restore conv 43 server 1 slot 17: 1511 tok 511 MB 53856 ms
+[dp] t 4931 s rm node2:/home/orangepi/kvswap/conv43.bin rc 0 files left 4 
+[dp] t 4981 s, 48 conversations still running
+[dp] t 5041 s, 48 conversations still running
+[dp] t 5048 s save conv 19 server 1 slot 1: 1511 tok 511 MB 3887 ms
+[dp] t 5061 s save conv 16 server 0 slot 18: 1703 tok 520 MB 5133 ms
+[dp] t 5064 s restore conv 20 server 0 slot 18: 1511 tok 511 MB 135 ms
+[dp] t 5065 s rm node1:/home/orangepi/kvswap/conv20.bin rc 0 files left 4 
+[dp] t 5098 s save conv 6 server 0 slot 4: 1511 tok 511 MB 16607 ms
+[dp] t 5101 s, 48 conversations still running
+[dp] t 5107 s restore conv 33 server 1 slot 1: 1511 tok 511 MB 55596 ms
+[dp] t 5108 s rm node2:/home/orangepi/kvswap/conv33.bin rc 0 files left 4 
+[dp] t 5154 s restore conv 26 server 0 slot 4: 1511 tok 511 MB 53542 ms
+[dp] t 5156 s rm node1:/home/orangepi/kvswap/conv26.bin rc 0 files left 4 
+[dp] t 5161 s, 48 conversations still running
+[dp] t 5162 s save conv 14 server 0 slot 5: 1511 tok 511 MB 4680 ms
+[dp] t 5200 s save conv 28 server 0 slot 10: 1511 tok 511 MB 37508 ms
+[dp] t 5221 s, 48 conversations still running
+[dp] t 5238 s save conv 36 server 0 slot 11: 1511 tok 511 MB 37680 ms
+[dp] t 5244 s save conv 13 server 1 slot 0: 1319 tok 503 MB 3970 ms
+[dp] t 5246 s restore conv 7 server 1 slot 0: 1511 tok 511 MB 123 ms
+[dp] t 5247 s rm node2:/home/orangepi/kvswap/conv7.bin rc 0 files left 4 
+[dp] t 5281 s, 48 conversations still running
+[dp] t 5291 s restore conv 16 server 0 slot 5: 1703 tok 520 MB 53298 ms
+[dp] t 5294 s rm node1:/home/orangepi/kvswap/conv16.bin rc 0 files left 7 
+[dp] t 5298 s save conv 0 server 0 slot 12: 1703 tok 519 MB 7222 ms
+[dp] t 5314 s save conv 9 server 1 slot 16: 1703 tok 519 MB 5677 ms
+[dp] t 5317 s restore conv 35 server 1 slot 16: 1319 tok 503 MB 128 ms
+[dp] t 5318 s rm node2:/home/orangepi/kvswap/conv35.bin rc 0 files left 4 
+[dp] t 5341 s, 48 conversations still running
+[dp] t 5358 s restore conv 22 server 0 slot 10: 1703 tok 520 MB 60257 ms
+[dp] t 5360 s rm node1:/home/orangepi/kvswap/conv22.bin rc 0 files left 6 
+[dp] t 5375 s restore conv 6 server 0 slot 11: 1511 tok 511 MB 17082 ms
+[dp] t 5376 s rm node1:/home/orangepi/kvswap/conv6.bin rc 0 files left 5 
+[dp] t 5391 s restore conv 24 server 0 slot 12: 1703 tok 520 MB 15945 ms
+[dp] t 5392 s rm node1:/home/orangepi/kvswap/conv24.bin rc 0 files left 5 
+[dp] t 5397 s save conv 8 server 0 slot 19: 1703 tok 520 MB 5399 ms
+[dp] t 5401 s, 48 conversations still running
+[dp] t 5458 s save conv 31 server 1 slot 9: 1319 tok 503 MB 4306 ms
+[dp] t 5461 s, 48 conversations still running
+[dp] t 5463 s restore conv 14 server 0 slot 19: 1511 tok 511 MB 15912 ms
+[dp] t 5466 s rm node1:/home/orangepi/kvswap/conv14.bin rc 0 files left 5 
+[dp] t 5468 s save conv 30 server 0 slot 15: 1511 tok 511 MB 4909 ms
+[dp] t 5479 s restore conv 0 server 0 slot 15: 1703 tok 519 MB 137 ms
+[dp] t 5480 s rm node1:/home/orangepi/kvswap/conv0.bin rc 0 files left 4 
+[dp] t 5514 s restore conv 45 server 1 slot 9: 1511 tok 511 MB 54438 ms
+[dp] t 5517 s rm node2:/home/orangepi/kvswap/conv45.bin rc 0 files left 5 
+[dp] t 5519 s save conv 15 server 1 slot 2: 1511 tok 511 MB 5043 ms
+[dp] t 5521 s, 48 conversations still running
+[dp] t 5554 s save conv 2 server 0 slot 8: 1703 tok 520 MB 4978 ms
+[dp] t 5557 s save conv 41 server 1 slot 15: 1703 tok 519 MB 37836 ms
+[dp] t 5557 s restore conv 31 server 1 slot 2: 1319 tok 503 MB 125 ms
+[dp] t 5561 s rm node2:/home/orangepi/kvswap/conv31.bin rc 0 files left 6 
+[dp] t 5579 s restore conv 36 server 0 slot 8: 1511 tok 511 MB 22032 ms
+[dp] t 5580 s rm node1:/home/orangepi/kvswap/conv36.bin rc 0 files left 4 
+[dp] t 5581 s, 48 conversations still running
+[dp] t 5598 s save conv 25 server 1 slot 6: 1895 tok 528 MB 40707 ms
+[dp] t 5641 s, 48 conversations still running
+[dp] t 5642 s save conv 10 server 0 slot 0: 1703 tok 520 MB 4540 ms
+[dp] t 5645 s restore conv 2 server 0 slot 0: 1703 tok 520 MB 131 ms
+[dp] t 5646 s rm node1:/home/orangepi/kvswap/conv2.bin rc 0 files left 4 
+[dp] t 5651 s restore conv 13 server 1 slot 15: 1319 tok 503 MB 52577 ms
+[dp] t 5652 s rm node2:/home/orangepi/kvswap/conv13.bin rc 0 files left 5 
+[dp] t 5673 s restore conv 19 server 1 slot 6: 1511 tok 511 MB 22405 ms
+[dp] t 5674 s rm node2:/home/orangepi/kvswap/conv19.bin rc 0 files left 5 
+[dp] t 5677 s save conv 37 server 1 slot 18: 1511 tok 511 MB 4354 ms
+[dp] t 5701 s, 48 conversations still running
+[dp] t 5761 s, 48 conversations still running
+[dp] t 5766 s restore conv 9 server 1 slot 18: 1703 tok 519 MB 16131 ms
+[dp] t 5767 s rm node2:/home/orangepi/kvswap/conv9.bin rc 0 files left 4 
+[dp] t 5784 s save conv 40 server 0 slot 3: 1703 tok 519 MB 4414 ms
+[dp] t 5791 s save conv 33 server 1 slot 1: 1703 tok 520 MB 5766 ms
+[dp] t 5795 s restore conv 25 server 1 slot 1: 1895 tok 528 MB 134 ms
+[dp] t 5796 s rm node2:/home/orangepi/kvswap/conv25.bin rc 0 files left 4 
+[dp] t 5821 s, 48 conversations still running
+[dp] t 5822 s save conv 12 server 0 slot 2: 1511 tok 511 MB 38356 ms
+[dp] t 5823 s restore conv 10 server 0 slot 3: 1703 tok 520 MB 127 ms
+[dp] t 5824 s rm node1:/home/orangepi/kvswap/conv10.bin rc 0 files left 6 
+[dp] t 5839 s save conv 39 server 1 slot 14: 1895 tok 528 MB 6660 ms
+[dp] t 5860 s save conv 34 server 0 slot 6: 1511 tok 511 MB 37641 ms
+[dp] t 5881 s, 48 conversations still running
+[dp] t 5900 s restore conv 15 server 1 slot 14: 1511 tok 511 MB 57099 ms
+[dp] t 5901 s rm node2:/home/orangepi/kvswap/conv15.bin rc 0 files left 4 
+[dp] t 5920 s restore conv 28 server 0 slot 2: 1511 tok 511 MB 59509 ms
+[dp] t 5921 s rm node1:/home/orangepi/kvswap/conv28.bin rc 0 files left 5 
+[dp] t 5937 s restore conv 8 server 0 slot 6: 1703 tok 520 MB 17136 ms
+[dp] t 5939 s rm node1:/home/orangepi/kvswap/conv8.bin rc 0 files left 5 
+[dp] t 5941 s, 48 conversations still running
+[dp] t 5942 s save conv 42 server 0 slot 9: 1703 tok 519 MB 5066 ms
+[dp] t 5975 s restore conv 12 server 0 slot 9: 1511 tok 511 MB 112 ms
+[dp] t 5976 s rm node1:/home/orangepi/kvswap/conv12.bin rc 0 files left 4 
+[dp] t 5987 s save conv 1 server 1 slot 19: 1703 tok 520 MB 4824 ms
+[dp] t 6001 s, 48 conversations still running
+[dp] t 6048 s restore conv 41 server 1 slot 19: 1703 tok 519 MB 57638 ms
+[dp] t 6049 s rm node2:/home/orangepi/kvswap/conv41.bin rc 0 files left 4 
+[dp] t 6061 s, 48 conversations still running
+[dp] t 6100 s save conv 7 server 1 slot 0: 1703 tok 520 MB 5524 ms
+[dp] t 6107 s save conv 38 server 0 slot 7: 1703 tok 519 MB 4230 ms
+[dp] t 6120 s restore conv 40 server 0 slot 7: 1703 tok 519 MB 9839 ms
+[dp] t 6121 s, 48 conversations still running
+[dp] t 6121 s rm node1:/home/orangepi/kvswap/conv40.bin rc 0 files left 4 
+[dp] t 6148 s save conv 26 server 0 slot 4: 1703 tok 520 MB 14647 ms
+[dp] t 6158 s restore conv 34 server 0 slot 4: 1511 tok 511 MB 129 ms
+[dp] t 6159 s rm node1:/home/orangepi/kvswap/conv34.bin rc 0 files left 4 
+[dp] t 6163 s restore conv 37 server 1 slot 0: 1511 tok 511 MB 59279 ms
+[dp] t 6164 s rm node2:/home/orangepi/kvswap/conv37.bin rc 0 files left 4 
+[dp] t 6181 s, 48 conversations still running
+[dp] t 6219 s save conv 16 server 0 slot 5: 1895 tok 528 MB 5172 ms
+[dp] t 6222 s restore conv 42 server 0 slot 5: 1703 tok 519 MB 151 ms
+[dp] t 6223 s rm node1:/home/orangepi/kvswap/conv42.bin rc 0 files left 4 
+[dp] t 6241 s, 48 conversations still running
+[dp] t 6301 s, 48 conversations still running
+[dp] t 6361 s, 48 conversations still running
+[dp] t 6421 s, 47 conversations still running
+[dp] t 6437 s save conv 6 server 0 slot 11: 1703 tok 519 MB 5211 ms
+[dp] t 6445 s save conv 3 server 1 slot 8: 1703 tok 519 MB 3919 ms
+[dp] t 6447 s restore conv 39 server 1 slot 8: 1895 tok 528 MB 135 ms
+[dp] t 6448 s rm node2:/home/orangepi/kvswap/conv39.bin rc 0 files left 4 
+[dp] t 6481 s, 47 conversations still running
+[dp] t 6487 s save conv 31 server 1 slot 2: 1511 tok 511 MB 11514 ms
+[dp] t 6495 s restore conv 30 server 0 slot 11: 1511 tok 511 MB 54403 ms
+[dp] t 6496 s rm node1:/home/orangepi/kvswap/conv30.bin rc 0 files left 4 
+[dp] t 6541 s, 46 conversations still running
+[dp] t 6544 s restore conv 33 server 1 slot 2: 1703 tok 520 MB 47143 ms
+[dp] t 6547 s rm node2:/home/orangepi/kvswap/conv33.bin rc 0 files left 5 
+[dp] t 6550 s save conv 19 server 1 slot 6: 1703 tok 519 MB 5925 ms
+[dp] t 6601 s, 45 conversations still running
+[dp] t 6602 s restore conv 1 server 1 slot 6: 1703 tok 520 MB 25457 ms
+[dp] t 6603 s rm node2:/home/orangepi/kvswap/conv1.bin rc 0 files left 4 
+[dp] t 6610 s save conv 24 server 0 slot 12: 1895 tok 528 MB 5401 ms
+[dp] t 6612 s restore conv 26 server 0 slot 12: 1703 tok 520 MB 136 ms
+[dp] t 6615 s rm node1:/home/orangepi/kvswap/conv26.bin rc 0 files left 4 
+[dp] t 6618 s save conv 45 server 1 slot 9: 1703 tok 519 MB 5423 ms
+[dp] t 6629 s restore conv 31 server 1 slot 9: 1511 tok 511 MB 124 ms
+[dp] t 6629 s rm node2:/home/orangepi/kvswap/conv31.bin rc 0 files left 4 
+[dp] t 6649 s save conv 2 server 0 slot 0: 1895 tok 528 MB 14501 ms
+[dp] t 6661 s, 45 conversations still running
+[dp] t 6686 s save conv 28 server 0 slot 2: 1703 tok 519 MB 37348 ms
+[dp] t 6686 s restore conv 24 server 0 slot 0: 1895 tok 528 MB 125 ms
+[dp] t 6689 s rm node1:/home/orangepi/kvswap/conv24.bin rc 0 files left 6 
+[dp] t 6721 s, 45 conversations still running
+[dp] t 6728 s save conv 10 server 0 slot 3: 1895 tok 528 MB 41942 ms
+[dp] t 6781 s, 43 conversations still running
+[dp] t 6790 s restore conv 38 server 0 slot 2: 1703 tok 519 MB 61790 ms
+[dp] t 6790 s restore conv 28 server 0 slot 3: 1703 tok 519 MB 130 ms
+[dp] t 6793 s rm node1:/home/orangepi/kvswap/conv38.bin rc 0 files left 5 
+[dp] t 6793 s rm node1:/home/orangepi/kvswap/conv28.bin rc 0 files left 5 
+[dp] t 6796 s save conv 8 server 0 slot 6: 1895 tok 528 MB 5764 ms
+[dp] t 6838 s save conv 44 server 0 slot 13: 1895 tok 528 MB 42280 ms
+[dp] t 6838 s restore conv 10 server 0 slot 6: 1895 tok 528 MB 129 ms
+[dp] t 6839 s rm node1:/home/orangepi/kvswap/conv10.bin rc 0 files left 5 
+[dp] t 6841 s, 43 conversations still running
+[dp] t 6880 s save conv 25 server 1 slot 1: 2087 tok 536 MB 6767 ms
+[dp] t 6883 s restore conv 19 server 1 slot 1: 1703 tok 519 MB 137 ms
+[dp] t 6885 s rm node2:/home/orangepi/kvswap/conv19.bin rc 0 files left 4 
+[dp] t 6900 s restore conv 16 server 0 slot 13: 1895 tok 528 MB 61506 ms
+[dp] t 6900 s rm node1:/home/orangepi/kvswap/conv16.bin rc 0 files left 4 
+[dp] t 6901 s, 43 conversations still running
+[dp] t 6929 s save conv 15 server 1 slot 14: 1703 tok 519 MB 5409 ms
+[dp] t 6961 s, 43 conversations still running
+[dp] t 6973 s save conv 4 server 0 slot 17: 2087 tok 536 MB 6063 ms
+[dp] t 6983 s restore conv 7 server 1 slot 14: 1703 tok 520 MB 42923 ms
+[dp] t 6984 s rm node2:/home/orangepi/kvswap/conv7.bin rc 0 files left 4 
+[dp] t 6984 s restore conv 44 server 0 slot 17: 1895 tok 528 MB 139 ms
+[dp] t 6985 s rm node1:/home/orangepi/kvswap/conv44.bin rc 0 files left 4 
+[dp] t 7021 s, 41 conversations still running
+[dp] t 7041 s save conv 37 server 1 slot 0: 1703 tok 519 MB 4883 ms
+[dp] t 7081 s, 38 conversations still running
+[dp] t 7097 s save conv 32 server 0 slot 1: 2087 tok 536 MB 6373 ms
+[dp] t 7100 s restore conv 8 server 0 slot 1: 1895 tok 528 MB 149 ms
+[dp] t 7100 s restore conv 3 server 1 slot 0: 1703 tok 519 MB 56737 ms
+[dp] t 7101 s rm node1:/home/orangepi/kvswap/conv8.bin rc 0 files left 4 
+[dp] t 7102 s rm node2:/home/orangepi/kvswap/conv3.bin rc 0 files left 5 
+[dp] t 7106 s save conv 5 server 1 slot 11: 2087 tok 536 MB 5695 ms
+[dp] t 7117 s restore conv 15 server 1 slot 11: 1703 tok 519 MB 591 ms
+[dp] t 7118 s rm node2:/home/orangepi/kvswap/conv15.bin rc 0 files left 5 
+[dp] t 7141 s, 37 conversations still running
+[dp] t 7144 s save conv 23 server 1 slot 3: 2087 tok 536 MB 27101 ms
+[dp] t 7183 s save conv 46 server 0 slot 16: 2087 tok 536 MB 6109 ms
+[dp] t 7186 s restore conv 2 server 0 slot 16: 1895 tok 528 MB 140 ms
+[dp] t 7187 s rm node1:/home/orangepi/kvswap/conv2.bin rc 0 files left 4 
+[dp] t 7201 s, 36 conversations still running
+[dp] t 7202 s restore conv 45 server 1 slot 3: 1703 tok 519 MB 46715 ms
+[dp] t 7203 s rm node2:/home/orangepi/kvswap/conv45.bin rc 0 files left 4 
+[dp] t 7261 s, 34 conversations still running
+[dp] t 7270 s save conv 35 server 1 slot 16: 1703 tok 519 MB 4644 ms
+[dp] t 7289 s restore conv 37 server 1 slot 16: 1703 tok 519 MB 140 ms
+[dp] t 7290 s rm node2:/home/orangepi/kvswap/conv37.bin rc 0 files left 4 
+[dp] t 7321 s, 33 conversations still running
+[dp] t 7381 s, 33 conversations still running
+[dp] t 7441 s, 24 conversations still running
+[dp] t 7494 s save conv 43 server 1 slot 17: 2087 tok 536 MB 4545 ms
+[dp] t 7497 s restore conv 35 server 1 slot 17: 1703 tok 519 MB 124 ms
+[dp] t 7498 s rm node2:/home/orangepi/kvswap/conv35.bin rc 0 files left 4 
+[dp] t 7501 s, 22 conversations still running
+[dp] t 7561 s, 20 conversations still running
+[dp] t 7599 s save conv 18 server 0 slot 14: 2087 tok 536 MB 5968 ms
+[dp] t 7621 s, 17 conversations still running
+[dp] t 7655 s restore conv 6 server 0 slot 14: 1703 tok 519 MB 47782 ms
+[dp] t 7657 s rm node1:/home/orangepi/kvswap/conv6.bin rc 0 files left 4 
+[dp] t 7681 s, 16 conversations still running
+[dp] t 7741 s, 14 conversations still running
+[dp] t 7801 s, 13 conversations still running
+[dp] t 7861 s, 12 conversations still running
+[dp] t 7921 s, 8 conversations still running
+[dp] t 7981 s, 7 conversations still running
+[dp] t 8041 s, 7 conversations still running
+[dp] t 8101 s, 5 conversations still running
+[dp] t 8161 s, 3 conversations still running
+[dp] t 8221 s, 1 conversations still running
+[dp] t 8281 s, 1 conversations still running
+[dp] t 8341 s, 1 conversations still running
+[dp] t 8401 s, 1 conversations still running
+[dp] t 8461 s, 1 conversations still running
+[dp] done in 8466.0 s, 0 errors
+== node1 e4dpsw2_c48_srv_1210_0224.log
+# start: 2026-12-10T02:24:28+00:00
+0.00.003.166 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+8.54.005.607 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-10T04:54:37+00:00
+min avail MiB 2555 tmax 78000 swap_kb max 9676
+== node2 e4dpsw2_c48_srv_1210_0224.log
+# start: 2026-12-10T02:24:29+00:00
+0.00.003.102 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+8.36.103.293 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-10T04:54:38+00:00
+min avail MiB 2538 tmax 78000 swap_kb max 0
+== ../raw/serve/e4dpsw2_c48_ev.csv: 288 turns arrived, 288 finished, run 8463.6 s, generated 36864 tok (4.36 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 48  mean 365.88  p50 353.59  p90 635.47  p99 993.44  max 993.44
+  first-token wait s, later, cache kept : n 240  mean 91.34  p50 39.55  p90 256.66  p99 503.87  max 577.77
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 240  mean 91.34  p50 39.55  p90 256.66  p99 503.87  max 577.77
+  turn time s (arrival to last token), later: n 240  mean 684.08  p50 711.96  p90 1019.34  p99 1223.60  max 1832.15
+  token interval s                      : n 36576  mean 5.67  p50 2.44  p90 3.41  p99 99.64  max 332.66
+  turns in progress every 600 s: 0:0 600:21 1200:31 1800:48 2400:38 3000:39 3600:34 4200:33 4800:40 5400:30 6000:39 6600:26 7200:32 7800:6 8400:1
+[dp] e4dpsw2_c48 done rc 0 (15:25:17 UTC)

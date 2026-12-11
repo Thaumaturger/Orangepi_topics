@@ -1,0 +1,300 @@
+[dp] === e4dpsw_c48: np 20 ctx/slot 2304 swap 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_conv48.csv (08:28:45 UTC)
+[dp] node1: {"status":"ok"} avail MiB 2901
+[dp] node2: {"status":"ok"} avail MiB 2861
+[dp] 288 turns in 48 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 48 conversations still running
+[dp] t 120 s, 48 conversations still running
+[dp] t 180 s, 48 conversations still running
+[dp] t 240 s, 48 conversations still running
+[dp] t 300 s, 48 conversations still running
+[dp] t 360 s, 48 conversations still running
+[dp] t 420 s, 48 conversations still running
+[dp] t 480 s, 48 conversations still running
+[dp] t 540 s, 48 conversations still running
+[dp] t 600 s, 48 conversations still running
+[dp] t 660 s, 48 conversations still running
+[dp] t 720 s, 48 conversations still running
+[dp] t 780 s, 48 conversations still running
+[dp] t 840 s, 48 conversations still running
+[dp] t 900 s, 48 conversations still running
+[dp] t 960 s, 48 conversations still running
+[dp] t 1020 s, 48 conversations still running
+[dp] t 1080 s, 48 conversations still running
+[dp] t 1140 s, 48 conversations still running
+[dp] t 1200 s, 48 conversations still running
+[dp] t 1260 s, 48 conversations still running
+[dp] t 1320 s, 48 conversations still running
+[dp] t 1380 s, 48 conversations still running
+[dp] t 1440 s, 48 conversations still running
+[dp] t 1500 s, 48 conversations still running
+[dp] t 1560 s, 48 conversations still running
+[dp] t 1620 s, 48 conversations still running
+[dp] t 1680 s, 48 conversations still running
+[dp] t 1740 s, 48 conversations still running
+[dp] t 1800 s, 48 conversations still running
+[dp] t 1860 s, 48 conversations still running
+[dp] t 1920 s, 48 conversations still running
+[dp] t 1980 s, 48 conversations still running
+[dp] t 2021 s save conv 12 server 0 slot 0: 1127 tok 495 MB 713 ms
+[dp] t 2040 s, 48 conversations still running
+[dp] t 2052 s save conv 45 server 1 slot 1: 1127 tok 495 MB 830 ms
+[dp] t 2062 s save conv 28 server 0 slot 1: 1127 tok 495 MB 38758 ms
+[dp] t 2093 s save conv 25 server 1 slot 0: 1319 tok 503 MB 38208 ms
+[dp] t 2100 s, 48 conversations still running
+[dp] t 2128 s save conv 7 server 1 slot 2: 1127 tok 495 MB 35280 ms
+[dp] t 2153 s save conv 24 server 0 slot 2: 1127 tok 494 MB 4067 ms
+[dp] t 2160 s, 48 conversations still running
+[dp] t 2206 s save conv 0 server 0 slot 3: 1127 tok 494 MB 53340 ms
+[dp] t 2220 s, 48 conversations still running
+[dp] t 2280 s, 48 conversations still running
+[dp] t 2300 s save conv 27 server 1 slot 5: 1127 tok 494 MB 3314 ms
+[dp] t 2333 s save conv 39 server 1 slot 3: 1127 tok 494 MB 33184 ms
+[dp] t 2340 s, 48 conversations still running
+[dp] t 2369 s save conv 19 server 1 slot 4: 1127 tok 494 MB 36372 ms
+[dp] t 2379 s save conv 22 server 0 slot 4: 1127 tok 494 MB 3806 ms
+[dp] t 2400 s, 48 conversations still running
+[dp] t 2421 s restore conv 25 server 1 slot 5: 1319 tok 503 MB 51731 ms
+[dp] t 2437 s restore conv 7 server 1 slot 4: 1127 tok 495 MB 15948 ms
+[dp] t 2460 s, 48 conversations still running
+[dp] t 2465 s restore conv 28 server 0 slot 4: 1127 tok 495 MB 95 ms
+[dp] t 2471 s save conv 10 server 0 slot 5: 1127 tok 494 MB 5179 ms
+[dp] t 2520 s, 48 conversations still running
+[dp] t 2545 s restore conv 12 server 0 slot 5: 1127 tok 495 MB 64831 ms
+[dp] t 2580 s, 48 conversations still running
+[dp] t 2605 s save conv 32 server 0 slot 7: 1127 tok 494 MB 3664 ms
+[dp] t 2606 s restore conv 22 server 0 slot 7: 1127 tok 494 MB 101 ms
+[dp] t 2624 s save conv 5 server 1 slot 6: 1127 tok 494 MB 2471 ms
+[dp] t 2640 s, 48 conversations still running
+[dp] t 2655 s save conv 4 server 0 slot 8: 1127 tok 494 MB 39884 ms
+[dp] t 2657 s save conv 33 server 1 slot 7: 1127 tok 494 MB 32560 ms
+[dp] t 2664 s restore conv 10 server 0 slot 8: 1127 tok 494 MB 103 ms
+[dp] t 2691 s save conv 29 server 1 slot 8: 1127 tok 495 MB 34176 ms
+[dp] t 2697 s save conv 46 server 0 slot 9: 1127 tok 494 MB 32750 ms
+[dp] t 2700 s, 48 conversations still running
+[dp] t 2706 s restore conv 4 server 0 slot 9: 1127 tok 494 MB 100 ms
+[dp] t 2741 s save conv 20 server 0 slot 10: 1127 tok 494 MB 35527 ms
+[dp] t 2745 s restore conv 39 server 1 slot 6: 1127 tok 494 MB 53722 ms
+[dp] t 2760 s restore conv 19 server 1 slot 7: 1127 tok 494 MB 15656 ms
+[dp] t 2760 s, 48 conversations still running
+[dp] t 2764 s save conv 23 server 1 slot 9: 1127 tok 494 MB 3334 ms
+[dp] t 2792 s save conv 36 server 0 slot 12: 1127 tok 494 MB 51032 ms
+[dp] t 2792 s restore conv 46 server 0 slot 10: 1127 tok 494 MB 106 ms
+[dp] t 2817 s restore conv 27 server 1 slot 8: 1127 tok 494 MB 53492 ms
+[dp] t 2820 s, 48 conversations still running
+[dp] t 2833 s restore conv 5 server 1 slot 9: 1127 tok 494 MB 15731 ms
+[dp] t 2869 s save conv 13 server 1 slot 10: 1127 tok 495 MB 3026 ms
+[dp] t 2878 s restore conv 0 server 0 slot 12: 1127 tok 494 MB 85336 ms
+[dp] t 2880 s, 48 conversations still running
+[dp] t 2881 s save conv 14 server 0 slot 13: 1127 tok 494 MB 3738 ms
+[dp] t 2902 s save conv 9 server 1 slot 11: 1127 tok 495 MB 32920 ms
+[dp] t 2933 s save conv 18 server 0 slot 14: 1127 tok 494 MB 51412 ms
+[dp] t 2938 s save conv 11 server 1 slot 12: 1127 tok 495 MB 35432 ms
+[dp] t 2940 s, 48 conversations still running
+[dp] t 2998 s restore conv 23 server 1 slot 10: 1127 tok 494 MB 60590 ms
+[dp] t 3000 s, 48 conversations still running
+[dp] t 3009 s restore conv 32 server 0 slot 13: 1127 tok 494 MB 76061 ms
+[dp] t 3014 s restore conv 33 server 1 slot 11: 1127 tok 494 MB 16116 ms
+[dp] t 3026 s restore conv 24 server 0 slot 14: 1127 tok 494 MB 16520 ms
+[dp] t 3026 s restore conv 18 server 0 slot 17: 1127 tok 494 MB 107 ms
+[dp] t 3030 s restore conv 45 server 1 slot 12: 1127 tok 495 MB 15521 ms
+[dp] t 3060 s, 48 conversations still running
+[dp] t 3120 s, 48 conversations still running
+[dp] t 3128 s save conv 41 server 1 slot 14: 1127 tok 495 MB 2259 ms
+[dp] t 3180 s, 48 conversations still running
+[dp] t 3186 s restore conv 9 server 1 slot 14: 1127 tok 495 MB 55619 ms
+[dp] t 3189 s save conv 1 server 1 slot 15: 1127 tok 495 MB 2989 ms
+[dp] t 3205 s restore conv 41 server 1 slot 15: 1127 tok 495 MB 110 ms
+[dp] t 3240 s, 48 conversations still running
+[dp] t 3300 s, 48 conversations still running
+[dp] t 3324 s save conv 35 server 1 slot 17: 1127 tok 494 MB 3137 ms
+[dp] t 3333 s restore conv 20 server 0 slot 0: 1127 tok 494 MB 16000 ms
+[dp] t 3360 s, 48 conversations still running
+[dp] t 3381 s restore conv 11 server 1 slot 17: 1127 tok 495 MB 54703 ms
+[dp] t 3420 s, 48 conversations still running
+[dp] t 3467 s save conv 31 server 1 slot 19: 1127 tok 494 MB 2824 ms
+[dp] t 3480 s, 48 conversations still running
+[dp] t 3525 s restore conv 29 server 1 slot 19: 1127 tok 495 MB 55257 ms
+[dp] t 3540 s, 48 conversations still running
+[dp] t 3585 s save conv 3 server 1 slot 0: 1127 tok 495 MB 3036 ms
+[dp] t 3600 s, 48 conversations still running
+[dp] t 3622 s restore conv 14 server 0 slot 3: 1127 tok 494 MB 15965 ms
+[dp] t 3649 s restore conv 1 server 1 slot 0: 1127 tok 495 MB 61181 ms
+[dp] t 3652 s save conv 37 server 1 slot 1: 1127 tok 494 MB 3152 ms
+[dp] t 3660 s, 48 conversations still running
+[dp] t 3694 s save conv 15 server 1 slot 2: 1127 tok 494 MB 42056 ms
+[dp] t 3720 s, 48 conversations still running
+[dp] t 3765 s restore conv 35 server 1 slot 1: 1127 tok 494 MB 70854 ms
+[dp] t 3780 s, 48 conversations still running
+[dp] t 3821 s restore conv 3 server 1 slot 2: 1127 tok 495 MB 54719 ms
+[dp] t 3837 s restore conv 37 server 1 slot 3: 1127 tok 494 MB 16243 ms
+[dp] t 3841 s, 48 conversations still running
+[dp] t 3901 s, 48 conversations still running
+[dp] t 3961 s, 48 conversations still running
+[dp] t 4021 s, 48 conversations still running
+[dp] t 4070 s restore conv 36 server 0 slot 16: 1127 tok 494 MB 15342 ms
+[dp] t 4081 s, 48 conversations still running
+[dp] t 4092 s restore conv 15 server 1 slot 4: 1127 tok 494 MB 14926 ms
+[dp] t 4141 s, 48 conversations still running
+[dp] t 4166 s restore conv 13 server 1 slot 7: 1127 tok 495 MB 15052 ms
+[dp] t 4201 s, 48 conversations still running
+[dp] t 4261 s, 48 conversations still running
+[dp] t 4282 s restore conv 31 server 1 slot 10: 1127 tok 494 MB 15045 ms
+[dp] t 4321 s, 48 conversations still running
+[dp] t 4381 s, 48 conversations still running
+[dp] t 4441 s, 48 conversations still running
+[dp] t 4501 s, 48 conversations still running
+[dp] t 4561 s, 48 conversations still running
+[dp] t 4621 s, 48 conversations still running
+[dp] t 4681 s, 48 conversations still running
+[dp] t 4741 s, 48 conversations still running
+[dp] t 4801 s, 48 conversations still running
+[dp] t 4861 s, 48 conversations still running
+[dp] t 4921 s, 48 conversations still running
+[dp] t 4981 s, 48 conversations still running
+[dp] t 5041 s, 48 conversations still running
+[dp] t 5101 s, 48 conversations still running
+[dp] t 5161 s, 48 conversations still running
+[dp] t 5221 s, 48 conversations still running
+[dp] t 5281 s, 48 conversations still running
+[dp] t 5341 s, 48 conversations still running
+[dp] t 5401 s, 48 conversations still running
+[dp] t 5461 s, 48 conversations still running
+[dp] t 5521 s, 48 conversations still running
+[dp] t 5581 s, 48 conversations still running
+[dp] t 5641 s, 48 conversations still running
+[dp] t 5701 s, 48 conversations still running
+[dp] t 5761 s, 48 conversations still running
+[dp] t 5821 s, 48 conversations still running
+[dp] t 5881 s, 48 conversations still running
+[dp] t 5941 s, 48 conversations still running
+[dp] t 6001 s, 48 conversations still running
+[dp] t 6061 s, 48 conversations still running
+[dp] t 6121 s, 48 conversations still running
+[dp] t 6181 s, 48 conversations still running
+[dp] t 6241 s, 48 conversations still running
+[dp] t 6301 s, 48 conversations still running
+[dp] t 6361 s, 48 conversations still running
+[dp] t 6421 s, 48 conversations still running
+[dp] t 6481 s, 48 conversations still running
+[dp] t 6541 s, 48 conversations still running
+[dp] t 6601 s, 48 conversations still running
+[dp] t 6661 s, 48 conversations still running
+[dp] t 6721 s, 48 conversations still running
+[dp] t 6781 s, 48 conversations still running
+[dp] t 6841 s, 48 conversations still running
+[dp] t 6901 s, 48 conversations still running
+[dp] t 6961 s, 48 conversations still running
+[dp] t 7021 s, 48 conversations still running
+[dp] t 7081 s, 48 conversations still running
+[dp] t 7141 s, 48 conversations still running
+[dp] t 7201 s, 48 conversations still running
+[dp] t 7261 s, 48 conversations still running
+[dp] t 7321 s, 48 conversations still running
+[dp] t 7381 s, 48 conversations still running
+[dp] t 7441 s, 48 conversations still running
+[dp] t 7501 s, 48 conversations still running
+[dp] t 7561 s, 48 conversations still running
+[dp] t 7621 s, 48 conversations still running
+[dp] t 7681 s, 48 conversations still running
+[dp] t 7741 s, 48 conversations still running
+[dp] t 7801 s, 48 conversations still running
+[dp] t 7861 s, 48 conversations still running
+[dp] t 7921 s, 48 conversations still running
+[dp] t 7981 s, 48 conversations still running
+[dp] t 8041 s, 48 conversations still running
+[dp] t 8101 s, 48 conversations still running
+[dp] t 8161 s, 48 conversations still running
+[dp] t 8221 s, 48 conversations still running
+[dp] t 8281 s, 48 conversations still running
+[dp] t 8341 s, 48 conversations still running
+[dp] t 8401 s, 48 conversations still running
+[dp] t 8461 s, 48 conversations still running
+[dp] t 8521 s, 48 conversations still running
+[dp] t 8581 s, 48 conversations still running
+[dp] t 8641 s, 48 conversations still running
+[dp] t 8701 s, 48 conversations still running
+[dp] t 8761 s, 48 conversations still running
+[dp] t 8821 s, 48 conversations still running
+[dp] t 8881 s, 48 conversations still running
+[dp] t 8941 s, 48 conversations still running
+[dp] t 9001 s, 48 conversations still running
+[dp] t 9061 s, 48 conversations still running
+[dp] t 9121 s, 48 conversations still running
+[dp] t 9181 s, 48 conversations still running
+[dp] t 9241 s, 48 conversations still running
+[dp] t 9301 s, 48 conversations still running
+[dp] t 9361 s, 48 conversations still running
+[dp] t 9421 s, 48 conversations still running
+[dp] t 9481 s, 48 conversations still running
+[dp] t 9541 s, 48 conversations still running
+[dp] t 9601 s, 48 conversations still running
+[dp] t 9661 s, 48 conversations still running
+[dp] t 9721 s, 48 conversations still running
+[dp] t 9781 s, 48 conversations still running
+[dp] t 9841 s, 48 conversations still running
+[dp] t 9901 s, 48 conversations still running
+[dp] t 9961 s, 48 conversations still running
+[dp] t 10021 s, 48 conversations still running
+[dp] t 10081 s, 48 conversations still running
+[dp] t 10141 s, 48 conversations still running
+[dp] t 10201 s, 48 conversations still running
+[dp] t 10261 s, 48 conversations still running
+[dp] t 10321 s, 48 conversations still running
+[dp] t 10381 s, 48 conversations still running
+[dp] t 10441 s, 48 conversations still running
+[dp] t 10501 s, 48 conversations still running
+[dp] t 10561 s, 48 conversations still running
+[dp] t 10621 s, 48 conversations still running
+[dp] t 10681 s, 48 conversations still running
+[dp] t 10741 s, 48 conversations still running
+[dp] t 10801 s, 48 conversations still running
+[dp] t 10861 s, 48 conversations still running
+[dp] t 10921 s, 48 conversations still running
+[dp] t 10981 s, 48 conversations still running
+[dp] t 11041 s, 48 conversations still running
+[dp] t 11101 s, 48 conversations still running
+[dp] t 11161 s, 48 conversations still running
+[dp] t 11221 s, 48 conversations still running
+[dp] t 11281 s, 48 conversations still running
+[dp] t 11341 s, 48 conversations still running
+[dp] t 11401 s, 48 conversations still running
+[dp] t 11461 s, 48 conversations still running
+[dp] t 11521 s, 48 conversations still running
+[dp] t 11581 s, 48 conversations still running
+[dp] t 11641 s, 48 conversations still running
+[dp] t 11701 s, 48 conversations still running
+[dp] t 11761 s, 48 conversations still running
+[dp] t 11821 s, 48 conversations still running
+[dp] t 11881 s, 48 conversations still running
+[dp] t 11941 s, 48 conversations still running
+[dp] t 12001 s, 48 conversations still running
+[dp] t 12061 s, 48 conversations still running
+[dp] t 12121 s, 48 conversations still running
+[dp] t 12181 s, 48 conversations still running
+[dp] t 12241 s, 48 conversations still running
+[dp] t 12301 s, 48 conversations still running
+[dp] t 12361 s, 48 conversations still running
+[dp] t 12421 s, 48 conversations still running
+[dp] t 12481 s, 48 conversations still running
+[dp] t 12541 s, 48 conversations still running
+[dp] t 12601 s, 48 conversations still running
+[dp] t 12661 s, 48 conversations still running
+[dp] t 12721 s, 48 conversations still running
+[dp] t 12782 s, 48 conversations still running
+[dp] t 12842 s, 48 conversations still running
+[dp] t 12902 s, 48 conversations still running
+[dp] t 12962 s, 48 conversations still running
+[dp] t 13022 s, 48 conversations still running
+[dp] t 13082 s, 48 conversations still running
+[dp] t 13142 s, 48 conversations still running
+[dp] t 13202 s, 48 conversations still running
+[dp] t 13262 s, 48 conversations still running
+[dp] t 13322 s, 48 conversations still running
+[dp] t 13382 s, 48 conversations still running
+[dp] t 13442 s, 48 conversations still running
+[dp] t 13502 s, 48 conversations still running
+[dp] t 13562 s, 48 conversations still running
+[dp] t 13622 s, 48 conversations still running
+[dp] t 13682 s, 48 conversations still running
+[dp] t 13742 s, 48 conversations still running
+[dp] t 13802 s, 48 conversations still running

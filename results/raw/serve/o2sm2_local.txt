@@ -1,0 +1,62 @@
+[dp] === o2sm2: np 1 ctx/slot 512 swap 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_smoke.csv (12:30:25 UTC)
+[dp] node1: {"status":"ok"} avail MiB 13304
+[dp] node2: {"status":"ok"} avail MiB 13315
+[dp] 12 turns in 4 conversations, 2 servers, token pool 7444
+[dp] t 30 s save conv 1 server 1 slot 0: 315 tok 151 MB 70 ms
+[dp] t 48 s save conv 2 server 0 slot 0: 315 tok 151 MB 74 ms
+[dp] t 60 s, 4 conversations still running
+[dp] t 66 s save conv 3 server 1 slot 0: 315 tok 151 MB 67 ms
+[dp] t 66 s restore conv 1 server 1 slot 0: 315 tok 151 MB 34 ms
+[dp] t 67 s rm node2:conv1.bin rc 0 files left 0 bash: line 1: test: C:/Program: binary operator expected
+ls: cannot access 'C:/Program': No such file or directory
+ls: cannot access 'Files/Git/home/orangepi/kvswap': No such file or directory
+[dp] t 75 s save conv 0 server 0 slot 0: 315 tok 151 MB 69 ms
+[dp] t 76 s restore conv 2 server 0 slot 0: 315 tok 151 MB 37 ms
+[dp] t 76 s rm node1:conv2.bin rc 0 files left 0 bash: line 1: test: C:/Program: binary operator expected
+ls: cannot access 'C:/Program': No such file or directory
+ls: cannot access 'Files/Git/home/orangepi/kvswap': No such file or directory
+[dp] t 105 s save conv 1 server 1 slot 0: 363 tok 174 MB 28482 ms
+[dp] t 105 s restore conv 3 server 1 slot 0: 315 tok 151 MB 31 ms
+[dp] t 106 s rm node2:conv3.bin rc 0 files left 0 bash: line 1: test: C:/Program: binary operator expected
+ls: cannot access 'C:/Program': No such file or directory
+ls: cannot access 'Files/Git/home/orangepi/kvswap': No such file or directory
+[dp] t 120 s, 3 conversations still running
+[dp] t 128 s save conv 3 server 1 slot 0: 363 tok 174 MB 13243 ms
+[dp] t 128 s restore conv 1 server 1 slot 0: 363 tok 174 MB 38 ms
+[dp] t 129 s rm node2:conv1.bin rc 0 files left 0 bash: line 1: test: C:/Program: binary operator expected
+ls: cannot access 'C:/Program': No such file or directory
+ls: cannot access 'Files/Git/home/orangepi/kvswap': No such file or directory
+[dp] t 154 s save conv 2 server 0 slot 0: 411 tok 197 MB 19144 ms
+[dp] t 154 s restore conv 0 server 0 slot 0: 315 tok 151 MB 31 ms
+[dp] t 154 s rm node1:conv0.bin rc 0 files left 0 bash: line 1: test: C:/Program: binary operator expected
+ls: cannot access 'C:/Program': No such file or directory
+ls: cannot access 'Files/Git/home/orangepi/kvswap': No such file or directory
+[dp] t 154 s save conv 1 server 1 slot 0: 411 tok 197 MB 15554 ms
+[dp] t 154 s restore conv 3 server 1 slot 0: 363 tok 174 MB 35 ms
+[dp] t 155 s rm node2:conv3.bin rc 0 files left 0 bash: line 1: test: C:/Program: binary operator expected
+ls: cannot access 'C:/Program': No such file or directory
+ls: cannot access 'Files/Git/home/orangepi/kvswap': No such file or directory
+[dp] t 180 s, 0 conversations still running
+[dp] done in 180.0 s, 0 errors
+== node1 o2sm2_srv_1210_0159.log
+# start: 2026-12-10T01:59:54+00:00
+0.00.053.618 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.55.931.407 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-10T02:11:57+00:00
+min avail MiB 13193 tmax 71000 swap_kb max 2728
+== node2 o2sm2_srv_1210_0159.log
+# start: 2026-12-10T01:59:54+00:00
+0.00.076.019 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 1 * 512 = 512
+8.32.917.523 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'true'
+# exit=0 end: 2026-12-10T02:11:57+00:00
+min avail MiB 13203 tmax 72000 swap_kb max 0
+== ../raw/serve/o2sm2_ev.csv: 12 turns arrived, 12 finished, run 178.6 s, generated 192 tok (1.08 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 4  mean 28.42  p50 32.59  p90 39.78  p99 39.78  max 39.78
+  first-token wait s, later, cache kept : n 8  mean 19.21  p50 23.68  p90 33.03  p99 37.24  max 37.24
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 8  mean 19.21  p50 23.68  p90 33.03  p99 37.24  max 37.24
+  turn time s (arrival to last token), later: n 8  mean 26.20  p50 30.63  p90 40.02  p99 44.26  max 44.26
+  token interval s                      : n 180  mean 0.47  p50 0.46  p90 0.47  p99 0.47  max 0.47
+  turns in progress every 600 s: 0:0
+[dp] o2sm2 done rc 0 (12:42:36 UTC)

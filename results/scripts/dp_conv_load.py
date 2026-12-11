@@ -150,6 +150,10 @@ class Board:
 
 boards = [Board(i, a.swap) for i in range(len(servers))] if a.swap > 0 else []
 ssh_hosts = [h for h in a.swap_ssh.split(",") if h]
+# Git Bash rewrites a POSIX path argument into "C:/Program Files/Git/..." before Python sees it; undo that.
+swap_dir = a.swap_dir.replace("\\", "/")
+if ":" in swap_dir and "/home/" in swap_dir:
+    swap_dir = swap_dir[swap_dir.index("/home/"):]
 
 
 def slot_action(server, s, action, fname):
@@ -162,8 +166,15 @@ def slot_action(server, s, action, fname):
 def rm_file(seat, fname):
     if seat < len(ssh_hosts):
         import subprocess
-        subprocess.run(["ssh", "-o", "BatchMode=yes", ssh_hosts[seat], f"rm -f {a.swap_dir}/{fname}"],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        f = f"'{swap_dir}/{fname}'"
+        cmd = f"rm -f {f} && test ! -e {f} && ls '{swap_dir}' | wc -l"
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", ssh_hosts[seat], cmd],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+        msg = f"rm {ssh_hosts[seat]}:{swap_dir}/{fname} rc {r.returncode} files left {r.stdout.strip()} {r.stderr.strip()[:200]}"
+        print(f"[dp] t {now():.0f} s {msg}", flush=True)
+        if r.returncode != 0:
+            with lock:
+                errors.append(msg)
 
 
 def run_conv(c, turns):
@@ -208,7 +219,11 @@ def run_conv(c, turns):
                     B.restored(c)
                     print(f"[dp] t {now():.0f} s restore conv {c} server {seat} slot {slot}: {d.get('n_restored')} tok "
                           f"{d.get('n_read', 0) / 1e6:.0f} MB {d.get('timings', {}).get('restore_ms', 0):.0f} ms", flush=True)
-                    threading.Thread(target=rm_file, args=(seat, f"conv{c}.bin"), daemon=True).start()
+                    try:
+                        rm_file(seat, f"conv{c}.bin")     # synchronous: a restored file must not stay on disk
+                    except Exception as e:
+                        with lock:
+                            errors.append(f"rm conv{c}.bin: {e}")
                 except Exception as e:
                     with lock:
                         errors.append(f"restore conv {c} slot {slot}: {e}")
