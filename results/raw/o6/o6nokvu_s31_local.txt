@@ -1,0 +1,12 @@
+[pp] === o6nokvu: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 32 --ctx-seq 4096 --kv-type q8_0 --no-kvu --prof --no-verify --prefix 4000 --distinct --configs 32x2 (16:29:00 UTC)
+o6nokvu_first_1211_0558.log
+# start: 2026-12-11T05:58:33+00:00
+# exit=0 end: 2026-12-11T08:13:19+00:00
+[ctx] n_ctx 131072, n_batch 8192, n_seq_max 32, kv_unified 0, swa_full 0, kv q8_0, load dio, rss 22420 MiB
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 75.06 s  -> 13.64 t/s total, 0.426 t/s per seq  | busy A 98%  B 98%  | prefix 4000 tok own (32 new seq) 7606.3 s | prefill 125.8 s | seq0 vs ref 0/0
+min avail MiB 8254 tmax 77000
+o6nokvu_last_1211_0558.log
+# start: 2026-12-11T05:58:31+00:00
+# exit=143 end: 2026-12-11T08:13:20+00:00
+min avail MiB 9568 tmax 78000
+[pp] o6nokvu done (18:43:56 UTC)
