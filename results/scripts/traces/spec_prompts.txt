@@ -1,0 +1,8 @@
+Explain how pipeline parallelism splits a large language model across several machines, and what limits its speed.
+Write a Python function that parses a CSV file of (timestamp, value) rows and returns the hourly averages. Include type hints.
+Summarize the main causes and consequences of the French Revolution in about 200 words.
+請用繁體中文說明什麼是 KV cache，以及為什麼長對話會讓記憶體用量增加。
+Translate into English: 「邊緣裝置上的大型語言模型推論，受限於記憶體容量與頻寬，而不是運算能力。」 Then explain the sentence.
+List ten practical tips for writing clear technical reports, with one sentence each.
+Write a short story (about 200 words) about a robot that learns to grow tomatoes on a balcony.
+Compare TCP and UDP for streaming tensors between computers on a local network. Use a table.

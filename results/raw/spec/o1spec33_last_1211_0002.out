@@ -1,0 +1,19 @@
+[load] last layers [33, 60)  259.3 s  rss 8707 MiB
+[ctx] n_ctx 4096, n_batch 4096, n_seq_max 8, kv_unified 1, swa_full 0, kv f16, load dio, rss 10279 MiB
+[last] MTP drafter models/mtp-gemma-4-31B-it-Q8_0.gguf: n_embd_h 5376, n_vocab 262144, n_layer_nextn 4, rss 11160 MiB
+[last] listening on 192.168.137.31:9000 (n_embd 5376, n_vocab 262144)
+[last] client connected
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 114.8 s, drafter 0.0 s
+[last] spec stats: steps 487, drafted 0, accepted 0 (0.000), target 109.4 s, drafter 0.0 s
+[last] spec stats: steps 413, drafted 0, accepted 0 (0.000), target 93.1 s, drafter 0.0 s
+[last] spec stats: steps 507, drafted 0, accepted 0 (0.000), target 113.6 s, drafter 0.0 s
+[last] spec stats: steps 257, drafted 768, accepted 254 (0.331), target 62.9 s, drafter 10.7 s
+[last] spec stats: steps 271, drafted 810, accepted 217 (0.268), target 65.9 s, drafter 11.2 s
+[last] spec stats: steps 198, drafted 591, accepted 217 (0.367), target 48.6 s, drafter 8.2 s
+[last] spec stats: steps 255, drafted 762, accepted 257 (0.337), target 62.1 s, drafter 10.6 s
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 181.1 s, drafter 0.0 s
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 170.9 s, drafter 0.0 s
+[last] spec stats: steps 286, drafted 1572, accepted 473 (0.301), target 112.6 s, drafter 18.0 s
+[last] spec stats: steps 275, drafted 1359, accepted 467 (0.344), target 99.7 s, drafter 16.0 s
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 158.5 s, drafter 0.0 s
+[last] client disconnected

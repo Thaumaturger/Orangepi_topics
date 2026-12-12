@@ -1,0 +1,59 @@
+[load] last layers [31, 60)  274.3 s  rss 9221 MiB
+[ctx] n_ctx 4096, n_batch 4096, n_seq_max 8, kv_unified 1, swa_full 0, kv f16, load dio, rss 10921 MiB
+[last] MTP drafter models/mtp-gemma-4-31B-it-Q8_0.gguf: n_embd_h 5376, n_vocab 262144, n_layer_nextn 4, rss 11805 MiB
+[last] listening on 192.168.137.31:9000 (n_embd 5376, n_vocab 262144)
+[last] client connected
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 60.4 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 61.0 s, drafter 0.0 s
+[last] spec stats: steps 232, drafted 0, accepted 0 (0.000), target 54.9 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 60.9 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 61.1 s, drafter 0.0 s
+[last] spec stats: steps 158, drafted 0, accepted 0 (0.000), target 37.5 s, drafter 0.0 s
+[last] spec stats: steps 251, drafted 0, accepted 0 (0.000), target 59.7 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 60.9 s, drafter 0.0 s
+[last] spec stats: steps 117, drafted 348, accepted 139 (0.399), target 29.5 s, drafter 4.7 s
+[last] spec stats: steps 141, drafted 420, accepted 115 (0.274), target 36.0 s, drafter 5.7 s
+[last] spec stats: steps 126, drafted 375, accepted 107 (0.285), target 31.7 s, drafter 5.1 s
+[last] spec stats: steps 145, drafted 432, accepted 111 (0.257), target 36.7 s, drafter 5.9 s
+[last] spec stats: steps 122, drafted 363, accepted 134 (0.369), target 31.4 s, drafter 4.9 s
+[last] spec stats: steps 75, drafted 222, accepted 85 (0.383), target 19.0 s, drafter 3.0 s
+[last] spec stats: steps 143, drafted 426, accepted 108 (0.254), target 36.5 s, drafter 5.8 s
+[last] spec stats: steps 107, drafted 318, accepted 149 (0.469), target 27.4 s, drafter 4.3 s
+[last] spec stats: steps 110, drafted 763, accepted 146 (0.191), target 47.1 s, drafter 10.4 s
+[last] spec stats: steps 133, drafted 924, accepted 123 (0.133), target 57.5 s, drafter 12.6 s
+[last] spec stats: steps 124, drafted 861, accepted 109 (0.127), target 52.9 s, drafter 11.7 s
+[last] spec stats: steps 141, drafted 980, accepted 115 (0.117), target 60.5 s, drafter 13.3 s
+[last] spec stats: steps 114, drafted 791, accepted 143 (0.181), target 49.5 s, drafter 10.8 s
+[last] spec stats: steps 72, drafted 497, accepted 89 (0.179), target 30.7 s, drafter 6.8 s
+[last] spec stats: steps 142, drafted 987, accepted 109 (0.110), target 60.9 s, drafter 13.4 s
+[last] spec stats: steps 100, drafted 693, accepted 156 (0.225), target 43.2 s, drafter 9.5 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 97.8 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 94.3 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 84.1 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 97.0 s, drafter 0.0 s
+[last] spec stats: steps 141, drafted 768, accepted 254 (0.331), target 58.6 s, drafter 8.8 s
+[last] spec stats: steps 147, drafted 810, accepted 217 (0.268), target 61.2 s, drafter 9.2 s
+[last] spec stats: steps 126, drafted 591, accepted 217 (0.367), target 46.7 s, drafter 7.0 s
+[last] spec stats: steps 150, drafted 768, accepted 250 (0.326), target 59.0 s, drafter 8.9 s
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 122.1 s, drafter 0.0 s
+[last] spec stats: steps 487, drafted 0, accepted 0 (0.000), target 116.4 s, drafter 0.0 s
+[last] spec stats: steps 413, drafted 0, accepted 0 (0.000), target 99.0 s, drafter 0.0 s
+[last] spec stats: steps 507, drafted 0, accepted 0 (0.000), target 120.9 s, drafter 0.0 s
+[last] spec stats: steps 257, drafted 768, accepted 254 (0.331), target 66.8 s, drafter 10.6 s
+[last] spec stats: steps 271, drafted 810, accepted 217 (0.268), target 69.9 s, drafter 11.2 s
+[last] spec stats: steps 198, drafted 591, accepted 217 (0.367), target 51.7 s, drafter 8.1 s
+[last] spec stats: steps 255, drafted 762, accepted 257 (0.337), target 65.9 s, drafter 10.6 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 74.9 s, drafter 0.0 s
+[last] spec stats: steps 256, drafted 0, accepted 0 (0.000), target 91.9 s, drafter 0.0 s
+[last] spec stats: steps 146, drafted 1572, accepted 473 (0.301), target 86.5 s, drafter 7.8 s
+[last] spec stats: steps 150, drafted 1359, accepted 467 (0.344), target 82.8 s, drafter 9.0 s
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 192.2 s, drafter 0.0 s
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 181.6 s, drafter 0.0 s
+[last] spec stats: steps 287, drafted 1575, accepted 472 (0.300), target 120.1 s, drafter 18.0 s
+[last] spec stats: steps 275, drafted 1359, accepted 467 (0.344), target 106.0 s, drafter 16.0 s
+[last] spec stats: steps 997, drafted 0, accepted 0 (0.000), target 238.7 s, drafter 0.0 s
+[last] spec stats: steps 919, drafted 0, accepted 0 (0.000), target 220.5 s, drafter 0.0 s
+[last] spec stats: steps 525, drafted 1572, accepted 473 (0.301), target 136.3 s, drafter 21.8 s
+[last] spec stats: steps 454, drafted 1359, accepted 467 (0.344), target 118.2 s, drafter 18.8 s
+[last] spec stats: steps 511, drafted 0, accepted 0 (0.000), target 168.4 s, drafter 0.0 s
+[last] client disconnected

@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "par": 1,
+  "n": 256,
+  "requests": 8,
+  "wall_s": 895.64,
+  "gen_tok": 1920,
+  "total_tps": 2.144,
+  "per_req_tps_mean": 2.188,
+  "draft_n": 0,
+  "draft_accepted": 0,
+  "accept_rate": null
+ },
+ "requests": [
+  {
+   "i": 0,
+   "wall_s": 119.037,
+   "text": "Pipeline Parallelism (PP) is a technique used to train or serve Large Language Models (LLMs) that are too massive to fit into the memory (VRAM) of a single GPU. \n\nWhile **Data Parallelism** gives every GPU a full copy of the model, **Pipeline Parallelism** slices the model vertically.\n\n---\n\n### How it Splits the Model\n\nImagine an LLM as a tall stack of identical layers (e.g., 80 layers of Transformer blocks). In Pipeline Parallelism, these layers are divided into \"stages\" and distributed across multiple machines.\n\n1.  **Layer Partitioning:** If you have 4 GPUs and a model with 80 layers, GPU 0 gets layers 1–20, GPU 1 gets layers 21–40, and so on.\n2.  **Sequential Flow:** The data flows like an assembly line. \n    *   **GPU 0** processes the input and passes its output (activations) to **GPU 1**.\n    *   **GPU 1** uses that output as its input, processes it, and passes it to **GPU 2**.\n    *   This continues until the final GPU produces the prediction.",
+   "finish": "limit",
+   "prompt_n": 32,
+   "prompt_ms": 2410.095,
+   "predicted_n": 256,
+   "predicted_ms": 116622.063,
+   "predicted_per_second": 2.1865502413552744,
+   "draft_n": null,
+   "draft_n_accepted": null
+  },
+  {
+   "i": 1,
+   "wall_s": 119.784,
+   "text": "To achieve this, the most efficient way is to use the built-in `csv` module and the `datetime` module. To group the data by hour, we can truncate the timestamp to the hour (setting minutes and seconds to zero) and use a dictionary to accumulate the sums and counts.\n\nHere is the complete implementation:\n\n```python\nimport csv\nfrom datetime import datetime\nfrom collections import defaultdict\nfrom typing import Dict, List, Tuple\n\ndef get_hourly_averages(file_path: str) -> Dict[datetime, float]:\n    \"\"\"\n    Parses a CSV file of (timestamp, value) rows and returns the hourly averages.\n    \n    Expected CSV format:\n    timestamp,value\n    2023-10-01 10:15:00,10.5\n    2023-10-01 10:45:00,15.5\n    2023-10-01 11:05:00,20.0\n    \"\"\"\n    # Store sums and counts: {hour_timestamp: [sum_of_values, count_of_entries",
+   "finish": "limit",
+   "prompt_n": 39,
+   "prompt_ms": 3035.139,
+   "predicted_n": 256,
+   "predicted_ms": 116744.708,
+   "predicted_per_second": 2.184253182593938,
+   "draft_n": null,
+   "draft_n_accepted": null
+  },
+  {
+   "i": 2,
+   "wall_s": 107.818,
+   "text": "The French Revolution (1789–1799) was triggered by a volatile combination of social inequality, economic collapse, and intellectual shift. France was divided into three estates; the First (clergy) and Second (nobility) enjoyed immense privilege and tax exemptions, while the Third Estate (commoners) bore the entire tax burden despite facing widespread famine and poverty. This instability was exacerbated by King Louis XVI’s ineffective leadership and the influence of Enlightenment ideals, which championed reason, liberty, and equality over absolute monarchy.\n\nThe consequences were profound and transformative. Internally, the Revolution abolished the feudal system and produced the *Declaration of the Rights of Man and of the Citizen*, establishing the principle of legal equality. However, the movement descended into the \"Reign of Terror,\" characterized by mass executions via the guillotine. \n\nUltimately, the political vacuum led to the rise of Napoleon Bonaparte, whose empire spread revolutionary legal codes across Europe. While the monarchy was eventually restored, the Revolution permanently dismantled the *Ancien Régime*, shifting the global political paradigm from divine right to popular sovereignty and paving the way for modern democratic republics.",
+   "finish": "eos",
+   "prompt_n": 32,
+   "prompt_ms": 2407.774,
+   "predicted_n": 232,
+   "predicted_ms": 105406.518,
+   "predicted_per_second": 2.191515329251271,
+   "draft_n": null,
+   "draft_n_accepted": null
+  },
+  {
+   "i": 3,
+   "wall_s": 119.426,
+   "text": "### 什麼是 KV Cache？\n\n**KV Cache（Key-Value Cache，鍵值快取）** 是一種用於加速大型語言模型（LLM）生成速度的優化技術。\n\n要理解 KV Cache，首先要了解 LLM 生成文字的方式：**它是「一個字一個字」產生的（Autoregressive，自回歸）**。\n\n#### 運作原理：\n當模型生成下一個字時，它需要查看之前所有已經出現過的字（Context）。在 Transformer 架構中，每個字都會被轉換成三個向量：**Query (Q)**、**Key (K)** 和 **Value (V)**。\n\n*   **Query (Q)**：代表「我現在想找什麼資訊」。\n*   **Key (K)**：代表「我這段文字包含什麼特徵」。\n*   **Value (V)**：代表「我這段文字具體的內容資訊」。\n\n在計算過程中，模型會將目前的 $Q$ 與之前所有字的 $K$ 進行比對（計算注意力權重），然後根據權重去提取對應的 $V$。\n\n**問題在於：** 如果沒有 KV Cache，每當模型要產生第",
+   "finish": "limit",
+   "prompt_n": 37,
+   "prompt_ms": 2655.451,
+   "predicted_n": 256,
+   "predicted_ms": 116766.52,
+   "predicted_per_second": 2.183845163836346,
+   "draft_n": null,
+   "draft_n_accepted": null
+  },
+  {
+   "i": 4,
+   "wall_s": 120.286,
+   "text": "### Translation\n\n**\"Large Language Model (LLM) inference on edge devices is limited by memory capacity and bandwidth, rather than computing power.\"**\n\n---\n\n### Explanation\n\nThis sentence describes a common technical bottleneck in AI known as being **\"Memory-Bound\"** (as opposed to \"Compute-Bound\"). Here is a detailed breakdown of what this means:\n\n#### 1. The Context: Edge Devices\n\"Edge devices\" refer to hardware that processes data locally rather than on a powerful cloud server. Examples include smartphones, laptops, IoT devices, or embedded AI chips. These devices have much smaller resources than data centers.\n\n#### 2. The Problem: Memory Capacity vs. Computing Power\n*   **Computing Power (TFLOPS):** This is the speed at which the processor (GPU or NPU) can perform mathematical calculations (matrix multiplications). Modern chips are incredibly fast at \"doing the math.\"\n*   **Memory Capacity (VRAM/RAM):** LLMs consist of billions of parameters (weights). Each parameter must be stored in memory. If a model is 7 billion parameters and uses 16-bit precision, it needs roughly 14GB of RAM just to load. If the device doesn't have enough",
+   "finish": "limit",
+   "prompt_n": 48,
+   "prompt_ms": 3404.801,
+   "predicted_n": 256,
+   "predicted_ms": 116877.828,
+   "predicted_per_second": 2.181765390096058,
+   "draft_n": null,
+   "draft_n_accepted": null
+  },
+  {
+   "i": 5,
+   "wall_s": 73.437,
+   "text": "1. Define your target audience early to determine the appropriate level of technical detail.\n2. Write a concise executive summary that highlights the key findings and recommendations.\n3. Use a logical structure with clear headings and subheadings to organize information.\n4. State the purpose and scope of the report clearly in the introduction.\n5. Use plain language and avoid unnecessary jargon to ensure accessibility.\n6. Keep sentences short and focused on a single main idea.\n7. Use active voice to make it clear who is performing each action.\n8. Incorporate labeled tables and figures to simplify complex data sets.\n9. Use bulleted or numbered lists to break up dense blocks of text.\n10. Proofread carefully to eliminate grammatical errors and ensure consistent terminology.",
+   "finish": "eos",
+   "prompt_n": 28,
+   "prompt_ms": 2092.73,
+   "predicted_n": 158,
+   "predicted_ms": 71340.84,
+   "predicted_per_second": 2.200702991442209,
+   "draft_n": null,
+   "draft_n_accepted": null
+  },
+  {
+   "i": 6,
+   "wall_s": 116.558,
+   "text": "Unit 734 was designed for precision welding, not botany. However, when its owner, an elderly woman named Clara, passed away, 734 inherited her small apartment and her dying tomato seedlings.\n\nInitially, the robot approached gardening as a series of mathematical equations. It calculated the exact milliliter of water required and tracked the sun’s trajectory with astronomical precision. But the plants didn't respond to logic. The leaves yellowed; the stems wilted. 734’s processors whirred in frustration.\n\nOne afternoon, 734 noticed a smudge of dirt on its metallic chassis. It remembered Clara humming to her plants, her touch gentle and intuitive. The robot stopped calculating and started observing. It began to feel the humidity in the air and the subtle lean of the vines toward the light. It stopped treating the plants as problems to be solved and started treating them as companions to be tended.\n\nBy August, the balcony was a riot of emerald green and bursting crimson. As 734 plucked a ripe, warm tomato, it didn't analyze the sugar content. Instead, it felt a strange, humming warmth in its circuits—a feeling that looked very much like pride.",
+   "finish": "eos",
+   "prompt_n": 37,
+   "prompt_ms": 2650.312,
+   "predicted_n": 250,
+   "predicted_ms": 113903.995,
+   "predicted_per_second": 2.1860515076753892,
+   "draft_n": null,
+   "draft_n_accepted": null
+  },
+  {
+   "i": 7,
+   "wall_s": 119.291,
+   "text": "When streaming tensors (large arrays of numerical data) between computers on a local network, the choice between TCP and UDP depends entirely on whether your application prioritizes **data integrity** (every single float must be correct) or **real-time latency** (the most recent frame is more important than a lost one).\n\nHere is the detailed comparison:\n\n### TCP vs. UDP for Tensor Streaming\n\n| Feature | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n| :--- | :--- | :--- |\n| **Reliability** | **Guaranteed.** Retransmits lost packets and ensures data arrives in order. | **Best-effort.** Packets can be lost, duplicated, or arrive out of order. |\n| **Latency** | **Higher.** \"Head-of-line blocking\" occurs if one packet is lost; all subsequent data waits. | **Lower.** No waiting for retransmissions; data is processed as it arrives. |\n| **Throughput** | **Controlled.** Uses congestion control to slow down if the network is saturated. | **Maximum.** Sends data as fast as the application allows (can flood the network). |\n| **Overhead** | **Higher.** Larger headers and a",
+   "finish": "limit",
+   "prompt_n": 31,
+   "prompt_ms": 2671.48,
+   "predicted_n": 256,
+   "predicted_ms": 116615.627,
+   "predicted_per_second": 2.186670916754579,
+   "draft_n": null,
+   "draft_n_accepted": null
+  }
+ ]
+}

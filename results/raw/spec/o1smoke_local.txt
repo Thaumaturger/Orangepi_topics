@@ -1,0 +1,47 @@
+[pp] === o1smoke: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 4 --ctx-seq 512 --spec 1x1d0,1x1d3 --prompts results/traces/spec_prompts.txt (07:56:34 UTC)
+o1smoke_first_1210_2126.log
+# start: 2026-12-10T21:26:08+00:00
+# exit=0 end: 2026-12-10T21:34:49+00:00
+[ctx] n_ctx 2048, n_batch 2048, n_seq_max 4, kv_unified 1, swa_full 0, kv f16, load dio, rss 9953 MiB
+[verify] rows 61  top1 agree 60/61  worst max_abs 1.792e+00  -> FAIL
+[spec] 8 prompts (28..48 tokens), draft 3, gen 32
+[spec  1x1] draft 0  prompts 8  gen 256 tok  gen time 112.27 s -> 2.280 t/s  (with prefill 19.6 s: 1.941 t/s)  steps 248  tok/step/seq 1.00  accepted 0/0 (0.000)  | busy A 49%  B 51%
+[spec  1x1 draft 0 prompt 0] tokens 32 steps 31 acc 0 hash e7d9ebc7b5b55c0e | Pipeline Parallelism (PP) is a technique used to train or serve Large Language Models (LLMs) that are too massive to fit into the memory (V
+[spec  1x1 draft 0 prompt 1] tokens 32 steps 31 acc 0 hash 3c0d1fc82fa473cd | To achieve this, the most efficient way is to use the built-in `csv` module and the `datetime` module. To group the data by hour
+[spec  1x1 draft 0 prompt 2] tokens 32 steps 31 acc 0 hash d3e6a68775ba98ef | The French Revolution (1789–1799) was triggered by a volatile combination of social inequality, economic collapse, and intellectual shift. France
+[spec  1x1 draft 0 prompt 3] tokens 32 steps 31 acc 0 hash 67462c1a20fd5508 | ### 什麼是 KV Cache？\n\n**KV Cache（Key-Value Cache，鍵值快取）** 是一種用於加速大型語言模型（LL
+[spec  1x1 draft 0 prompt 4] tokens 32 steps 31 acc 0 hash 2bf390d0a7b175d9 | ### Translation\n\n**"Large Language Model (LLM) inference on edge devices is limited by memory capacity and bandwidth, rather than computing power."**\n\n---
+[spec  1x1 draft 0 prompt 5] tokens 32 steps 31 acc 0 hash b462dd5d41a41f74 | 1. Define your target audience early to determine the appropriate level of technical detail.\n2. Write a concise executive summary that highlights the key findings and recommendations.
+[spec  1x1 draft 0 prompt 6] tokens 32 steps 31 acc 0 hash bae69c54fe84d60a | Unit 734 was designed for precision welding, not botany. However, when its owner, an elderly woman named Clara, passed away, 73
+[spec  1x1 draft 0 prompt 7] tokens 32 steps 31 acc 0 hash 6988ec291a01bb71 | When streaming tensors (large arrays of numerical data) between computers on a local network, the choice between TCP and UDP depends entirely on whether your application prioritizes **
+[spec  1x1] draft 3  prompts 8  gen 256 tok  gen time 57.73 s -> 4.434 t/s  (with prefill 19.9 s: 3.296 t/s)  steps 113  tok/step/seq 2.19  accepted 144/339 (0.425)  | busy A 45%  B 55%
+[spec  1x1 draft 3 prompt 0] tokens 32 steps 14 acc 20 hash e7d9ebc7b5b55c0e | Pipeline Parallelism (PP) is a technique used to train or serve Large Language Models (LLMs) that are too massive to fit into the memory (V
+[spec  1x1 draft 3 prompt 1] tokens 32 steps 14 acc 17 hash 3c0d1fc82fa473cd | To achieve this, the most efficient way is to use the built-in `csv` module and the `datetime` module. To group the data by hour
+[spec  1x1 draft 3 prompt 2] tokens 32 steps 15 acc 16 hash d3e6a68775ba98ef | The French Revolution (1789–1799) was triggered by a volatile combination of social inequality, economic collapse, and intellectual shift. France
+[spec  1x1 draft 3 prompt 3] tokens 32 steps 17 acc 14 hash 67462c1a20fd5508 | ### 什麼是 KV Cache？\n\n**KV Cache（Key-Value Cache，鍵值快取）** 是一種用於加速大型語言模型（LL
+[spec  1x1 draft 3 prompt 4] tokens 32 steps 12 acc 22 hash 2bf390d0a7b175d9 | ### Translation\n\n**"Large Language Model (LLM) inference on edge devices is limited by memory capacity and bandwidth, rather than computing power."**\n\n---
+[spec  1x1 draft 3 prompt 5] tokens 32 steps 14 acc 17 hash b462dd5d41a41f74 | 1. Define your target audience early to determine the appropriate level of technical detail.\n2. Write a concise executive summary that highlights the key findings and recommendations.
+[spec  1x1 draft 3 prompt 6] tokens 32 steps 16 acc 17 hash bae69c54fe84d60a | Unit 734 was designed for precision welding, not botany. However, when its owner, an elderly woman named Clara, passed away, 73
+[spec  1x1 draft 3 prompt 7] tokens 32 steps 11 acc 21 hash 6988ec291a01bb71 | When streaming tensors (large arrays of numerical data) between computers on a local network, the choice between TCP and UDP depends entirely on whether your application prioritizes **
+min avail MiB 20935 tmax 64000
+o1smoke_last_1210_2126.log
+# start: 2026-12-10T21:26:06+00:00
+# exit=143 end: 2026-12-10T21:34:54+00:00
+[last] MTP drafter models/mtp-gemma-4-31B-it-Q8_0.gguf: n_embd_h 5376, n_vocab 262144, n_layer_nextn 4, rss 10952 MiB
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.1 s, drafter 0.0 s
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.6 s, drafter 0.0 s
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.2 s, drafter 0.0 s
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.4 s, drafter 0.0 s
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.6 s, drafter 0.0 s
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.1 s, drafter 0.0 s
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.4 s, drafter 0.0 s
+[last] spec stats: steps 32, drafted 0, accepted 0 (0.000), target 8.4 s, drafter 0.0 s
+[last] spec stats: steps 15, drafted 42, accepted 20 (0.476), target 4.3 s, drafter 0.6 s
+[last] spec stats: steps 15, drafted 42, accepted 17 (0.405), target 4.8 s, drafter 0.6 s
+[last] spec stats: steps 16, drafted 45, accepted 16 (0.356), target 4.6 s, drafter 0.6 s
+[last] spec stats: steps 18, drafted 51, accepted 14 (0.275), target 5.3 s, drafter 0.7 s
+[last] spec stats: steps 13, drafted 36, accepted 22 (0.611), target 4.4 s, drafter 0.5 s
+[last] spec stats: steps 15, drafted 42, accepted 17 (0.405), target 4.3 s, drafter 0.6 s
+[last] spec stats: steps 17, drafted 48, accepted 17 (0.354), target 5.1 s, drafter 0.7 s
+min avail MiB 19824 tmax 68000
+[pp] o1smoke done (08:05:30 UTC)

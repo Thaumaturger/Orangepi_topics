@@ -10,6 +10,18 @@
 //                              its compute time goes back in pp_rsp.t_mid_ms[stage-id - 1], so the first stage can
 //                              print every stage's busy fraction (stage-id 1..3 in chain order)
 // all roles also take [--kv-type f16|q8_0|q4_0] [--no-kvu] [--mmap]
+// --mtp F   : (last stage) load the Gemma 4 MTP drafter F (gemma4-assistant) next to layers [S, N); it shares the KV of
+//             the last two target layers and reads the target's final hidden state, so it can only live on the last
+//             stage. The last stage then also loads token_embd (the drafter embeds tokens with it; LLAMA_PP_TOK_EMBD)
+// --spec RxM[dN][,..] --prompts F [--draft N] [-n G]: (first stage) speculative decoding through the pipeline (O1);
+//             dN overrides --draft for one config (e.g. 1x1d0,1x1d3,2x2d3).
+//             The prompts of F (one per line, wrapped in the Gemma 4 chat template) run in waves of R sequences,
+//             split into M micro-batches. Every step sends, per sequence, the last token plus the N drafts the last
+//             stage returned before (N + 1 rows at consecutive positions). The last stage takes the argmax of every
+//             row, accepts the drafts up to the first mismatch, removes the rejected rows from its KV, runs the
+//             drafter N times from the last accepted row and returns the accepted tokens and the new drafts; the
+//             first stage removes the rejected rows from its own KV. --draft 0 runs the same loop without drafts
+//             (the baseline). Greedy; a sequence stops at G tokens or at an end-of-generation token.
 // --kv-type : KV cache element type (default f16)
 // --no-kvu  : one KV stream per sequence instead of one unified KV buffer
 // --mmap    : load with mmap instead of direct I/O; tensors that are not repacked (the token embedding table)
@@ -34,6 +46,7 @@
 //                             micro-batch i+1 runs on the first stage while micro-batch i runs on the last stage
 
 #include "llama.h"
+#include "../../src/llama-ext.h" // staging API: llama_set_embeddings_nextn / llama_get_embeddings_nextn_ith (MTP drafter)
 
 #include <arpa/inet.h>
 #include <netdb.h>
@@ -167,6 +180,9 @@ struct opts_t {
     int warm = 0, warm_prefix = 0, groups = 3, inflight = 0;
     bool warm_shared = false;
     double duration = 0.0;
+    // O1: speculative decoding with the Gemma 4 MTP drafter
+    std::string mtp, spec, prompts;
+    int n_draft = 3;
 };
 
 static llama_model * load_stage(const opts_t & o, int a, int b, const char * name) {
@@ -182,7 +198,7 @@ static llama_model * load_stage(const opts_t & o, int a, int b, const char * nam
     return m;
 }
 
-static llama_context * make_ctx(const opts_t & o, llama_model * m, bool embeddings) {
+static llama_context_params ctx_params(const opts_t & o, bool embeddings) {
     llama_context_params cp = llama_context_default_params();
     cp.n_ctx           = (uint32_t) (o.n_seq * o.n_ctx_seq);
     cp.n_batch         = std::min<uint32_t>(cp.n_ctx, 8192);
@@ -202,6 +218,11 @@ static llama_context * make_ctx(const opts_t & o, llama_model * m, bool embeddin
     cp.swa_full        = false;
     cp.type_k          = kv_type_from_name(o.kv_type);
     cp.type_v          = cp.type_k;
+    return cp;
+}
+
+static llama_context * make_ctx(const opts_t & o, llama_model * m, bool embeddings) {
+    const llama_context_params cp = ctx_params(o, embeddings);
     llama_context * c = llama_init_from_model(m, cp);
     if (!c) die("failed to create context");
     printf("[ctx] n_ctx %u, n_batch %u, n_seq_max %u, kv_unified %d, swa_full %d, kv %s, load %s, rss %ld MiB\n",
@@ -219,11 +240,44 @@ static int argmax(const float * v, int n) {
 
 static int run_last(const opts_t & o) {
     if (o.split <= 0 || o.n_layer <= o.split) die("last stage needs -s S and -N n_layer with S < N");
+    // the MTP drafter embeds its input tokens with the target's token_embd, which a later stage does not load otherwise
+    if (!o.mtp.empty()) setenv("LLAMA_PP_TOK_EMBD", "1", 1);
     llama_model * m = load_stage(o, o.split, o.n_layer, "last");
     llama_context * c = make_ctx(o, m, false);
     const int n_embd  = llama_model_n_embd(m);
     const int n_vocab = llama_vocab_n_tokens(llama_model_get_vocab(m));
     const int n_max   = std::min(o.n_seq * o.n_ctx_seq, 8192); // largest batch accepted (= n_batch)
+
+    // O1: MTP drafter context against this stage's context (shares the KV of target layers n_layer-2 / n_layer-1)
+    llama_model     * md = nullptr;
+    llama_context   * cd = nullptr;
+    llama_batch_ext * bd = nullptr;
+    int n_embd_h = 0, n_vocab_d = 0;
+    if (!o.mtp.empty()) {
+        llama_model_params mp = llama_model_default_params();
+        mp.load_mode = o.mmap ? LLAMA_LOAD_MODE_MMAP : LLAMA_LOAD_MODE_DIRECT_IO;
+        md = llama_model_load_from_file(o.mtp.c_str(), mp);
+        if (!md) die("failed to load the MTP drafter");
+        llama_context_params cp = ctx_params(o, false);
+        cp.ctx_type  = LLAMA_CONTEXT_TYPE_MTP;
+        cp.ctx_other = c;
+        cp.n_rs_seq  = 0;
+        cd = llama_init_from_model(md, cp);
+        if (!cd) die("failed to create the MTP context");
+        if (llama_get_ctx_other(cd) != c) die("MTP context does not share the target KV");
+        llama_set_embeddings_nextn(c,  true, /*masked*/ true);
+        llama_set_embeddings_nextn(cd, true, /*masked*/ true);
+        bd        = llama_batch_ext_init(cd);
+        n_embd_h  = llama_model_n_embd_out(md);
+        n_vocab_d = llama_vocab_n_tokens(llama_model_get_vocab(md));
+        if (n_embd_h != llama_model_n_embd_out(m)) die("drafter hidden width differs from the target");
+        printf("[last] MTP drafter %s: n_embd_h %d, n_vocab %d, n_layer_nextn %d, rss %ld MiB\n", o.mtp.c_str(), n_embd_h,
+               n_vocab_d, (int) llama_model_n_layer_nextn(md), rss_mib());
+        fflush(stdout);
+    }
+    std::map<int, std::vector<int32_t>> drafts; // per sequence: the drafts returned last time (verified on the next batch)
+    long st_steps = 0, st_drafted = 0, st_accepted = 0;
+    double st_t_tgt = 0.0, st_t_dft = 0.0;
 
     std::string host, port;
     split_hostport(o.listen, host, port);
@@ -256,6 +310,13 @@ static int run_last(const opts_t & o) {
         while (recv_all(fd, &rq, sizeof(rq))) {
             if (rq.magic != PP_MAGIC) { fprintf(stderr, "bad magic\n"); break; }
             if (rq.type == PP_RESET) {
+                if (st_steps > 0) {
+                    printf("[last] spec stats: steps %ld, drafted %ld, accepted %ld (%.3f), target %.1f s, drafter %.1f s\n", st_steps,
+                           st_drafted, st_accepted, st_drafted ? (double) st_accepted / st_drafted : 0.0, st_t_tgt, st_t_dft);
+                    fflush(stdout);
+                }
+                st_steps = st_drafted = st_accepted = 0; st_t_tgt = st_t_dft = 0.0;
+                drafts.clear();
                 llama_memory_clear(llama_get_memory(c), true);
                 pp_rsp rs = { PP_MAGIC, 0, 0, 0.0f, { 0.0f, 0.0f, 0.0f } };
                 send_all(fd, &rs, sizeof(rs));
@@ -301,6 +362,73 @@ static int run_last(const opts_t & o) {
             }
             if (llama_decode(c, b) != 0) { fprintf(stderr, "decode failed\n"); break; }
 
+            if (rq.want_logits >= 2) {
+                // O1 speculative step: per sequence (in order of appearance) the output rows are the last token and the
+                // drafts sent with it; reply per sequence [n_acc + 1, accepted tokens (N + 1, -1 padded), N new drafts]
+                const int N = rq.want_logits - 2, stride = 2 * N + 2;
+                if (N > 0 && !cd) { fprintf(stderr, "speculative request without --mtp\n"); break; }
+                std::vector<int> seqs;
+                std::map<int, std::vector<int>> orow;
+                for (int i = 0; i < n; ++i) {
+                    if (!rows[i].out) continue;
+                    if (!orow.count(rows[i].seq)) seqs.push_back(rows[i].seq);
+                    orow[rows[i].seq].push_back(i);
+                }
+                const int S = (int) seqs.size();
+                out_t.assign((size_t) S * stride, -1);
+                std::vector<llama_token> tok(S);
+                std::vector<llama_pos>   pos0(S);
+                std::vector<float>       h((size_t) S * std::max(n_embd_h, 1));
+                for (int si = 0; si < S; ++si) {
+                    const int s = seqs[si];
+                    const auto & R = orow[s];
+                    const int k = (int) R.size() - 1; // drafts carried by this batch
+                    const auto & dr = drafts[s];
+                    int32_t * o_ = &out_t[(size_t) si * stride];
+                    int a = 0;
+                    o_[1] = argmax(llama_get_logits_ith(c, R[0]), n_vocab);
+                    while (a < k && a < (int) dr.size() && dr[a] == o_[1 + a]) {
+                        ++a;
+                        o_[1 + a] = argmax(llama_get_logits_ith(c, R[a]), n_vocab);
+                    }
+                    o_[0] = a + 1;
+                    if (a < k && !llama_memory_seq_rm(llama_get_memory(c), s, rows[R[a]].pos + 1, -1)) {
+                        fprintf(stderr, "spec seq_rm failed\n");
+                    }
+                    st_drafted += k; st_accepted += a;
+                    tok[si]  = o_[1 + a];
+                    pos0[si] = rows[R[a]].pos + 1;
+                    if (N > 0) memcpy(&h[(size_t) si * n_embd_h], llama_get_embeddings_nextn_ith(c, R[a]), sizeof(float) * n_embd_h);
+                }
+                const double t1 = now_s();
+                st_t_tgt += t1 - t0;
+                // N drafter passes; every draft of a sequence sits at the same position pos0 (the drafter only reads the KV)
+                for (int step = 0; step < N; ++step) {
+                    llama_batch_ext_clear(bd);
+                    for (int si = 0; si < S; ++si) {
+                        const int idx = llama_batch_ext_add_token(bd, seqs[si], tok[si]);
+                        if (idx != si) die("drafter batch add failed");
+                        llama_batch_ext_set_pos(bd, idx, &pos0[si]);
+                        llama_batch_ext_set_output_logits(bd, idx, true);
+                        llama_batch_ext_set_embd_state(bd, idx, { &h[(size_t) si * n_embd_h], 1, (size_t) n_embd_h });
+                    }
+                    if (llama_process(cd, LLAMA_PROCESS_TYPE_DECODE, bd) != 0) die("drafter decode failed");
+                    for (int si = 0; si < S; ++si) {
+                        tok[si] = argmax(llama_get_logits_ith(cd, si), n_vocab_d);
+                        out_t[(size_t) si * stride + N + 2 + step] = tok[si];
+                        memcpy(&h[(size_t) si * n_embd_h], llama_get_embeddings_nextn_ith(cd, si), sizeof(float) * n_embd_h);
+                    }
+                }
+                for (int si = 0; si < S; ++si) {
+                    drafts[seqs[si]].assign(out_t.begin() + (size_t) si * stride + N + 2, out_t.begin() + (size_t) (si + 1) * stride);
+                }
+                st_t_dft += now_s() - t1;
+                st_steps++;
+                pp_rsp rs = { PP_MAGIC, (int32_t) out_t.size(), 0, (float) ((now_s() - t0) * 1000.0), { 0.0f, 0.0f, 0.0f } };
+                if (!send_all(fd, &rs, sizeof(rs)) || !send_all(fd, out_t.data(), out_t.size() * sizeof(int32_t))) break;
+                continue;
+            }
+
             pp_rsp rs = { PP_MAGIC, n_out, rq.want_logits ? n_vocab : 0, 0.0f, { 0.0f, 0.0f, 0.0f } };
             if (rq.want_logits) {
                 out_f.resize((size_t) n_out * n_vocab);
@@ -325,6 +453,9 @@ static int run_last(const opts_t & o) {
     }
     close(ls);
     llama_batch_free(b);
+    if (bd) llama_batch_ext_free(bd);
+    if (cd) llama_free(cd);
+    if (md) llama_model_free(md);
     llama_free(c);
     llama_model_free(m);
     return 0;
@@ -390,7 +521,8 @@ struct first_t {
     explicit first_t(const opts_t & o) : o(o) {}
 
     // stage A on a batch of tokens, then ship the hidden state (does not wait for the reply)
-    void send_batch(const std::vector<llama_token> & tk, const std::vector<pp_row> & meta, bool want_logits) {
+    // want: 0 argmax tokens, 1 logits rows, 2 + N speculative step with N drafts per sequence (O1)
+    void send_batch(const std::vector<llama_token> & tk, const std::vector<pp_row> & meta, int want) {
         const int n = (int) tk.size();
         const double t0 = now_s();
         b.n_tokens = n;
@@ -401,7 +533,7 @@ struct first_t {
         hidden.resize((size_t) n * n_embd);
         for (int i = 0; i < n; ++i) memcpy(&hidden[(size_t) i * n_embd], llama_get_embeddings_ith(c, i), sizeof(float) * n_embd);
         busy_a += now_s() - t0;
-        pp_req rq = { PP_MAGIC, PP_BATCH, n, n_embd, want_logits ? 1 : 0 };
+        pp_req rq = { PP_MAGIC, PP_BATCH, n, n_embd, want };
         if (!send_all(fd, &rq, sizeof(rq)) || !send_all(fd, hidden.data(), sizeof(float) * hidden.size()) ||
             !send_all(fd, meta.data(), sizeof(pp_row) * meta.size())) die("send failed");
     }
@@ -1290,6 +1422,140 @@ static int run_mid(const opts_t & o) {
     return 0;
 }
 
+
+// ------------------------------------------------------------------ O1: speculative decoding through the pipeline
+
+static uint64_t fnv1a(const std::vector<llama_token> & v) {
+    uint64_t h = 1469598103934665603ULL;
+    for (llama_token t : v) { h ^= (uint32_t) t; h *= 1099511628211ULL; }
+    return h;
+}
+
+// prompts of --prompts, one per line, in the Gemma 4 chat template (one user turn, thinking off)
+static std::vector<std::vector<llama_token>> load_prompts(const llama_vocab * vocab, const std::string & path) {
+    std::ifstream f(path);
+    if (!f) die("cannot read --prompts");
+    std::vector<std::vector<llama_token>> res;
+    std::string line;
+    while (std::getline(f, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line.empty()) continue;
+        const std::string text = "<|turn>user\n" + line + "<turn|>\n<|turn>model\n<|channel>thought\n<channel|>";
+        std::vector<llama_token> tk(text.size() + 16);
+        const int n = llama_tokenize(vocab, text.c_str(), (int32_t) text.size(), tk.data(), (int32_t) tk.size(), true, true);
+        if (n <= 0) die("tokenize failed");
+        tk.resize(n);
+        res.push_back(tk);
+    }
+    if (res.empty()) die("--prompts is empty");
+    return res;
+}
+
+static std::string detok(const llama_vocab * vocab, const std::vector<llama_token> & v) {
+    std::string s;
+    char buf[256];
+    for (llama_token t : v) {
+        const int n = llama_token_to_piece(vocab, t, buf, sizeof(buf), 0, true);
+        if (n > 0) s.append(buf, n);
+    }
+    std::string e;
+    for (char ch : s) { if (ch == '\n') e += "\\n"; else e += ch; }
+    return e;
+}
+
+// every prompt once, in waves of R sequences split into M micro-batches (kept in flight like --configs);
+// N = --draft drafts per step (0: plain decoding through the same loop)
+static void spec_pass(first_t & F, const llama_vocab * vocab, const std::vector<std::vector<llama_token>> & prompts, int R, int M, int N) {
+    const opts_t & o = F.o;
+    const int G = o.n_gen, stride = 2 * N + 2;
+    if (R % M != 0 || R > o.n_seq) { printf("[spec %dx%d] skipped (R must be a multiple of M and <= n_seq)\n", R, M); return; }
+    const int K = R / M;
+    struct sq_t { int prompt = 0; llama_pos pos = 0; llama_token last = 0; std::vector<llama_token> dr, out; bool done = false; int steps = 0, acc = 0; };
+    long n_gen = 0, n_steps = 0, n_drafted = 0, n_acc = 0;
+    double t_gen = 0.0, t_prefill = 0.0, busy_a = 0.0, busy_b = 0.0;
+    std::vector<sq_t> all;
+    const int P = (int) prompts.size();
+
+    // apply the reply of sequence i: accepted tokens, rejected rows out of the first stage's KV, new drafts
+    auto apply = [&](sq_t & q, int seq, const int32_t * r, bool count) {
+        const int n_take = r[0];
+        const int a = n_take - 1; // accepted drafts
+        if (count) { q.steps++; q.acc += a; n_steps++; n_drafted += (int) q.dr.size(); n_acc += a; }
+        // the batch put last, dr[0..] at pos..pos+k; keep last + the accepted drafts
+        if (a < (int) q.dr.size() && !llama_memory_seq_rm(llama_get_memory(F.c), seq, q.pos + a + 1, -1)) die("spec seq_rm (first) failed");
+        q.pos += a + 1;
+        q.last = r[a + 1];
+        for (int j = 0; j < n_take && !q.done; ++j) {
+            q.out.push_back(r[1 + j]);
+            if ((int) q.out.size() >= G || llama_vocab_is_eog(vocab, r[1 + j])) q.done = true;
+        }
+        q.dr.assign(r + N + 2, r + stride);
+    };
+
+    for (int w0 = 0; w0 < P; w0 += R) {
+        const int nw = std::min(R, P - w0);
+        F.reset();
+        std::vector<sq_t> sq(nw);
+        // prefill every prompt of the wave in one batch; only the last row of a prompt is output (no drafts to verify)
+        std::vector<llama_token> tk;
+        std::vector<pp_row> meta;
+        for (int i = 0; i < nw; ++i) {
+            sq[i].prompt = w0 + i;
+            const auto & pr = prompts[w0 + i];
+            if ((int) pr.size() + G + N + 1 > o.n_ctx_seq) die("prompt + gen + drafts longer than --ctx-seq");
+            for (int j = 0; j < (int) pr.size(); ++j) { tk.push_back(pr[j]); meta.push_back({ j, i, j + 1 == (int) pr.size() ? 1 : 0 }); }
+            sq[i].pos = (llama_pos) pr.size() - 1; // the reply's apply() advances past the last prompt row
+        }
+        const double tp0 = now_s();
+        F.send_batch(tk, meta, 2 + N);
+        if (F.recv_reply(false) != nw * stride) die("bad spec prefill reply");
+        for (int i = 0; i < nw; ++i) apply(sq[i], i, &F.toks[(size_t) i * stride], false);
+        t_prefill += now_s() - tp0;
+
+        // generation: micro-batch mb holds sequences [mb*K, mb*K+K) of the wave; one batch per micro-batch in flight
+        F.clear_busy();
+        const double t0 = now_s();
+        std::deque<std::pair<int, std::vector<int>>> inflight; // micro-batch, its sequences in row order
+        auto send_mb = [&](int mb) {
+            std::vector<int> ss;
+            std::vector<llama_token> btk;
+            std::vector<pp_row> bm;
+            for (int k = 0; k < K; ++k) {
+                const int i = mb * K + k;
+                if (i >= nw || sq[i].done) continue;
+                ss.push_back(i);
+                btk.push_back(sq[i].last); bm.push_back({ sq[i].pos, i, 1 });
+                for (int j = 0; j < (int) sq[i].dr.size(); ++j) { btk.push_back(sq[i].dr[j]); bm.push_back({ sq[i].pos + 1 + j, i, 1 }); }
+            }
+            if (ss.empty()) return;
+            F.send_batch(btk, bm, 2 + N);
+            inflight.emplace_back(mb, ss);
+        };
+        for (int mb = 0; mb < M; ++mb) send_mb(mb);
+        while (!inflight.empty()) {
+            auto [mb, ss] = inflight.front();
+            inflight.pop_front();
+            if (F.recv_reply(false) != (int) ss.size() * stride) die("bad spec reply");
+            for (size_t j = 0; j < ss.size(); ++j) apply(sq[ss[j]], ss[j], &F.toks[j * stride], true);
+            send_mb(mb);
+        }
+        t_gen += now_s() - t0;
+        busy_a += F.busy_a; busy_b += F.busy_b;
+        for (auto & q : sq) { n_gen += (long) q.out.size(); all.push_back(q); }
+    }
+    const double wall = t_prefill + t_gen;
+    printf("[spec %2dx%d] draft %d  prompts %d  gen %ld tok  gen time %.2f s -> %.3f t/s  (with prefill %.1f s: %.3f t/s)  "
+           "steps %ld  tok/step/seq %.2f  accepted %ld/%ld (%.3f)  | busy A %.0f%%  B %.0f%%\n",
+           R, M, N, P, n_gen, t_gen, n_gen / t_gen, t_prefill, n_gen / wall, n_steps,
+           n_steps ? (double) (n_gen - P) / n_steps : 0.0, n_acc, n_drafted, n_drafted ? (double) n_acc / n_drafted : 0.0,
+           100.0 * busy_a / t_gen, 100.0 * busy_b / t_gen);
+    for (const auto & q : all) {
+        printf("[spec %2dx%d draft %d prompt %d] tokens %zu steps %d acc %d hash %016llx | %s\n", R, M, N, q.prompt, q.out.size(),
+               q.steps, q.acc, (unsigned long long) fnv1a(q.out), detok(vocab, q.out).c_str());
+    }
+    fflush(stdout);
+}
+
 static int run_first(const opts_t & o) {
     const ref_t r = load_ref(o.ref);
     const int S = o.split > 0 ? o.split : r.n_layer / 2;
@@ -1310,7 +1576,23 @@ static int run_first(const opts_t & o) {
     if (o.verify) verify_pass(F, r);
 
     if (o.serve) serve_main(F, r);
-    std::stringstream ss(o.serve ? std::string() : o.configs);
+    if (!o.spec.empty()) {
+        const llama_vocab * vocab = llama_model_get_vocab(m);
+        const auto prompts = load_prompts(vocab, o.prompts);
+        printf("[spec] %zu prompts (%zu..%zu tokens), draft %d, gen %d\n", prompts.size(),
+               std::min_element(prompts.begin(), prompts.end(), [](auto & a, auto & b) { return a.size() < b.size(); })->size(),
+               std::max_element(prompts.begin(), prompts.end(), [](auto & a, auto & b) { return a.size() < b.size(); })->size(),
+               o.n_draft, o.n_gen);
+        std::stringstream sp(o.spec);
+        std::string it;
+        while (std::getline(sp, it, ',')) {
+            int R = 0, M = 0, N = o.n_draft;
+            const int nf = sscanf(it.c_str(), "%dx%dd%d", &R, &M, &N);
+            if (nf < 2 || R <= 0 || M <= 0 || N < 0) { printf("bad spec config '%s'\n", it.c_str()); continue; }
+            spec_pass(F, vocab, prompts, R, M, N);
+        }
+    }
+    std::stringstream ss(o.serve || !o.spec.empty() ? std::string() : o.configs);
     std::string item;
     while (std::getline(ss, item, ',')) {
         int R = 0, M = 0;
@@ -1362,6 +1644,10 @@ int main(int argc, char ** argv) {
         else if (a == "--groups")    o.groups    = std::atoi(next().c_str());
         else if (a == "--inflight")  o.inflight  = std::atoi(next().c_str());
         else if (a == "--duration")  o.duration  = std::atof(next().c_str());
+        else if (a == "--mtp")       o.mtp       = next();
+        else if (a == "--spec")      o.spec      = next();
+        else if (a == "--prompts")   o.prompts   = next();
+        else if (a == "--draft")     o.n_draft   = std::atoi(next().c_str());
         else { fprintf(stderr, "unknown argument: %s\n", a.c_str()); return 1; }
     }
     if (o.model.empty()) die("-m model.gguf is required");

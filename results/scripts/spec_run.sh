@@ -6,6 +6,7 @@
 NS=${1:-"0 2 3 4"}
 NPRED=${2:-256}
 PARS=${PARS:-"1 4"}
+RAWF=""; [ -n "$RAW" ] && RAWF="--raw"   # RAW=1: same template text as llama-pp-stage --prompts
 M=models/gemma-4-31B-it-Q4_0-embq4.gguf
 D=models/mtp-gemma-4-31B-it-Q8_0.gguf
 cd ~/llama.cpp || exit 1
@@ -23,7 +24,7 @@ for N in $NS; do
     done
     echo "ready $(date -u +%T): $(curl -s -m 5 http://127.0.0.1:8080/health) avail MiB $(free -m | awk 'NR==2{print $7}')"
     for P in $PARS; do
-        taskset -c 2-5 python3 ~/spec_bench.py --par $P --n $NPRED --out results/spec_n${N}_p${P}_$(date +%m%d_%H%M).json
+        taskset -c 2-5 python3 ~/spec_bench.py --par $P --n $NPRED $RAWF --out results/spec${RAW:+raw}_n${N}_p${P}_$(date +%m%d_%H%M).json
     done
     pkill -x llama-server; wait $RB
     echo "server log: $(ls -t results/spec_n${N}_srv_*.log | head -1)"
