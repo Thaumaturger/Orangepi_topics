@@ -1,0 +1,13 @@
+[pp] === o6short: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 256 --prof --no-verify --configs 32x2,64x2 (13:59:55 UTC)
+o6short_first_1211_0329.log
+# start: 2026-12-11T03:29:29+00:00
+# exit=0 end: 2026-12-11T03:38:56+00:00
+[ctx] n_ctx 16384, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv f16, load dio, rss 16402 MiB
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 36.80 s  -> 27.82 t/s total, 0.869 t/s per seq  | busy A 94%  B 98%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 57.6 s | seq0 vs ref 32/32
+[config 64x2] R 64  M 2  per-mb 32  gen 32 tok/seq  time 73.42 s  -> 27.89 t/s total, 0.436 t/s per seq  | busy A 94%  B 98%  | prefix 0 tok shared (0 new seq) 0.0 s | prefill 119.7 s | seq0 vs ref 32/32
+min avail MiB 14291 tmax 75000
+o6short_last_1211_0329.log
+# start: 2026-12-11T03:29:26+00:00
+# exit=143 end: 2026-12-11T03:39:16+00:00
+min avail MiB 15248 tmax 76000
+[pp] o6short done (14:09:52 UTC)

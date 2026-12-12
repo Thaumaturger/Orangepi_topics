@@ -10,6 +10,8 @@
 //                              its compute time goes back in pp_rsp.t_mid_ms[stage-id - 1], so the first stage can
 //                              print every stage's busy fraction (stage-id 1..3 in chain order)
 // all roles also take [--kv-type f16|q8_0|q4_0] [--no-kvu] [--mmap]
+// --prof    : (any role) per-layer compute time of this stage, printed as "[prof <role> gen|prefill seg K] ..." lines
+//             at every KV reset (O6, 6.34; see prof_cb)
 // --mtp F   : (last stage) load the Gemma 4 MTP drafter F (gemma4-assistant) next to layers [S, N); it shares the KV of
 //             the last two target layers and reads the target's final hidden state, so it can only live on the last
 //             stage. The last stage then also loads token_embd (the drafter embeds tokens with it; LLAMA_PP_TOK_EMBD)
@@ -183,7 +185,87 @@ struct opts_t {
     // O1: speculative decoding with the Gemma 4 MTP drafter
     std::string mtp, spec, prompts;
     int n_draft = 3;
+    // O6: per-layer timing of this stage's graph (see prof_cb)
+    bool prof = false;
 };
+
+// ------------------------------------------------------------------ O6: per-layer timing (--prof)
+// The ggml scheduler asks the eval callback about every graph node. Answering true for the layer outputs
+// (l_out-<il>), the stage's first attn_norm and the stage output (pp_hidden / result_output) splits the graph
+// there and reports each node when it has been computed; the time between two reports is the time of one layer.
+// Totals are kept separately for generation batches (one row per sequence) and prefill batches (a sequence with
+// several rows; O1 speculative steps count here too) and printed at every KV reset ("seg" counts resets, so the
+// lines of the stages line up). pre = decode start -> first attn_norm (graph setup, inputs, embedding lookup),
+// tail = last layer -> stage output (output norm + LM head on the last stage), post = stage output -> decode return.
+struct prof_t {
+    bool on = false;
+    int ph = 0, seg = 0;
+    std::string first_name;
+    double t_last = 0.0;
+    std::vector<double> lt[2];
+    double pre[2] = { 0.0, 0.0 }, tail[2] = { 0.0, 0.0 }, post[2] = { 0.0, 0.0 }, wall[2] = { 0.0, 0.0 };
+    long n_dec[2] = { 0, 0 }, n_tok[2] = { 0, 0 };
+};
+static prof_t g_prof;
+
+static bool prof_cb(struct ggml_tensor * t, bool ask, void * /*user_data*/) {
+    const char * nm = t->name;
+    const bool is_layer = strncmp(nm, "l_out-", 6) == 0;
+    if (ask) return is_layer || g_prof.first_name == nm || strcmp(nm, "pp_hidden") == 0 || strcmp(nm, "result_output") == 0;
+    const double now = now_s();
+    const double dt  = now - g_prof.t_last;
+    g_prof.t_last = now;
+    const int ph = g_prof.ph;
+    if (is_layer) {
+        const int il = std::atoi(nm + 6);
+        if (il >= 0) {
+            if ((int) g_prof.lt[ph].size() <= il) g_prof.lt[ph].resize(il + 1, 0.0);
+            g_prof.lt[ph][il] += dt;
+        }
+    } else if (g_prof.first_name == nm) {
+        g_prof.pre[ph] += dt;
+    } else {
+        g_prof.tail[ph] += dt;
+    }
+    return true;
+}
+
+static int prof_decode(llama_context * c, const llama_batch & b) {
+    if (!g_prof.on) return llama_decode(c, b);
+    int ph = 0;
+    std::map<int, int> rows_per_seq;
+    for (int i = 0; i < b.n_tokens && !ph; ++i) if (++rows_per_seq[b.seq_id[i][0]] > 1) ph = 1;
+    g_prof.ph = ph;
+    const double t0 = now_s();
+    g_prof.t_last = t0;
+    const int r = llama_decode(c, b);
+    const double t1 = now_s();
+    g_prof.post[ph] += t1 - g_prof.t_last;
+    g_prof.wall[ph] += t1 - t0;
+    g_prof.n_dec[ph]++;
+    g_prof.n_tok[ph] += b.n_tokens;
+    return r;
+}
+
+static void prof_dump(const char * role) {
+    if (!g_prof.on) return;
+    for (int ph = 0; ph < 2; ++ph) {
+        if (g_prof.n_dec[ph] > 0) {
+            printf("[prof %s %s seg %d] n_dec %ld n_tok %ld wall %.4f pre %.4f tail %.4f post %.4f layers", role,
+                   ph ? "prefill" : "gen", g_prof.seg, g_prof.n_dec[ph], g_prof.n_tok[ph], g_prof.wall[ph], g_prof.pre[ph],
+                   g_prof.tail[ph], g_prof.post[ph]);
+            for (size_t il = 0; il < g_prof.lt[ph].size(); ++il) {
+                if (g_prof.lt[ph][il] > 0.0) printf(" %zu:%.4f", il, g_prof.lt[ph][il]);
+            }
+            printf("\n");
+        }
+        g_prof.lt[ph].clear();
+        g_prof.pre[ph] = g_prof.tail[ph] = g_prof.post[ph] = g_prof.wall[ph] = 0.0;
+        g_prof.n_dec[ph] = g_prof.n_tok[ph] = 0;
+    }
+    g_prof.seg++;
+    fflush(stdout);
+}
 
 static llama_model * load_stage(const opts_t & o, int a, int b, const char * name) {
     llama_model_params mp = llama_model_default_params();
@@ -221,8 +303,14 @@ static llama_context_params ctx_params(const opts_t & o, bool embeddings) {
     return cp;
 }
 
-static llama_context * make_ctx(const opts_t & o, llama_model * m, bool embeddings) {
-    const llama_context_params cp = ctx_params(o, embeddings);
+static llama_context * make_ctx(const opts_t & o, llama_model * m, bool embeddings, int il_first) {
+    llama_context_params cp = ctx_params(o, embeddings);
+    if (o.prof) {
+        g_prof.on         = true;
+        g_prof.first_name = "attn_norm-" + std::to_string(il_first);
+        cp.cb_eval        = prof_cb;
+        cp.cb_eval_user_data = nullptr;
+    }
     llama_context * c = llama_init_from_model(m, cp);
     if (!c) die("failed to create context");
     printf("[ctx] n_ctx %u, n_batch %u, n_seq_max %u, kv_unified %d, swa_full %d, kv %s, load %s, rss %ld MiB\n",
@@ -243,7 +331,7 @@ static int run_last(const opts_t & o) {
     // the MTP drafter embeds its input tokens with the target's token_embd, which a later stage does not load otherwise
     if (!o.mtp.empty()) setenv("LLAMA_PP_TOK_EMBD", "1", 1);
     llama_model * m = load_stage(o, o.split, o.n_layer, "last");
-    llama_context * c = make_ctx(o, m, false);
+    llama_context * c = make_ctx(o, m, false, o.split);
     const int n_embd  = llama_model_n_embd(m);
     const int n_vocab = llama_vocab_n_tokens(llama_model_get_vocab(m));
     const int n_max   = std::min(o.n_seq * o.n_ctx_seq, 8192); // largest batch accepted (= n_batch)
@@ -310,6 +398,7 @@ static int run_last(const opts_t & o) {
         while (recv_all(fd, &rq, sizeof(rq))) {
             if (rq.magic != PP_MAGIC) { fprintf(stderr, "bad magic\n"); break; }
             if (rq.type == PP_RESET) {
+                prof_dump("last");
                 if (st_steps > 0) {
                     printf("[last] spec stats: steps %ld, drafted %ld, accepted %ld (%.3f), target %.1f s, drafter %.1f s\n", st_steps,
                            st_drafted, st_accepted, st_drafted ? (double) st_accepted / st_drafted : 0.0, st_t_tgt, st_t_dft);
@@ -360,7 +449,7 @@ static int run_last(const opts_t & o) {
                 b.pos[i] = rows[i].pos; b.n_seq_id[i] = 1; b.seq_id[i][0] = rows[i].seq; b.logits[i] = rows[i].out ? 1 : 0;
                 n_out += rows[i].out ? 1 : 0;
             }
-            if (llama_decode(c, b) != 0) { fprintf(stderr, "decode failed\n"); break; }
+            if (prof_decode(c, b) != 0) { fprintf(stderr, "decode failed\n"); break; }
 
             if (rq.want_logits >= 2) {
                 // O1 speculative step: per sequence (in order of appearance) the output rows are the last token and the
@@ -448,6 +537,7 @@ static int run_last(const opts_t & o) {
             if (!ok) break;
         }
         close(fd);
+        prof_dump("last");
         printf("[last] client disconnected\n");
         fflush(stdout);
     }
@@ -529,7 +619,7 @@ struct first_t {
         for (int i = 0; i < n; ++i) {
             b.token[i] = tk[i]; b.pos[i] = meta[i].pos; b.n_seq_id[i] = 1; b.seq_id[i][0] = meta[i].seq; b.logits[i] = 1;
         }
-        if (llama_decode(c, b) != 0) die("decode (first) failed");
+        if (prof_decode(c, b) != 0) die("decode (first) failed");
         hidden.resize((size_t) n * n_embd);
         for (int i = 0; i < n; ++i) memcpy(&hidden[(size_t) i * n_embd], llama_get_embeddings_ith(c, i), sizeof(float) * n_embd);
         busy_a += now_s() - t0;
@@ -552,6 +642,7 @@ struct first_t {
     }
 
     void reset() {
+        prof_dump("first");
         llama_memory_clear(llama_get_memory(c), true);
         pp_req rq = { PP_MAGIC, PP_RESET, 0, n_embd, 0 };
         pp_rsp rs;
@@ -1311,7 +1402,7 @@ static int run_mid(const opts_t & o) {
     if (o.next.empty()) die("mid stage needs --next");
     if (o.stage_id < 1 || o.stage_id > 3) die("--stage-id must be 1..3");
     llama_model * m = load_stage(o, o.split, o.end, "mid");
-    llama_context * c = make_ctx(o, m, true);
+    llama_context * c = make_ctx(o, m, true, o.split);
     const int n_embd = llama_model_n_embd(m);
     const int n_max  = std::min(o.n_seq * o.n_ctx_seq, 8192);
 
@@ -1370,7 +1461,7 @@ static int run_mid(const opts_t & o) {
             if (rq.magic != PP_MAGIC) { fprintf(stderr, "bad magic\n"); break; }
             if (rq.type == PP_RESET || rq.type == PP_SEQCP || rq.type == PP_SEQRM || rq.type == PP_SEQFREE) {
                 llama_memory_t mem = llama_get_memory(c);
-                if (rq.type == PP_RESET) llama_memory_clear(mem, true);
+                if (rq.type == PP_RESET) { prof_dump("mid"); llama_memory_clear(mem, true); }
                 if (rq.type == PP_SEQCP) for (int sq = 1; sq < rq.n_tokens; ++sq) llama_memory_seq_cp(mem, 0, sq, -1, -1);
                 if (rq.type == PP_SEQRM && !llama_memory_seq_rm(mem, -1, rq.n_tokens, -1)) die("seq_rm (mid) failed");
                 if (rq.type == PP_SEQFREE) llama_memory_seq_rm(mem, rq.n_tokens, -1, -1);
@@ -1399,7 +1490,7 @@ static int run_mid(const opts_t & o) {
             for (int i = 0; i < n; ++i) {
                 b.pos[i] = rows[i].pos; b.n_seq_id[i] = 1; b.seq_id[i][0] = rows[i].seq; b.logits[i] = 1;
             }
-            if (llama_decode(c, b) != 0) { fprintf(stderr, "decode failed\n"); break; }
+            if (prof_decode(c, b) != 0) { fprintf(stderr, "decode failed\n"); break; }
             hidden.resize((size_t) n * n_embd);
             for (int i = 0; i < n; ++i) memcpy(&hidden[(size_t) i * n_embd], llama_get_embeddings_ith(c, i), sizeof(float) * n_embd);
             const double dt = now_s() - t0;
@@ -1561,7 +1652,7 @@ static int run_first(const opts_t & o) {
     const int S = o.split > 0 ? o.split : r.n_layer / 2;
     llama_model * m = load_stage(o, 0, S, "first");
     first_t F(o);
-    F.c      = make_ctx(o, m, true);
+    F.c      = make_ctx(o, m, true, 0);
     F.n_embd = llama_model_n_embd(m);
     F.nv     = r.n_vocab;
     if (F.n_embd != r.n_embd) die("n_embd mismatch with ref");
@@ -1600,6 +1691,7 @@ static int run_first(const opts_t & o) {
         config_pass(F, r, R, M);
     }
 
+    prof_dump("first");
     pp_req q = { PP_MAGIC, PP_QUIT, 0, F.n_embd, 0 };
     send_all(F.fd, &q, sizeof(q));
     close(F.fd);
@@ -1629,6 +1721,7 @@ int main(int argc, char ** argv) {
         else if (a == "--ref")       o.ref       = next();
         else if (a == "--configs")   o.configs   = next();
         else if (a == "--no-verify") o.verify    = false;
+        else if (a == "--prof")      o.prof      = true;
         else if (a == "--prefix")    o.prefix    = std::atoi(next().c_str());
         else if (a == "--distinct")  o.distinct  = true;
         else if (a == "--kv-type")   o.kv_type   = next();
