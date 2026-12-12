@@ -1,0 +1,43 @@
+=== N=0 01:23:01 OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-server -m models/gemma-4-31B-it-Q4_0-embq4.gguf  -np 4 -c 16384 -fa on -lm dio -t 8 -tb 8 --cache-ram 0 --host 127.0.0.1 --port 8080 --no-webui
+ready 01:31:42: {"status":"ok"} avail MiB 7447
+{"par": 2, "n": 256, "requests": 8, "wall_s": 770.2, "gen_tok": 1921, "total_tps": 2.494, "per_req_tps_mean": 1.313, "draft_n": 0, "draft_accepted": 0, "accept_rate": null}
+  req 0: prompt 32 gen 256 tok 1.37 t/s draft None acc None finish limit
+  req 1: prompt 39 gen 256 tok 1.38 t/s draft None acc None finish limit
+  req 2: prompt 32 gen 232 tok 1.37 t/s draft None acc None finish eos
+  req 3: prompt 37 gen 256 tok 1.35 t/s draft None acc None finish limit
+  req 4: prompt 48 gen 256 tok 1.10 t/s draft None acc None finish limit
+  req 5: prompt 28 gen 158 tok 1.10 t/s draft None acc None finish eos
+  req 6: prompt 37 gen 251 tok 1.27 t/s draft None acc None finish eos
+  req 7: prompt 31 gen 256 tok 1.55 t/s draft None acc None finish limit
+{"par": 4, "n": 256, "requests": 8, "wall_s": 320.79, "gen_tok": 1921, "total_tps": 5.988, "per_req_tps_mean": 1.795, "draft_n": 0, "draft_accepted": 0, "accept_rate": null}
+  req 0: prompt 32 gen 256 tok 1.92 t/s draft None acc None finish limit
+  req 1: prompt 39 gen 256 tok 1.93 t/s draft None acc None finish limit
+  req 2: prompt 32 gen 232 tok 2.04 t/s draft None acc None finish eos
+  req 3: prompt 37 gen 256 tok 1.93 t/s draft None acc None finish limit
+  req 4: prompt 48 gen 256 tok 1.51 t/s draft None acc None finish limit
+  req 5: prompt 28 gen 158 tok 1.99 t/s draft None acc None finish eos
+  req 6: prompt 37 gen 251 tok 1.52 t/s draft None acc None finish eos
+  req 7: prompt 31 gen 256 tok 1.53 t/s draft None acc None finish limit
+server log: results/spec_n0_srv_1211_0123.log
+=== N=3 01:50:04 OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 ./build-cpu-opt/bin/llama-server -m models/gemma-4-31B-it-Q4_0-embq4.gguf -md models/mtp-gemma-4-31B-it-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 -np 4 -c 16384 -fa on -lm dio -t 8 -tb 8 --cache-ram 0 --host 127.0.0.1 --port 8080 --no-webui
+ready 01:59:16: {"status":"ok"} avail MiB 6536
+{"par": 2, "n": 256, "requests": 8, "wall_s": 474.6, "gen_tok": 1921, "total_tps": 4.048, "per_req_tps_mean": 2.15, "draft_n": 2888, "draft_accepted": 945, "accept_rate": 0.327}
+  req 0: prompt 32 gen 256 tok 2.43 t/s draft 344 acc 139 finish limit
+  req 1: prompt 39 gen 256 tok 1.98 t/s draft 417 acc 115 finish limit
+  req 2: prompt 32 gen 232 tok 2.02 t/s draft 375 acc 106 finish eos
+  req 3: prompt 37 gen 256 tok 1.94 t/s draft 429 acc 111 finish limit
+  req 4: prompt 48 gen 256 tok 2.06 t/s draft 363 acc 134 finish limit
+  req 5: prompt 28 gen 158 tok 2.02 t/s draft 222 acc 83 finish eos
+  req 6: prompt 37 gen 251 tok 2.11 t/s draft 426 acc 108 finish eos
+  req 7: prompt 31 gen 256 tok 2.65 t/s draft 312 acc 149 finish limit
+{"par": 4, "n": 256, "requests": 8, "wall_s": 351.4, "gen_tok": 1921, "total_tps": 5.467, "per_req_tps_mean": 1.604, "draft_n": 2888, "draft_accepted": 945, "accept_rate": 0.327}
+  req 0: prompt 32 gen 256 tok 1.83 t/s draft 344 acc 139 finish limit
+  req 1: prompt 39 gen 256 tok 1.45 t/s draft 417 acc 115 finish limit
+  req 2: prompt 32 gen 232 tok 1.50 t/s draft 375 acc 106 finish eos
+  req 3: prompt 37 gen 256 tok 1.37 t/s draft 429 acc 111 finish limit
+  req 4: prompt 48 gen 256 tok 1.56 t/s draft 363 acc 134 finish limit
+  req 5: prompt 28 gen 158 tok 1.65 t/s draft 222 acc 83 finish eos
+  req 6: prompt 37 gen 251 tok 1.57 t/s draft 426 acc 108 finish eos
+  req 7: prompt 31 gen 256 tok 1.91 t/s draft 312 acc 149 finish limit
+server log: results/spec_n3_srv_1211_0150.log
+=== done 02:13:12
