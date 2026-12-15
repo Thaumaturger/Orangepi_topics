@@ -1,0 +1,5 @@
+[load] last layers [31, 60)  246.1 s  rss 8465 MiB
+[ctx] n_ctx 92160, n_batch 8192, n_seq_max 40, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 18693 MiB
+[last] listening on 192.168.137.31:9000 (n_embd 5376, n_vocab 262144)
+[last] client connected
+[last] client disconnected

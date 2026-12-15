@@ -1,0 +1,35 @@
+[load] first layers [0, 31)  279.7 s  rss 9040 MiB
+[ctx] n_ctx 18432, n_batch 8192, n_seq_max 8, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 11318 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[serve] trace results/traces/e4_smoke.csv: 12 users; warm 0 x 0 tok (own); groups 4; policies dmix48,dmix48-srpt
+[serve dmix48] start: 0 warm users, 12 trace users, groups 4, in flight 4
+[serve dmix48] t 61 s  queued 0  prefill 0  decode 4  done 0/12  gen 30 tok  prompt 1200 tok  rss 11469 MiB
+[serve dmix48] t 128 s  queued 0  prefill 0  decode 1  done 9/12  gen 145 tok  prompt 1398 tok  rss 11469 MiB
+[serve dmix48] run 153.6 s | generated 192 tok, 1.25 t/s | prompt 1464 tok | users done 12/12 | busy A 57%  B 55%
+[serve dmix48] first-token wait s: n 12 mean 10.82 p50 3.56 p90 29.26 p99 33.97 max 33.97
+[serve dmix48] new users' token interval s: n 180 mean 0.91 p50 0.52 p90 0.91 p99 8.04 max 8.61
+[serve dmix48] conv: 4 conversations, 12 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve dmix48] conv first-token wait s, turn 0:              n 4 mean 25.97 p50 29.26 p90 33.97 p99 33.97 max 33.97
+[serve dmix48] conv first-token wait s, later turns, KV kept: n 8 mean 3.25 p50 2.75 p90 3.56 p99 5.57 max 5.57
+[serve dmix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve dmix48] conv turn time s (arrival to last token), later turns: n 8 mean 12.81 p50 12.46 p90 16.60 p99 17.73 max 17.73
+[serve dmix48 conv 0] tokens 412 hash f34061936bd13e6e
+[serve dmix48 conv 1] tokens 412 hash 215171e6dab92a05
+[serve dmix48 conv 2] tokens 412 hash 0ffba5db42529bbe
+[serve dmix48 conv 3] tokens 412 hash 8e403d9cc016ff31
+[serve dmix48-srpt] start: 0 warm users, 12 trace users, groups 4, in flight 4
+[serve dmix48-srpt] t 60 s  queued 0  prefill 0  decode 4  done 0/12  gen 30 tok  prompt 1200 tok  rss 11469 MiB
+[serve dmix48-srpt] t 128 s  queued 0  prefill 0  decode 1  done 9/12  gen 145 tok  prompt 1398 tok  rss 11469 MiB
+[serve dmix48-srpt] run 153.6 s | generated 192 tok, 1.25 t/s | prompt 1464 tok | users done 12/12 | busy A 57%  B 55%
+[serve dmix48-srpt] first-token wait s: n 12 mean 10.81 p50 3.55 p90 29.22 p99 33.92 max 33.92
+[serve dmix48-srpt] new users' token interval s: n 180 mean 0.91 p50 0.52 p90 0.91 p99 8.03 max 8.61
+[serve dmix48-srpt] conv: 4 conversations, 12 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve dmix48-srpt] conv first-token wait s, turn 0:              n 4 mean 25.93 p50 29.22 p90 33.92 p99 33.92 max 33.92
+[serve dmix48-srpt] conv first-token wait s, later turns, KV kept: n 8 mean 3.24 p50 2.75 p90 3.55 p99 5.58 max 5.58
+[serve dmix48-srpt] conv first-token wait s, later turns, re-prefill: n 0
+[serve dmix48-srpt] conv turn time s (arrival to last token), later turns: n 8 mean 12.80 p50 12.44 p90 16.59 p99 17.74 max 17.74
+[serve dmix48-srpt conv 0] tokens 412 hash f34061936bd13e6e
+[serve dmix48-srpt conv 1] tokens 412 hash 215171e6dab92a05
+[serve dmix48-srpt conv 2] tokens 412 hash 0ffba5db42529bbe
+[serve dmix48-srpt conv 3] tokens 412 hash 8e403d9cc016ff31

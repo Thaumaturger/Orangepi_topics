@@ -1,0 +1,24 @@
+# node: node2
+# commit: 330f0189c
+# start: 2026-12-11T19:57:34+00:00
+# governor: performance 
+# mem: used=674M cache=528M avail=31007M swap_used=0M 
+# cmd: OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server -m models/gemma-4-31B-it-Q4_0-embq4.gguf -np 22 -kvu --kv-unified-per-slot 2304 --cache-ram 0 --ctx-checkpoints 0 -ctk q8_0 -ctv q8_0 -fa on -lm dio -t 8 -tb 8 --host 192.168.137.31 --port 8080 --no-webui > results/dpseat22_srv_1211_1957.out
+0.00.001.057 I srv  llama_server: initializing ...
+0.00.002.772 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.002.778 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 22 * 2304 = 50688
+0.00.002.886 I srv  init_listene: The UI is disabled
+0.00.002.888 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.002.984 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.005.043 I srv    load_model: loading model 'models/gemma-4-31B-it-Q4_0-embq4.gguf'
+0.01.363.587 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.363.670 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.371.552 W load: '</s>' is a normal token here, removing it from EOG list
+8.28.123.325 I cmn          init: llama threadpool init, n_threads = 8
+8.29.146.557 I srv    load_model: capping per-slot context (50688) to --kv-unified-per-slot (2304)
+8.30.488.585 I srv    load_model: initializing, n_slots = 22, n_ctx_slot = 2304, kv_unified = 'true'
+8.30.488.756 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+8.30.498.626 I srv  server_run_i: model loaded
+8.30.498.681 I srv  server_on_li: listening on http://192.168.137.31:8080
+8.51.667.581 I srv    operator(): operator(): cleaning up before exit...
+# exit=0 end: 2026-12-11T20:06:25+00:00

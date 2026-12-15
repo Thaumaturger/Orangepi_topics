@@ -1,0 +1,459 @@
+[load] first layers [0, 31)  272.5 s  rss 9040 MiB
+[ctx] n_ctx 92160, n_batch 8192, n_seq_max 40, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 19958 MiB
+[first] connecting to 192.168.137.31:9000 ...
+[first] connected
+[serve] trace results/traces/e4_conv48.csv: 288 users; warm 0 x 0 tok (own); groups 4; policies mix48
+[serve mix48] start: 0 warm users, 288 trace users, groups 4, in flight 4
+[serve mix48] t 80 s  queued 0  prefill 1  decode 0  done 0/288  gen 0 tok  prompt 1000 tok  rss 20280 MiB
+[serve mix48] t 125 s  queued 0  prefill 1  decode 1  done 0/288  gen 1 tok  prompt 2000 tok  rss 20280 MiB
+[serve mix48] t 182 s  queued 0  prefill 1  decode 2  done 0/288  gen 9 tok  prompt 2951 tok  rss 20280 MiB
+[serve mix48] t 241 s  queued 0  prefill 2  decode 4  done 0/288  gen 29 tok  prompt 4296 tok  rss 20280 MiB
+[serve mix48] t 302 s  queued 0  prefill 4  decode 5  done 0/288  gen 52 tok  prompt 5680 tok  rss 20281 MiB
+[serve mix48] t 362 s  queued 0  prefill 5  decode 6  done 0/288  gen 81 tok  prompt 6995 tok  rss 20281 MiB
+[serve mix48] t 420 s  queued 0  prefill 7  decode 8  done 0/288  gen 120 tok  prompt 8365 tok  rss 20281 MiB
+[serve mix48] t 482 s  queued 0  prefill 9  decode 9  done 0/288  gen 166 tok  prompt 9727 tok  rss 20282 MiB
+[serve mix48] t 542 s  queued 0  prefill 9  decode 10  done 0/288  gen 216 tok  prompt 11021 tok  rss 20282 MiB
+[serve mix48] t 602 s  queued 0  prefill 9  decode 12  done 0/288  gen 278 tok  prompt 12368 tok  rss 20282 MiB
+[serve mix48] t 661 s  queued 0  prefill 9  decode 13  done 0/288  gen 343 tok  prompt 13647 tok  rss 20282 MiB
+[serve mix48] t 721 s  queued 0  prefill 8  decode 14  done 0/288  gen 414 tok  prompt 14920 tok  rss 20283 MiB
+[serve mix48] t 782 s  queued 0  prefill 6  decode 16  done 0/288  gen 497 tok  prompt 16247 tok  rss 20283 MiB
+[serve mix48] t 841 s  queued 0  prefill 5  decode 17  done 0/288  gen 581 tok  prompt 17506 tok  rss 20283 MiB
+[serve mix48] t 901 s  queued 0  prefill 5  decode 18  done 0/288  gen 672 tok  prompt 18759 tok  rss 20284 MiB
+[serve mix48] t 962 s  queued 0  prefill 8  decode 19  done 0/288  gen 770 tok  prompt 20006 tok  rss 20284 MiB
+[serve mix48] t 1020 s  queued 0  prefill 7  decode 21  done 0/288  gen 876 tok  prompt 21244 tok  rss 20284 MiB
+[serve mix48] t 1082 s  queued 0  prefill 8  decode 22  done 0/288  gen 993 tok  prompt 22535 tok  rss 20284 MiB
+[serve mix48] t 1140 s  queued 0  prefill 7  decode 23  done 0/288  gen 1106 tok  prompt 23702 tok  rss 20285 MiB
+[serve mix48] t 1202 s  queued 0  prefill 7  decode 24  done 0/288  gen 1230 tok  prompt 24923 tok  rss 20285 MiB
+[serve mix48] t 1262 s  queued 0  prefill 9  decode 25  done 0/288  gen 1360 tok  prompt 26137 tok  rss 20285 MiB
+[serve mix48] t 1321 s  queued 0  prefill 7  decode 27  done 0/288  gen 1497 tok  prompt 27345 tok  rss 20286 MiB
+[serve mix48] t 1381 s  queued 0  prefill 8  decode 28  done 0/288  gen 1640 tok  prompt 28546 tok  rss 20286 MiB
+[serve mix48] t 1443 s  queued 0  prefill 8  decode 29  done 0/288  gen 1790 tok  prompt 29741 tok  rss 20286 MiB
+[serve mix48] t 1502 s  queued 0  prefill 9  decode 30  done 0/288  gen 1938 tok  prompt 30873 tok  rss 20286 MiB
+[serve mix48] t 1561 s  queued 0  prefill 9  decode 30  done 1/288  gen 2092 tok  prompt 31999 tok  rss 20287 MiB
+[serve mix48] t 1620 s  queued 1  prefill 9  decode 31  done 2/288  gen 2251 tok  prompt 33186 tok  rss 20287 MiB
+[serve mix48] t 1681 s  queued 3  prefill 9  decode 31  done 3/288  gen 2409 tok  prompt 34372 tok  rss 20287 MiB
+[serve mix48] t 1742 s  queued 3  prefill 10  decode 30  done 5/288  gen 2569 tok  prompt 35558 tok  rss 20287 MiB
+[serve mix48] t 1800 s  queued 4  prefill 10  decode 30  done 6/288  gen 2721 tok  prompt 36688 tok  rss 20287 MiB
+[serve mix48] t 1862 s  queued 3  prefill 10  decode 30  done 7/288  gen 2879 tok  prompt 37875 tok  rss 20287 MiB
+[serve mix48] t 1922 s  queued 3  prefill 10  decode 29  done 9/288  gen 3028 tok  prompt 39007 tok  rss 20287 MiB
+[serve mix48] t 1982 s  queued 2  prefill 10  decode 30  done 10/288  gen 3185 tok  prompt 40196 tok  rss 20287 MiB
+[serve mix48] t 2042 s  queued 1  prefill 10  decode 30  done 11/288  gen 3340 tok  prompt 41385 tok  rss 20287 MiB
+[serve mix48] t 2100 s  queued 0  prefill 10  decode 30  done 12/288  gen 3489 tok  prompt 42517 tok  rss 20287 MiB
+[serve mix48] t 2161 s  queued 0  prefill 11  decode 29  done 14/288  gen 3637 tok  prompt 43652 tok  rss 20287 MiB
+[serve mix48] t 2223 s  queued 1  prefill 11  decode 29  done 15/288  gen 3791 tok  prompt 44843 tok  rss 20287 MiB
+[serve mix48] t 2282 s  queued 1  prefill 11  decode 29  done 16/288  gen 3936 tok  prompt 45978 tok  rss 20287 MiB
+[serve mix48] t 2342 s  queued 2  prefill 11  decode 29  done 17/288  gen 4082 tok  prompt 47113 tok  rss 20287 MiB
+[serve mix48] t 2402 s  queued 2  prefill 11  decode 29  done 18/288  gen 4228 tok  prompt 48248 tok  rss 20287 MiB
+[serve mix48] t 2463 s  queued 3  prefill 12  decode 28  done 20/288  gen 4372 tok  prompt 49386 tok  rss 20287 MiB
+[serve mix48] t 2520 s  queued 3  prefill 12  decode 28  done 21/288  gen 4515 tok  prompt 50524 tok  rss 20287 MiB
+[serve mix48] t 2582 s  queued 3  prefill 12  decode 28  done 22/288  gen 4658 tok  prompt 51662 tok  rss 20287 MiB
+[serve mix48] t 2640 s  queued 3  prefill 12  decode 28  done 23/288  gen 4793 tok  prompt 52744 tok  rss 20287 MiB
+[serve mix48] t 2701 s  queued 4  prefill 12  decode 28  done 24/288  gen 4935 tok  prompt 53883 tok  rss 20287 MiB
+[serve mix48] t 2762 s  queued 3  prefill 12  decode 28  done 25/288  gen 5076 tok  prompt 55023 tok  rss 20287 MiB
+[serve mix48] t 2823 s  queued 2  prefill 12  decode 27  done 27/288  gen 5216 tok  prompt 56164 tok  rss 20287 MiB
+[serve mix48] t 2880 s  queued 0  prefill 13  decode 27  done 28/288  gen 5348 tok  prompt 57250 tok  rss 20287 MiB
+[serve mix48] t 2941 s  queued 0  prefill 13  decode 27  done 29/288  gen 5485 tok  prompt 58394 tok  rss 20287 MiB
+[serve mix48] t 3002 s  queued 1  prefill 13  decode 27  done 30/288  gen 5621 tok  prompt 59538 tok  rss 20287 MiB
+[serve mix48] t 3061 s  queued 1  prefill 13  decode 27  done 31/288  gen 5750 tok  prompt 60627 tok  rss 20287 MiB
+[serve mix48] t 3123 s  queued 0  prefill 13  decode 27  done 32/288  gen 5885 tok  prompt 61773 tok  rss 20287 MiB
+[serve mix48] t 3181 s  queued 1  prefill 13  decode 27  done 33/288  gen 6013 tok  prompt 62862 tok  rss 20287 MiB
+[serve mix48] t 3242 s  queued 1  prefill 13  decode 27  done 34/288  gen 6146 tok  prompt 64010 tok  rss 20287 MiB
+[serve mix48] t 3301 s  queued 1  prefill 13  decode 27  done 35/288  gen 6271 tok  prompt 65101 tok  rss 20287 MiB
+[serve mix48] t 3362 s  queued 1  prefill 14  decode 26  done 37/288  gen 6403 tok  prompt 66252 tok  rss 20287 MiB
+[serve mix48] t 3421 s  queued 1  prefill 13  decode 26  done 38/288  gen 6527 tok  prompt 67345 tok  rss 20287 MiB
+[serve mix48] t 3481 s  queued 0  prefill 14  decode 26  done 39/288  gen 6651 tok  prompt 68438 tok  rss 20287 MiB
+[serve mix48] t 3540 s  queued 0  prefill 15  decode 25  done 40/288  gen 6773 tok  prompt 69532 tok  rss 20287 MiB
+[serve mix48] t 3602 s  queued 0  prefill 14  decode 25  done 41/288  gen 6902 tok  prompt 70684 tok  rss 20287 MiB
+[serve mix48] t 3661 s  queued 0  prefill 14  decode 25  done 42/288  gen 7024 tok  prompt 71780 tok  rss 20287 MiB
+[serve mix48] t 3722 s  queued 0  prefill 15  decode 25  done 43/288  gen 7151 tok  prompt 72933 tok  rss 20287 MiB
+[serve mix48] t 3783 s  queued 3  prefill 15  decode 25  done 44/288  gen 7278 tok  prompt 74087 tok  rss 20287 MiB
+[serve mix48] t 3841 s  queued 3  prefill 15  decode 25  done 45/288  gen 7399 tok  prompt 75184 tok  rss 20287 MiB
+[serve mix48] t 3903 s  queued 6  prefill 15  decode 25  done 46/288  gen 7524 tok  prompt 76339 tok  rss 20287 MiB
+[serve mix48] t 3962 s  queued 6  prefill 15  decode 25  done 47/288  gen 7643 tok  prompt 77437 tok  rss 20287 MiB
+[serve mix48] t 4020 s  queued 5  prefill 15  decode 25  done 48/288  gen 7761 tok  prompt 78536 tok  rss 20287 MiB
+[serve mix48] t 4083 s  queued 5  prefill 15  decode 25  done 49/288  gen 7885 tok  prompt 79693 tok  rss 20287 MiB
+[serve mix48] t 4141 s  queued 4  prefill 15  decode 25  done 50/288  gen 8002 tok  prompt 80794 tok  rss 20287 MiB
+[serve mix48] t 4203 s  queued 4  prefill 15  decode 25  done 51/288  gen 8124 tok  prompt 81952 tok  rss 20287 MiB
+[serve mix48] t 4261 s  queued 4  prefill 15  decode 25  done 52/288  gen 8242 tok  prompt 83051 tok  rss 20287 MiB
+[serve mix48] t 4320 s  queued 4  prefill 15  decode 25  done 53/288  gen 8359 tok  prompt 84151 tok  rss 20287 MiB
+[serve mix48] t 4382 s  queued 3  prefill 15  decode 25  done 54/288  gen 8483 tok  prompt 85308 tok  rss 20287 MiB
+[serve mix48] t 4441 s  queued 3  prefill 15  decode 25  done 55/288  gen 8601 tok  prompt 86408 tok  rss 20287 MiB
+[serve mix48] t 4502 s  queued 2  prefill 16  decode 24  done 56/288  gen 8718 tok  prompt 87507 tok  rss 20287 MiB
+[serve mix48] t 4563 s  queued 2  prefill 15  decode 25  done 57/288  gen 8841 tok  prompt 88602 tok  rss 20287 MiB
+[serve mix48] t 4621 s  queued 1  prefill 15  decode 25  done 58/288  gen 8963 tok  prompt 89696 tok  rss 20287 MiB
+[serve mix48] t 4684 s  queued 2  prefill 15  decode 25  done 59/288  gen 9092 tok  prompt 90848 tok  rss 20287 MiB
+[serve mix48] t 4743 s  queued 2  prefill 14  decode 25  done 60/288  gen 9213 tok  prompt 91944 tok  rss 20287 MiB
+[serve mix48] t 4801 s  queued 2  prefill 14  decode 26  done 60/288  gen 9334 tok  prompt 93039 tok  rss 20287 MiB
+[serve mix48] t 4863 s  queued 2  prefill 14  decode 26  done 61/288  gen 9463 tok  prompt 94192 tok  rss 20287 MiB
+[serve mix48] t 4920 s  queued 1  prefill 14  decode 26  done 62/288  gen 9578 tok  prompt 95229 tok  rss 20287 MiB
+[serve mix48] t 4980 s  queued 1  prefill 14  decode 26  done 63/288  gen 9700 tok  prompt 96325 tok  rss 20287 MiB
+[serve mix48] t 5042 s  queued 2  prefill 14  decode 26  done 64/288  gen 9828 tok  prompt 97477 tok  rss 20287 MiB
+[serve mix48] t 5102 s  queued 2  prefill 14  decode 26  done 65/288  gen 9950 tok  prompt 98573 tok  rss 20287 MiB
+[serve mix48] t 5161 s  queued 3  prefill 15  decode 25  done 66/288  gen 10064 tok  prompt 99611 tok  rss 20287 MiB
+[serve mix48] t 5221 s  queued 4  prefill 15  decode 25  done 67/288  gen 10186 tok  prompt 100707 tok  rss 20287 MiB
+[serve mix48] t 5281 s  queued 4  prefill 15  decode 25  done 68/288  gen 10307 tok  prompt 101802 tok  rss 20287 MiB
+[serve mix48] t 5340 s  queued 4  prefill 15  decode 25  done 69/288  gen 10429 tok  prompt 102898 tok  rss 20287 MiB
+[serve mix48] t 5403 s  queued 3  prefill 15  decode 25  done 70/288  gen 10556 tok  prompt 104051 tok  rss 20287 MiB
+[serve mix48] t 5462 s  queued 4  prefill 15  decode 25  done 71/288  gen 10678 tok  prompt 105146 tok  rss 20287 MiB
+[serve mix48] t 5523 s  queued 4  prefill 14  decode 25  done 72/288  gen 10799 tok  prompt 106242 tok  rss 20287 MiB
+[serve mix48] t 5582 s  queued 4  prefill 14  decode 26  done 72/288  gen 10907 tok  prompt 107224 tok  rss 20287 MiB
+[serve mix48] t 5640 s  queued 4  prefill 15  decode 25  done 73/288  gen 11020 tok  prompt 108262 tok  rss 20287 MiB
+[serve mix48] t 5703 s  queued 5  prefill 15  decode 25  done 74/288  gen 11146 tok  prompt 109418 tok  rss 20287 MiB
+[serve mix48] t 5761 s  queued 5  prefill 15  decode 25  done 75/288  gen 11258 tok  prompt 110458 tok  rss 20287 MiB
+[serve mix48] t 5822 s  queued 5  prefill 15  decode 25  done 76/288  gen 11376 tok  prompt 111557 tok  rss 20287 MiB
+[serve mix48] t 5881 s  queued 4  prefill 16  decode 24  done 77/288  gen 11481 tok  prompt 112541 tok  rss 20290 MiB
+[serve mix48] t 5942 s  queued 3  prefill 16  decode 24  done 78/288  gen 11599 tok  prompt 113640 tok  rss 20292 MiB
+[serve mix48] t 6002 s  queued 5  prefill 16  decode 24  done 79/288  gen 11716 tok  prompt 114740 tok  rss 20292 MiB
+[serve mix48] t 6062 s  queued 5  prefill 16  decode 24  done 80/288  gen 11832 tok  prompt 115841 tok  rss 20292 MiB
+[serve mix48] t 6122 s  queued 7  prefill 15  decode 25  done 80/288  gen 11941 tok  prompt 116885 tok  rss 20292 MiB
+[serve mix48] t 6182 s  queued 5  prefill 17  decode 23  done 82/288  gen 12040 tok  prompt 117875 tok  rss 20295 MiB
+[serve mix48] t 6241 s  queued 5  prefill 17  decode 23  done 83/288  gen 12150 tok  prompt 118982 tok  rss 20295 MiB
+[serve mix48] t 6302 s  queued 4  prefill 17  decode 23  done 84/288  gen 12260 tok  prompt 120089 tok  rss 20295 MiB
+[serve mix48] t 6361 s  queued 3  prefill 17  decode 23  done 85/288  gen 12363 tok  prompt 121138 tok  rss 20295 MiB
+[serve mix48] t 6420 s  queued 4  prefill 17  decode 22  done 86/288  gen 12461 tok  prompt 122129 tok  rss 20295 MiB
+[serve mix48] t 6481 s  queued 2  prefill 18  decode 22  done 87/288  gen 12571 tok  prompt 123237 tok  rss 20295 MiB
+[serve mix48] t 6540 s  queued 4  prefill 17  decode 22  done 88/288  gen 12678 tok  prompt 124346 tok  rss 20295 MiB
+[serve mix48] t 6602 s  queued 3  prefill 17  decode 23  done 88/288  gen 12785 tok  prompt 125456 tok  rss 20295 MiB
+[serve mix48] t 6662 s  queued 4  prefill 17  decode 23  done 89/288  gen 12885 tok  prompt 126508 tok  rss 20295 MiB
+[serve mix48] t 6720 s  queued 3  prefill 18  decode 22  done 90/288  gen 12980 tok  prompt 127502 tok  rss 20295 MiB
+[serve mix48] t 6783 s  queued 5  prefill 18  decode 22  done 91/288  gen 13092 tok  prompt 128671 tok  rss 20295 MiB
+[serve mix48] t 6840 s  queued 4  prefill 18  decode 22  done 92/288  gen 13191 tok  prompt 129725 tok  rss 20295 MiB
+[serve mix48] t 6903 s  queued 3  prefill 18  decode 22  done 93/288  gen 13297 tok  prompt 130837 tok  rss 20295 MiB
+[serve mix48] t 6960 s  queued 3  prefill 19  decode 21  done 94/288  gen 13385 tok  prompt 131774 tok  rss 20295 MiB
+[serve mix48] t 7024 s  queued 4  prefill 18  decode 21  done 95/288  gen 13494 tok  prompt 132945 tok  rss 20295 MiB
+[serve mix48] t 7083 s  queued 5  prefill 18  decode 22  done 95/288  gen 13597 tok  prompt 134058 tok  rss 20295 MiB
+[serve mix48] t 7142 s  queued 5  prefill 18  decode 22  done 96/288  gen 13694 tok  prompt 135114 tok  rss 20295 MiB
+[serve mix48] t 7202 s  queued 6  prefill 18  decode 22  done 97/288  gen 13792 tok  prompt 136171 tok  rss 20295 MiB
+[serve mix48] t 7263 s  queued 5  prefill 19  decode 21  done 98/288  gen 13889 tok  prompt 137225 tok  rss 20295 MiB
+[serve mix48] t 7322 s  queued 6  prefill 18  decode 21  done 99/288  gen 13992 tok  prompt 138339 tok  rss 20295 MiB
+[serve mix48] t 7382 s  queued 7  prefill 18  decode 22  done 99/288  gen 14095 tok  prompt 139452 tok  rss 20295 MiB
+[serve mix48] t 7440 s  queued 6  prefill 18  decode 22  done 100/288  gen 14192 tok  prompt 140508 tok  rss 20296 MiB
+[serve mix48] t 7502 s  queued 6  prefill 19  decode 21  done 101/288  gen 14290 tok  prompt 141564 tok  rss 20296 MiB
+[serve mix48] t 7564 s  queued 5  prefill 19  decode 21  done 102/288  gen 14392 tok  prompt 142678 tok  rss 20296 MiB
+[serve mix48] t 7623 s  queued 4  prefill 19  decode 21  done 103/288  gen 14496 tok  prompt 143792 tok  rss 20296 MiB
+[serve mix48] t 7680 s  queued 4  prefill 18  decode 22  done 103/288  gen 14592 tok  prompt 144847 tok  rss 20296 MiB
+[serve mix48] t 7741 s  queued 5  prefill 18  decode 22  done 104/288  gen 14689 tok  prompt 145903 tok  rss 20296 MiB
+[serve mix48] t 7803 s  queued 4  prefill 19  decode 21  done 105/288  gen 14788 tok  prompt 146958 tok  rss 20296 MiB
+[serve mix48] t 7862 s  queued 4  prefill 19  decode 21  done 106/288  gen 14891 tok  prompt 148071 tok  rss 20296 MiB
+[serve mix48] t 7922 s  queued 4  prefill 18  decode 22  done 106/288  gen 14994 tok  prompt 149185 tok  rss 20296 MiB
+[serve mix48] t 7981 s  queued 4  prefill 18  decode 22  done 107/288  gen 15091 tok  prompt 150240 tok  rss 20296 MiB
+[serve mix48] t 8040 s  queued 4  prefill 19  decode 21  done 108/288  gen 15183 tok  prompt 151237 tok  rss 20296 MiB
+[serve mix48] t 8102 s  queued 4  prefill 19  decode 21  done 109/288  gen 15287 tok  prompt 152351 tok  rss 20296 MiB
+[serve mix48] t 8161 s  queued 4  prefill 18  decode 22  done 109/288  gen 15389 tok  prompt 153464 tok  rss 20296 MiB
+[serve mix48] t 8222 s  queued 4  prefill 18  decode 22  done 110/288  gen 15493 tok  prompt 154578 tok  rss 20296 MiB
+[serve mix48] t 8283 s  queued 4  prefill 18  decode 22  done 111/288  gen 15590 tok  prompt 155633 tok  rss 20296 MiB
+[serve mix48] t 8342 s  queued 3  prefill 19  decode 21  done 112/288  gen 15682 tok  prompt 156630 tok  rss 20296 MiB
+[serve mix48] t 8401 s  queued 2  prefill 19  decode 21  done 113/288  gen 15786 tok  prompt 157744 tok  rss 20296 MiB
+[serve mix48] t 8461 s  queued 3  prefill 18  decode 22  done 113/288  gen 15882 tok  prompt 158799 tok  rss 20296 MiB
+[serve mix48] t 8522 s  queued 3  prefill 18  decode 22  done 114/288  gen 15979 tok  prompt 159856 tok  rss 20296 MiB
+[serve mix48] t 8583 s  queued 5  prefill 19  decode 21  done 115/288  gen 16076 tok  prompt 160912 tok  rss 20296 MiB
+[serve mix48] t 8643 s  queued 4  prefill 19  decode 21  done 116/288  gen 16179 tok  prompt 162025 tok  rss 20296 MiB
+[serve mix48] t 8700 s  queued 4  prefill 18  decode 22  done 116/288  gen 16276 tok  prompt 163081 tok  rss 20296 MiB
+[serve mix48] t 8761 s  queued 5  prefill 18  decode 22  done 117/288  gen 16373 tok  prompt 164137 tok  rss 20296 MiB
+[serve mix48] t 8821 s  queued 5  prefill 19  decode 21  done 118/288  gen 16464 tok  prompt 165134 tok  rss 20296 MiB
+[serve mix48] t 8880 s  queued 5  prefill 19  decode 21  done 119/288  gen 16567 tok  prompt 166248 tok  rss 20296 MiB
+[serve mix48] t 8941 s  queued 6  prefill 18  decode 22  done 119/288  gen 16670 tok  prompt 167361 tok  rss 20296 MiB
+[serve mix48] t 9000 s  queued 5  prefill 18  decode 22  done 120/288  gen 16766 tok  prompt 168418 tok  rss 20296 MiB
+[serve mix48] t 9062 s  queued 4  prefill 19  decode 21  done 121/288  gen 16857 tok  prompt 169416 tok  rss 20296 MiB
+[serve mix48] t 9122 s  queued 4  prefill 19  decode 21  done 122/288  gen 16960 tok  prompt 170530 tok  rss 20296 MiB
+[serve mix48] t 9183 s  queued 4  prefill 18  decode 21  done 123/288  gen 17062 tok  prompt 171645 tok  rss 20296 MiB
+[serve mix48] t 9242 s  queued 3  prefill 19  decode 21  done 123/288  gen 17146 tok  prompt 172585 tok  rss 20296 MiB
+[serve mix48] t 9301 s  queued 4  prefill 19  decode 21  done 124/288  gen 17243 tok  prompt 173642 tok  rss 20296 MiB
+[serve mix48] t 9361 s  queued 4  prefill 19  decode 21  done 125/288  gen 17344 tok  prompt 174757 tok  rss 20296 MiB
+[serve mix48] t 9420 s  queued 5  prefill 19  decode 21  done 126/288  gen 17434 tok  prompt 175756 tok  rss 20296 MiB
+[serve mix48] t 9483 s  queued 5  prefill 19  decode 21  done 126/288  gen 17529 tok  prompt 176814 tok  rss 20296 MiB
+[serve mix48] t 9540 s  queued 5  prefill 19  decode 21  done 127/288  gen 17623 tok  prompt 177872 tok  rss 20296 MiB
+[serve mix48] t 9603 s  queued 5  prefill 19  decode 21  done 128/288  gen 17717 tok  prompt 178931 tok  rss 20296 MiB
+[serve mix48] t 9662 s  queued 4  prefill 20  decode 20  done 129/288  gen 17806 tok  prompt 179931 tok  rss 20296 MiB
+[serve mix48] t 9722 s  queued 4  prefill 19  decode 21  done 129/288  gen 17905 tok  prompt 181048 tok  rss 20296 MiB
+[serve mix48] t 9782 s  queued 5  prefill 19  decode 21  done 130/288  gen 17998 tok  prompt 182108 tok  rss 20296 MiB
+[serve mix48] t 9841 s  queued 5  prefill 20  decode 20  done 131/288  gen 18081 tok  prompt 183050 tok  rss 20296 MiB
+[serve mix48] t 9901 s  queued 4  prefill 20  decode 20  done 132/288  gen 18179 tok  prompt 184169 tok  rss 20296 MiB
+[serve mix48] t 9960 s  queued 4  prefill 19  decode 21  done 132/288  gen 18271 tok  prompt 185229 tok  rss 20296 MiB
+[serve mix48] t 10023 s  queued 5  prefill 20  decode 20  done 133/288  gen 18357 tok  prompt 186232 tok  rss 20296 MiB
+[serve mix48] t 10081 s  queued 4  prefill 20  decode 20  done 134/288  gen 18454 tok  prompt 187352 tok  rss 20296 MiB
+[serve mix48] t 10140 s  queued 4  prefill 20  decode 20  done 135/288  gen 18546 tok  prompt 188413 tok  rss 20296 MiB
+[serve mix48] t 10203 s  queued 5  prefill 20  decode 20  done 135/288  gen 18631 tok  prompt 189416 tok  rss 20296 MiB
+[serve mix48] t 10262 s  queued 5  prefill 20  decode 20  done 136/288  gen 18727 tok  prompt 190537 tok  rss 20296 MiB
+[serve mix48] t 10321 s  queued 4  prefill 20  decode 20  done 137/288  gen 18817 tok  prompt 191600 tok  rss 20296 MiB
+[serve mix48] t 10381 s  queued 4  prefill 20  decode 19  done 138/288  gen 18897 tok  prompt 192544 tok  rss 20296 MiB
+[serve mix48] t 10441 s  queued 3  prefill 20  decode 20  done 138/288  gen 18992 tok  prompt 193666 tok  rss 20296 MiB
+[serve mix48] t 10501 s  queued 2  prefill 20  decode 20  done 139/288  gen 19081 tok  prompt 194730 tok  rss 20296 MiB
+[serve mix48] t 10561 s  queued 3  prefill 21  decode 19  done 140/288  gen 19160 tok  prompt 195676 tok  rss 20296 MiB
+[serve mix48] t 10621 s  queued 4  prefill 21  decode 19  done 141/288  gen 19254 tok  prompt 196799 tok  rss 20296 MiB
+[serve mix48] t 10681 s  queued 5  prefill 20  decode 20  done 141/288  gen 19341 tok  prompt 197864 tok  rss 20296 MiB
+[serve mix48] t 10740 s  queued 5  prefill 21  decode 19  done 142/288  gen 19419 tok  prompt 198811 tok  rss 20296 MiB
+[serve mix48] t 10800 s  queued 4  prefill 21  decode 19  done 143/288  gen 19512 tok  prompt 199934 tok  rss 20296 MiB
+[serve mix48] t 10863 s  queued 5  prefill 20  decode 20  done 143/288  gen 19605 tok  prompt 201058 tok  rss 20296 MiB
+[serve mix48] t 10923 s  queued 5  prefill 21  decode 19  done 144/288  gen 19682 tok  prompt 202006 tok  rss 20296 MiB
+[serve mix48] t 10983 s  queued 5  prefill 21  decode 19  done 145/288  gen 19774 tok  prompt 203130 tok  rss 20296 MiB
+[serve mix48] t 11042 s  queued 5  prefill 21  decode 19  done 146/288  gen 19862 tok  prompt 204196 tok  rss 20296 MiB
+[serve mix48] t 11102 s  queued 6  prefill 21  decode 19  done 146/288  gen 19938 tok  prompt 205144 tok  rss 20296 MiB
+[serve mix48] t 11162 s  queued 5  prefill 21  decode 19  done 147/288  gen 20030 tok  prompt 206269 tok  rss 20296 MiB
+[serve mix48] t 11221 s  queued 5  prefill 20  decode 19  done 148/288  gen 20117 tok  prompt 207334 tok  rss 20296 MiB
+[serve mix48] t 11281 s  queued 4  prefill 21  decode 19  done 148/288  gen 20193 tok  prompt 208282 tok  rss 20296 MiB
+[serve mix48] t 11340 s  queued 5  prefill 21  decode 19  done 149/288  gen 20285 tok  prompt 209408 tok  rss 20296 MiB
+[serve mix48] t 11400 s  queued 4  prefill 21  decode 19  done 150/288  gen 20372 tok  prompt 210474 tok  rss 20296 MiB
+[serve mix48] t 11460 s  queued 5  prefill 21  decode 19  done 150/288  gen 20448 tok  prompt 211422 tok  rss 20296 MiB
+[serve mix48] t 11520 s  queued 4  prefill 21  decode 19  done 151/288  gen 20539 tok  prompt 212548 tok  rss 20296 MiB
+[serve mix48] t 11583 s  queued 4  prefill 21  decode 19  done 152/288  gen 20631 tok  prompt 213673 tok  rss 20296 MiB
+[serve mix48] t 11644 s  queued 6  prefill 21  decode 19  done 152/288  gen 20707 tok  prompt 214621 tok  rss 20296 MiB
+[serve mix48] t 11703 s  queued 6  prefill 21  decode 19  done 153/288  gen 20798 tok  prompt 215747 tok  rss 20296 MiB
+[serve mix48] t 11761 s  queued 5  prefill 21  decode 19  done 154/288  gen 20885 tok  prompt 216813 tok  rss 20296 MiB
+[serve mix48] t 11821 s  queued 6  prefill 21  decode 19  done 154/288  gen 20961 tok  prompt 217761 tok  rss 20296 MiB
+[serve mix48] t 11884 s  queued 6  prefill 21  decode 19  done 155/288  gen 21057 tok  prompt 218946 tok  rss 20296 MiB
+[serve mix48] t 11942 s  queued 5  prefill 21  decode 19  done 156/288  gen 21145 tok  prompt 220011 tok  rss 20296 MiB
+[serve mix48] t 12001 s  queued 5  prefill 21  decode 19  done 156/288  gen 21221 tok  prompt 220959 tok  rss 20296 MiB
+[serve mix48] t 12061 s  queued 7  prefill 21  decode 19  done 157/288  gen 21312 tok  prompt 222084 tok  rss 20296 MiB
+[serve mix48] t 12122 s  queued 6  prefill 21  decode 19  done 158/288  gen 21404 tok  prompt 223210 tok  rss 20296 MiB
+[serve mix48] t 12182 s  queued 7  prefill 21  decode 19  done 158/288  gen 21480 tok  prompt 224158 tok  rss 20296 MiB
+[serve mix48] t 12243 s  queued 6  prefill 21  decode 19  done 159/288  gen 21571 tok  prompt 225283 tok  rss 20296 MiB
+[serve mix48] t 12301 s  queued 6  prefill 21  decode 19  done 160/288  gen 21658 tok  prompt 226350 tok  rss 20296 MiB
+[serve mix48] t 12363 s  queued 6  prefill 21  decode 19  done 160/288  gen 21734 tok  prompt 227298 tok  rss 20296 MiB
+[serve mix48] t 12423 s  queued 5  prefill 21  decode 19  done 161/288  gen 21826 tok  prompt 228423 tok  rss 20296 MiB
+[serve mix48] t 12481 s  queued 4  prefill 21  decode 19  done 162/288  gen 21907 tok  prompt 229431 tok  rss 20296 MiB
+[serve mix48] t 12542 s  queued 4  prefill 21  decode 19  done 162/288  gen 21987 tok  prompt 230438 tok  rss 20296 MiB
+[serve mix48] t 12603 s  queued 4  prefill 21  decode 19  done 163/288  gen 22078 tok  prompt 231565 tok  rss 20296 MiB
+[serve mix48] t 12661 s  queued 3  prefill 21  decode 19  done 164/288  gen 22160 tok  prompt 232572 tok  rss 20296 MiB
+[serve mix48] t 12722 s  queued 4  prefill 21  decode 19  done 164/288  gen 22241 tok  prompt 233579 tok  rss 20296 MiB
+[serve mix48] t 12782 s  queued 4  prefill 21  decode 19  done 165/288  gen 22331 tok  prompt 234706 tok  rss 20296 MiB
+[serve mix48] t 12840 s  queued 4  prefill 21  decode 19  done 166/288  gen 22413 tok  prompt 235713 tok  rss 20296 MiB
+[serve mix48] t 12901 s  queued 4  prefill 21  decode 19  done 166/288  gen 22494 tok  prompt 236720 tok  rss 20296 MiB
+[serve mix48] t 12961 s  queued 4  prefill 21  decode 19  done 167/288  gen 22584 tok  prompt 237846 tok  rss 20296 MiB
+[serve mix48] t 13023 s  queued 4  prefill 21  decode 19  done 168/288  gen 22671 tok  prompt 238913 tok  rss 20296 MiB
+[serve mix48] t 13080 s  queued 5  prefill 21  decode 19  done 168/288  gen 22747 tok  prompt 239861 tok  rss 20296 MiB
+[serve mix48] t 13143 s  queued 4  prefill 21  decode 19  done 169/288  gen 22838 tok  prompt 240987 tok  rss 20296 MiB
+[serve mix48] t 13202 s  queued 4  prefill 22  decode 18  done 170/288  gen 22914 tok  prompt 241936 tok  rss 20296 MiB
+[serve mix48] t 13261 s  queued 5  prefill 21  decode 19  done 170/288  gen 22998 tok  prompt 243003 tok  rss 20296 MiB
+[serve mix48] t 13323 s  queued 5  prefill 21  decode 19  done 171/288  gen 23089 tok  prompt 244130 tok  rss 20296 MiB
+[serve mix48] t 13382 s  queued 4  prefill 22  decode 18  done 172/288  gen 23165 tok  prompt 245079 tok  rss 20296 MiB
+[serve mix48] t 13441 s  queued 6  prefill 21  decode 19  done 172/288  gen 23251 tok  prompt 246145 tok  rss 20296 MiB
+[serve mix48] t 13503 s  queued 5  prefill 21  decode 19  done 173/288  gen 23341 tok  prompt 247272 tok  rss 20296 MiB
+[serve mix48] t 13560 s  queued 5  prefill 21  decode 19  done 173/288  gen 23412 tok  prompt 248160 tok  rss 20296 MiB
+[serve mix48] t 13620 s  queued 5  prefill 21  decode 19  done 174/288  gen 23502 tok  prompt 249288 tok  rss 20296 MiB
+[serve mix48] t 13680 s  queued 5  prefill 22  decode 18  done 175/288  gen 23576 tok  prompt 250239 tok  rss 20296 MiB
+[serve mix48] t 13744 s  queued 6  prefill 21  decode 19  done 175/288  gen 23666 tok  prompt 251364 tok  rss 20296 MiB
+[serve mix48] t 13801 s  queued 6  prefill 21  decode 19  done 176/288  gen 23745 tok  prompt 252374 tok  rss 20296 MiB
+[serve mix48] t 13864 s  queued 5  prefill 22  decode 18  done 177/288  gen 23824 tok  prompt 253384 tok  rss 20296 MiB
+[serve mix48] t 13924 s  queued 5  prefill 21  decode 19  done 177/288  gen 23914 tok  prompt 254511 tok  rss 20296 MiB
+[serve mix48] t 13980 s  queued 6  prefill 21  decode 19  done 178/288  gen 23993 tok  prompt 255521 tok  rss 20296 MiB
+[serve mix48] t 14043 s  queued 6  prefill 22  decode 18  done 179/288  gen 24072 tok  prompt 256530 tok  rss 20296 MiB
+[serve mix48] t 14101 s  queued 6  prefill 21  decode 19  done 179/288  gen 24156 tok  prompt 257599 tok  rss 20296 MiB
+[serve mix48] t 14160 s  queued 5  prefill 22  decode 18  done 180/288  gen 24225 tok  prompt 258490 tok  rss 20296 MiB
+[serve mix48] t 14220 s  queued 4  prefill 22  decode 18  done 181/288  gen 24315 tok  prompt 259618 tok  rss 20296 MiB
+[serve mix48] t 14281 s  queued 4  prefill 21  decode 19  done 181/288  gen 24393 tok  prompt 260629 tok  rss 20296 MiB
+[serve mix48] t 14341 s  queued 3  prefill 22  decode 18  done 182/288  gen 24471 tok  prompt 261639 tok  rss 20296 MiB
+[serve mix48] t 14400 s  queued 2  prefill 22  decode 18  done 183/288  gen 24553 tok  prompt 262709 tok  rss 20297 MiB
+[serve mix48] t 14461 s  queued 2  prefill 22  decode 18  done 183/288  gen 24625 tok  prompt 263661 tok  rss 20297 MiB
+[serve mix48] t 14522 s  queued 2  prefill 22  decode 18  done 184/288  gen 24712 tok  prompt 264792 tok  rss 20297 MiB
+[serve mix48] t 14582 s  queued 2  prefill 22  decode 17  done 185/288  gen 24784 tok  prompt 265744 tok  rss 20297 MiB
+[serve mix48] t 14641 s  queued 2  prefill 22  decode 18  done 185/288  gen 24866 tok  prompt 266815 tok  rss 20297 MiB
+[serve mix48] t 14703 s  queued 2  prefill 22  decode 18  done 186/288  gen 24947 tok  prompt 267886 tok  rss 20297 MiB
+[serve mix48] t 14762 s  queued 2  prefill 22  decode 18  done 186/288  gen 25019 tok  prompt 268838 tok  rss 20297 MiB
+[serve mix48] t 14823 s  queued 2  prefill 22  decode 18  done 187/288  gen 25103 tok  prompt 269972 tok  rss 20297 MiB
+[serve mix48] t 14882 s  queued 3  prefill 23  decode 17  done 188/288  gen 25170 tok  prompt 270865 tok  rss 20297 MiB
+[serve mix48] t 14942 s  queued 3  prefill 22  decode 18  done 188/288  gen 25255 tok  prompt 271997 tok  rss 20297 MiB
+[serve mix48] t 15003 s  queued 4  prefill 22  decode 18  done 189/288  gen 25330 tok  prompt 273011 tok  rss 20297 MiB
+[serve mix48] t 15062 s  queued 3  prefill 23  decode 17  done 190/288  gen 25406 tok  prompt 274023 tok  rss 20297 MiB
+[serve mix48] t 15122 s  queued 3  prefill 22  decode 18  done 190/288  gen 25484 tok  prompt 275097 tok  rss 20297 MiB
+[serve mix48] t 15183 s  queued 2  prefill 23  decode 17  done 191/288  gen 25554 tok  prompt 276052 tok  rss 20297 MiB
+[serve mix48] t 15244 s  queued 2  prefill 23  decode 17  done 192/288  gen 25639 tok  prompt 277185 tok  rss 20297 MiB
+[serve mix48] t 15301 s  queued 2  prefill 23  decode 17  done 192/288  gen 25702 tok  prompt 278081 tok  rss 20297 MiB
+[serve mix48] t 15363 s  queued 2  prefill 23  decode 17  done 193/288  gen 25787 tok  prompt 279213 tok  rss 20297 MiB
+[serve mix48] t 15421 s  queued 3  prefill 22  decode 18  done 193/288  gen 25860 tok  prompt 280228 tok  rss 20297 MiB
+[serve mix48] t 15483 s  queued 3  prefill 23  decode 17  done 194/288  gen 25934 tok  prompt 281243 tok  rss 20297 MiB
+[serve mix48] t 15541 s  queued 4  prefill 22  decode 17  done 195/288  gen 26013 tok  prompt 282317 tok  rss 20297 MiB
+[serve mix48] t 15603 s  queued 5  prefill 23  decode 17  done 195/288  gen 26081 tok  prompt 283273 tok  rss 20297 MiB
+[serve mix48] t 15664 s  queued 6  prefill 23  decode 17  done 196/288  gen 26165 tok  prompt 284406 tok  rss 20297 MiB
+[serve mix48] t 15720 s  queued 7  prefill 22  decode 18  done 196/288  gen 26234 tok  prompt 285362 tok  rss 20297 MiB
+[serve mix48] t 15784 s  queued 6  prefill 23  decode 17  done 197/288  gen 26311 tok  prompt 286437 tok  rss 20297 MiB
+[serve mix48] t 15842 s  queued 5  prefill 23  decode 17  done 198/288  gen 26389 tok  prompt 287512 tok  rss 20297 MiB
+[serve mix48] t 15904 s  queued 6  prefill 23  decode 17  done 198/288  gen 26457 tok  prompt 288468 tok  rss 20297 MiB
+[serve mix48] t 15960 s  queued 5  prefill 23  decode 17  done 199/288  gen 26536 tok  prompt 289543 tok  rss 20297 MiB
+[serve mix48] t 16021 s  queued 6  prefill 23  decode 17  done 199/288  gen 26604 tok  prompt 290499 tok  rss 20297 MiB
+[serve mix48] t 16083 s  queued 6  prefill 23  decode 17  done 200/288  gen 26687 tok  prompt 291632 tok  rss 20297 MiB
+[serve mix48] t 16143 s  queued 6  prefill 22  decode 17  done 201/288  gen 26765 tok  prompt 292707 tok  rss 20297 MiB
+[serve mix48] t 16203 s  queued 5  prefill 23  decode 17  done 201/288  gen 26833 tok  prompt 293663 tok  rss 20297 MiB
+[serve mix48] t 16261 s  queued 4  prefill 23  decode 17  done 202/288  gen 26912 tok  prompt 294738 tok  rss 20297 MiB
+[serve mix48] t 16320 s  queued 6  prefill 23  decode 17  done 202/288  gen 26975 tok  prompt 295634 tok  rss 20297 MiB
+[serve mix48] t 16384 s  queued 5  prefill 23  decode 17  done 203/288  gen 27062 tok  prompt 296828 tok  rss 20297 MiB
+[serve mix48] t 16440 s  queued 6  prefill 22  decode 18  done 203/288  gen 27131 tok  prompt 297783 tok  rss 20297 MiB
+[serve mix48] t 16504 s  queued 5  prefill 23  decode 17  done 204/288  gen 27208 tok  prompt 298859 tok  rss 20297 MiB
+[serve mix48] t 16562 s  queued 5  prefill 23  decode 17  done 205/288  gen 27288 tok  prompt 299933 tok  rss 20297 MiB
+[serve mix48] t 16623 s  queued 5  prefill 23  decode 17  done 205/288  gen 27356 tok  prompt 300889 tok  rss 20297 MiB
+[serve mix48] t 16684 s  queued 5  prefill 23  decode 17  done 206/288  gen 27439 tok  prompt 302022 tok  rss 20297 MiB
+[serve mix48] t 16742 s  queued 6  prefill 22  decode 18  done 206/288  gen 27508 tok  prompt 302978 tok  rss 20297 MiB
+[serve mix48] t 16804 s  queued 6  prefill 23  decode 17  done 207/288  gen 27585 tok  prompt 304053 tok  rss 20297 MiB
+[serve mix48] t 16861 s  queued 7  prefill 22  decode 17  done 208/288  gen 27659 tok  prompt 305068 tok  rss 20297 MiB
+[serve mix48] t 16920 s  queued 6  prefill 23  decode 17  done 208/288  gen 27727 tok  prompt 306024 tok  rss 20297 MiB
+[serve mix48] t 16981 s  queued 5  prefill 23  decode 17  done 209/288  gen 27805 tok  prompt 307100 tok  rss 20297 MiB
+[serve mix48] t 17042 s  queued 7  prefill 23  decode 17  done 209/288  gen 27873 tok  prompt 308056 tok  rss 20297 MiB
+[serve mix48] t 17102 s  queued 6  prefill 23  decode 17  done 210/288  gen 27954 tok  prompt 309191 tok  rss 20297 MiB
+[serve mix48] t 17160 s  queued 7  prefill 23  decode 17  done 210/288  gen 28018 tok  prompt 310087 tok  rss 20297 MiB
+[serve mix48] t 17221 s  queued 6  prefill 23  decode 17  done 211/288  gen 28100 tok  prompt 311222 tok  rss 20297 MiB
+[serve mix48] t 17282 s  queued 6  prefill 23  decode 17  done 212/288  gen 28179 tok  prompt 312297 tok  rss 20297 MiB
+[serve mix48] t 17341 s  queued 6  prefill 23  decode 17  done 212/288  gen 28247 tok  prompt 313253 tok  rss 20297 MiB
+[serve mix48] t 17402 s  queued 5  prefill 23  decode 17  done 213/288  gen 28329 tok  prompt 314387 tok  rss 20297 MiB
+[serve mix48] t 17461 s  queued 6  prefill 23  decode 17  done 213/288  gen 28393 tok  prompt 315283 tok  rss 20297 MiB
+[serve mix48] t 17521 s  queued 6  prefill 23  decode 17  done 214/288  gen 28475 tok  prompt 316418 tok  rss 20297 MiB
+[serve mix48] t 17580 s  queued 6  prefill 22  decode 17  done 215/288  gen 28549 tok  prompt 317434 tok  rss 20297 MiB
+[serve mix48] t 17641 s  queued 7  prefill 23  decode 17  done 215/288  gen 28621 tok  prompt 318450 tok  rss 20297 MiB
+[serve mix48] t 17703 s  queued 7  prefill 23  decode 17  done 216/288  gen 28702 tok  prompt 319585 tok  rss 20297 MiB
+[serve mix48] t 17761 s  queued 8  prefill 23  decode 17  done 216/288  gen 28766 tok  prompt 320481 tok  rss 20297 MiB
+[serve mix48] t 17821 s  queued 7  prefill 23  decode 17  done 217/288  gen 28847 tok  prompt 321617 tok  rss 20297 MiB
+[serve mix48] t 17882 s  queued 8  prefill 22  decode 18  done 217/288  gen 28921 tok  prompt 322633 tok  rss 20297 MiB
+[serve mix48] t 17943 s  queued 8  prefill 23  decode 17  done 218/288  gen 28998 tok  prompt 323707 tok  rss 20297 MiB
+[serve mix48] t 18002 s  queued 7  prefill 23  decode 17  done 219/288  gen 29076 tok  prompt 324782 tok  rss 20297 MiB
+[serve mix48] t 18063 s  queued 8  prefill 23  decode 17  done 219/288  gen 29144 tok  prompt 325738 tok  rss 20297 MiB
+[serve mix48] t 18122 s  queued 7  prefill 23  decode 17  done 220/288  gen 29221 tok  prompt 326814 tok  rss 20297 MiB
+[serve mix48] t 18180 s  queued 7  prefill 23  decode 17  done 220/288  gen 29285 tok  prompt 327710 tok  rss 20297 MiB
+[serve mix48] t 18241 s  queued 7  prefill 23  decode 17  done 221/288  gen 29367 tok  prompt 328846 tok  rss 20297 MiB
+[serve mix48] t 18302 s  queued 7  prefill 23  decode 17  done 221/288  gen 29430 tok  prompt 329742 tok  rss 20297 MiB
+[serve mix48] t 18363 s  queued 6  prefill 23  decode 17  done 222/288  gen 29511 tok  prompt 330878 tok  rss 20297 MiB
+[serve mix48] t 18424 s  queued 5  prefill 24  decode 16  done 223/288  gen 29574 tok  prompt 331776 tok  rss 20297 MiB
+[serve mix48] t 18481 s  queued 5  prefill 23  decode 17  done 223/288  gen 29650 tok  prompt 332852 tok  rss 20297 MiB
+[serve mix48] t 18542 s  queued 4  prefill 23  decode 17  done 224/288  gen 29722 tok  prompt 333869 tok  rss 20297 MiB
+[serve mix48] t 18602 s  queued 5  prefill 23  decode 17  done 224/288  gen 29794 tok  prompt 334885 tok  rss 20297 MiB
+[serve mix48] t 18662 s  queued 4  prefill 23  decode 17  done 225/288  gen 29865 tok  prompt 335903 tok  rss 20297 MiB
+[serve mix48] t 18723 s  queued 4  prefill 23  decode 17  done 225/288  gen 29937 tok  prompt 336919 tok  rss 20297 MiB
+[serve mix48] t 18782 s  queued 3  prefill 23  decode 17  done 226/288  gen 30014 tok  prompt 337996 tok  rss 20297 MiB
+[serve mix48] t 18841 s  queued 3  prefill 23  decode 17  done 226/288  gen 30077 tok  prompt 338892 tok  rss 20297 MiB
+[serve mix48] t 18902 s  queued 3  prefill 23  decode 17  done 227/288  gen 30158 tok  prompt 340028 tok  rss 20297 MiB
+[serve mix48] t 18963 s  queued 4  prefill 24  decode 16  done 228/288  gen 30221 tok  prompt 340926 tok  rss 20297 MiB
+[serve mix48] t 19020 s  queued 5  prefill 23  decode 17  done 228/288  gen 30297 tok  prompt 342002 tok  rss 20297 MiB
+[serve mix48] t 19081 s  queued 4  prefill 24  decode 16  done 229/288  gen 30359 tok  prompt 342901 tok  rss 20297 MiB
+[serve mix48] t 19141 s  queued 5  prefill 23  decode 17  done 229/288  gen 30439 tok  prompt 344037 tok  rss 20297 MiB
+[serve mix48] t 19203 s  queued 5  prefill 24  decode 16  done 230/288  gen 30500 tok  prompt 344937 tok  rss 20297 MiB
+[serve mix48] t 19263 s  queued 4  prefill 24  decode 16  done 231/288  gen 30580 tok  prompt 346074 tok  rss 20297 MiB
+[serve mix48] t 19320 s  queued 4  prefill 23  decode 17  done 231/288  gen 30645 tok  prompt 347033 tok  rss 20297 MiB
+[serve mix48] t 19381 s  queued 3  prefill 24  decode 16  done 232/288  gen 30717 tok  prompt 348050 tok  rss 20297 MiB
+[serve mix48] t 19441 s  queued 3  prefill 23  decode 17  done 232/288  gen 30786 tok  prompt 349069 tok  rss 20297 MiB
+[serve mix48] t 19502 s  queued 4  prefill 24  decode 16  done 233/288  gen 30857 tok  prompt 350087 tok  rss 20297 MiB
+[serve mix48] t 19563 s  queued 4  prefill 23  decode 17  done 233/288  gen 30931 tok  prompt 351165 tok  rss 20297 MiB
+[serve mix48] t 19623 s  queued 4  prefill 24  decode 16  done 234/288  gen 30996 tok  prompt 352125 tok  rss 20297 MiB
+[serve mix48] t 19680 s  queued 4  prefill 24  decode 16  done 235/288  gen 31066 tok  prompt 353144 tok  rss 20297 MiB
+[serve mix48] t 19740 s  queued 7  prefill 24  decode 16  done 235/288  gen 31130 tok  prompt 354104 tok  rss 20297 MiB
+[serve mix48] t 19801 s  queued 6  prefill 24  decode 16  done 236/288  gen 31203 tok  prompt 355184 tok  rss 20297 MiB
+[serve mix48] t 19862 s  queued 6  prefill 24  decode 16  done 236/288  gen 31267 tok  prompt 356144 tok  rss 20297 MiB
+[serve mix48] t 19921 s  queued 6  prefill 24  decode 16  done 237/288  gen 31340 tok  prompt 357224 tok  rss 20297 MiB
+[serve mix48] t 19984 s  queued 6  prefill 24  decode 16  done 237/288  gen 31404 tok  prompt 358184 tok  rss 20297 MiB
+[serve mix48] t 20042 s  queued 5  prefill 24  decode 16  done 238/288  gen 31476 tok  prompt 359265 tok  rss 20297 MiB
+[serve mix48] t 20102 s  queued 5  prefill 24  decode 16  done 238/288  gen 31536 tok  prompt 360165 tok  rss 20297 MiB
+[serve mix48] t 20161 s  queued 4  prefill 24  decode 16  done 239/288  gen 31608 tok  prompt 361246 tok  rss 20297 MiB
+[serve mix48] t 20220 s  queued 4  prefill 24  decode 16  done 239/288  gen 31668 tok  prompt 362146 tok  rss 20297 MiB
+[serve mix48] t 20281 s  queued 3  prefill 24  decode 16  done 240/288  gen 31744 tok  prompt 363287 tok  rss 20297 MiB
+[serve mix48] t 20341 s  queued 3  prefill 24  decode 16  done 240/288  gen 31804 tok  prompt 364187 tok  rss 20297 MiB
+[serve mix48] t 20402 s  queued 2  prefill 24  decode 16  done 241/288  gen 31879 tok  prompt 365329 tok  rss 20297 MiB
+[serve mix48] t 20463 s  queued 2  prefill 24  decode 15  done 242/288  gen 31939 tok  prompt 366229 tok  rss 20297 MiB
+[serve mix48] t 20523 s  queued 2  prefill 24  decode 16  done 242/288  gen 32014 tok  prompt 367371 tok  rss 20297 MiB
+[serve mix48] t 20580 s  queued 1  prefill 25  decode 15  done 243/288  gen 32069 tok  prompt 368212 tok  rss 20297 MiB
+[serve mix48] t 20640 s  queued 3  prefill 24  decode 16  done 243/288  gen 32145 tok  prompt 369353 tok  rss 20297 MiB
+[serve mix48] t 20701 s  queued 2  prefill 25  decode 15  done 244/288  gen 32203 tok  prompt 370256 tok  rss 20297 MiB
+[serve mix48] t 20761 s  queued 2  prefill 24  decode 16  done 244/288  gen 32279 tok  prompt 371396 tok  rss 20297 MiB
+[serve mix48] t 20822 s  queued 2  prefill 25  decode 15  done 245/288  gen 32341 tok  prompt 372359 tok  rss 20297 MiB
+[serve mix48] t 20883 s  queued 2  prefill 24  decode 16  done 245/288  gen 32413 tok  prompt 373439 tok  rss 20297 MiB
+[serve mix48] t 20941 s  queued 1  prefill 24  decode 16  done 246/288  gen 32475 tok  prompt 374402 tok  rss 20297 MiB
+[serve mix48] t 21000 s  queued 1  prefill 24  decode 16  done 246/288  gen 32543 tok  prompt 375422 tok  rss 20297 MiB
+[serve mix48] t 21062 s  queued 0  prefill 24  decode 16  done 247/288  gen 32609 tok  prompt 376445 tok  rss 20298 MiB
+[serve mix48] t 21121 s  queued 0  prefill 24  decode 15  done 248/288  gen 32677 tok  prompt 377466 tok  rss 20298 MiB
+[serve mix48] t 21181 s  queued 0  prefill 23  decode 16  done 248/288  gen 32742 tok  prompt 378489 tok  rss 20298 MiB
+[serve mix48] t 21242 s  queued 0  prefill 23  decode 15  done 249/288  gen 32814 tok  prompt 379570 tok  rss 20298 MiB
+[serve mix48] t 21302 s  queued 0  prefill 22  decode 16  done 249/288  gen 32887 tok  prompt 380713 tok  rss 20298 MiB
+[serve mix48] t 21363 s  queued 0  prefill 22  decode 15  done 250/288  gen 32954 tok  prompt 381735 tok  rss 20298 MiB
+[serve mix48] t 21421 s  queued 0  prefill 21  decode 16  done 250/288  gen 33028 tok  prompt 382877 tok  rss 20298 MiB
+[serve mix48] t 21480 s  queued 0  prefill 21  decode 15  done 251/288  gen 33090 tok  prompt 383839 tok  rss 20298 MiB
+[serve mix48] t 21541 s  queued 0  prefill 21  decode 16  done 251/288  gen 33169 tok  prompt 385041 tok  rss 20298 MiB
+[serve mix48] t 21601 s  queued 0  prefill 21  decode 15  done 252/288  gen 33234 tok  prompt 386064 tok  rss 20298 MiB
+[serve mix48] t 21661 s  queued 0  prefill 20  decode 16  done 252/288  gen 33310 tok  prompt 387205 tok  rss 20299 MiB
+[serve mix48] t 21721 s  queued 0  prefill 19  decode 16  done 253/288  gen 33379 tok  prompt 388289 tok  rss 20299 MiB
+[serve mix48] t 21782 s  queued 0  prefill 19  decode 15  done 254/288  gen 33451 tok  prompt 389370 tok  rss 20299 MiB
+[serve mix48] t 21841 s  queued 0  prefill 18  decode 16  done 254/288  gen 33525 tok  prompt 390512 tok  rss 20299 MiB
+[serve mix48] t 21902 s  queued 0  prefill 18  decode 15  done 255/288  gen 33592 tok  prompt 391533 tok  rss 20300 MiB
+[serve mix48] t 21963 s  queued 0  prefill 17  decode 16  done 255/288  gen 33671 tok  prompt 392735 tok  rss 20300 MiB
+[serve mix48] t 22022 s  queued 0  prefill 17  decode 15  done 256/288  gen 33734 tok  prompt 393697 tok  rss 20300 MiB
+[serve mix48] t 22083 s  queued 0  prefill 16  decode 16  done 256/288  gen 33813 tok  prompt 394898 tok  rss 20300 MiB
+[serve mix48] t 22141 s  queued 0  prefill 15  decode 16  done 257/288  gen 33880 tok  prompt 395921 tok  rss 20300 MiB
+[serve mix48] t 22202 s  queued 0  prefill 15  decode 16  done 257/288  gen 33955 tok  prompt 397061 tok  rss 20301 MiB
+[serve mix48] t 22260 s  queued 0  prefill 14  decode 16  done 258/288  gen 34025 tok  prompt 398144 tok  rss 20301 MiB
+[serve mix48] t 22322 s  queued 0  prefill 14  decode 15  done 259/288  gen 34096 tok  prompt 399225 tok  rss 20301 MiB
+[serve mix48] t 22381 s  queued 0  prefill 13  decode 16  done 259/288  gen 34170 tok  prompt 400368 tok  rss 20301 MiB
+[serve mix48] t 22443 s  queued 0  prefill 13  decode 15  done 260/288  gen 34237 tok  prompt 401390 tok  rss 20301 MiB
+[serve mix48] t 22501 s  queued 0  prefill 12  decode 16  done 260/288  gen 34311 tok  prompt 402532 tok  rss 20301 MiB
+[serve mix48] t 22560 s  queued 0  prefill 12  decode 15  done 261/288  gen 34373 tok  prompt 403495 tok  rss 20302 MiB
+[serve mix48] t 22620 s  queued 0  prefill 11  decode 16  done 261/288  gen 34452 tok  prompt 404696 tok  rss 20302 MiB
+[serve mix48] t 22681 s  queued 0  prefill 10  decode 16  done 262/288  gen 34522 tok  prompt 405780 tok  rss 20302 MiB
+[serve mix48] t 22743 s  queued 0  prefill 10  decode 15  done 263/288  gen 34597 tok  prompt 406920 tok  rss 20302 MiB
+[serve mix48] t 22800 s  queued 0  prefill 9  decode 16  done 263/288  gen 34666 tok  prompt 408004 tok  rss 20302 MiB
+[serve mix48] t 22862 s  queued 0  prefill 9  decode 15  done 264/288  gen 34738 tok  prompt 409085 tok  rss 20302 MiB
+[serve mix48] t 22920 s  queued 0  prefill 8  decode 16  done 264/288  gen 34812 tok  prompt 410227 tok  rss 20302 MiB
+[serve mix48] t 22981 s  queued 0  prefill 8  decode 15  done 265/288  gen 34879 tok  prompt 411249 tok  rss 20302 MiB
+[serve mix48] t 23041 s  queued 0  prefill 7  decode 16  done 265/288  gen 34958 tok  prompt 412450 tok  rss 20303 MiB
+[serve mix48] t 23102 s  queued 0  prefill 7  decode 15  done 266/288  gen 35024 tok  prompt 413473 tok  rss 20303 MiB
+[serve mix48] t 23161 s  queued 0  prefill 6  decode 16  done 266/288  gen 35100 tok  prompt 414613 tok  rss 20303 MiB
+[serve mix48] t 23223 s  queued 0  prefill 5  decode 16  done 267/288  gen 35174 tok  prompt 415756 tok  rss 20303 MiB
+[serve mix48] t 23283 s  queued 0  prefill 5  decode 15  done 268/288  gen 35246 tok  prompt 416836 tok  rss 20303 MiB
+[serve mix48] t 23342 s  queued 0  prefill 4  decode 16  done 268/288  gen 35320 tok  prompt 417979 tok  rss 20303 MiB
+[serve mix48] t 23403 s  queued 0  prefill 4  decode 15  done 269/288  gen 35388 tok  prompt 419000 tok  rss 20303 MiB
+[serve mix48] t 23460 s  queued 0  prefill 3  decode 16  done 269/288  gen 35462 tok  prompt 420142 tok  rss 20303 MiB
+[serve mix48] t 23522 s  queued 0  prefill 3  decode 15  done 270/288  gen 35528 tok  prompt 421165 tok  rss 20303 MiB
+[serve mix48] t 23582 s  queued 0  prefill 2  decode 16  done 270/288  gen 35607 tok  prompt 422366 tok  rss 20304 MiB
+[serve mix48] t 23640 s  queued 0  prefill 0  decode 17  done 271/288  gen 35678 tok  prompt 423218 tok  rss 20304 MiB
+[serve mix48] t 23700 s  queued 0  prefill 0  decode 13  done 275/288  gen 36174 tok  prompt 423218 tok  rss 20304 MiB
+[serve mix48] t 23760 s  queued 0  prefill 0  decode 10  done 278/288  gen 36503 tok  prompt 423218 tok  rss 20304 MiB
+[serve mix48] t 23820 s  queued 0  prefill 0  decode 5  done 283/288  gen 36772 tok  prompt 423218 tok  rss 20304 MiB
+[serve mix48] run 23843.5 s | generated 36864 tok, 1.55 t/s | prompt 423218 tok | users done 288/288 | busy A 100%  B 94%
+[serve mix48] first-token wait s: n 288 mean 1747.58 p50 1811.50 p90 3059.32 p99 3425.60 max 3472.07
+[serve mix48] new users' token interval s: n 36576 mean 12.76 p50 12.94 p90 15.80 p99 16.63 max 23.97
+[serve mix48] conv: 48 conversations, 288 turns, 246 evictions, 238 re-prefills (359856 tok)
+[serve mix48] conv first-token wait s, turn 0:              n 48 mean 356.01 p50 388.34 p90 577.43 p99 744.08 max 744.08
+[serve mix48] conv first-token wait s, later turns, KV kept: n 2 mean 1483.12 p50 2118.42 p90 2118.42 p99 2118.42 max 2118.42
+[serve mix48] conv first-token wait s, later turns, re-prefill: n 238 mean 2030.46 p50 2093.82 p90 3108.63 p99 3461.26 max 3472.07
+[serve mix48] conv turn time s (arrival to last token), later turns: n 240 mean 3670.00 p50 3725.52 p90 4797.52 p99 5139.72 max 5152.64
+[serve mix48 conv 0] tokens 2088 hash 8f6a0366fcb0f9c7
+[serve mix48 conv 1] tokens 2088 hash bd039cc440790d84
+[serve mix48 conv 2] tokens 2088 hash 77ceda596a5b378a
+[serve mix48 conv 3] tokens 2088 hash 01cd7a0f72e14eab
+[serve mix48 conv 4] tokens 2088 hash 1d3b8bbfe2a0e3a5
+[serve mix48 conv 5] tokens 2088 hash 74f9882835542d56
+[serve mix48 conv 6] tokens 2088 hash 3b8f3b2b664afc02
+[serve mix48 conv 7] tokens 2088 hash d8813d8a9c22514b
+[serve mix48 conv 8] tokens 2088 hash 70067ddd7845f9f2
+[serve mix48 conv 9] tokens 2088 hash 246478f28e7d38d4
+[serve mix48 conv 10] tokens 2088 hash 9b0be681a99a16d3
+[serve mix48 conv 11] tokens 2088 hash 6a318f88af9a8c3a
+[serve mix48 conv 12] tokens 2088 hash 3d52a439c7582c31
+[serve mix48 conv 13] tokens 2088 hash 8ee1eb7db837bf99
+[serve mix48 conv 14] tokens 2088 hash 4770e404486739a4
+[serve mix48 conv 15] tokens 2088 hash 26ff4e47de45b142
+[serve mix48 conv 16] tokens 2088 hash 5dbd5977595d0e78
+[serve mix48 conv 17] tokens 2088 hash 33d479e49b7ae9e8
+[serve mix48 conv 18] tokens 2088 hash efd9e07a7b438509
+[serve mix48 conv 19] tokens 2088 hash 4e6237873cf1cb67
+[serve mix48 conv 20] tokens 2088 hash b0e75c9ed3971bf5
+[serve mix48 conv 21] tokens 2088 hash 6fb7f3feef2f88f9
+[serve mix48 conv 22] tokens 2088 hash b9ff05a61f476f6c
+[serve mix48 conv 23] tokens 2088 hash d15621d2f5f48f4e
+[serve mix48 conv 24] tokens 2088 hash f530a0aec668eaa3
+[serve mix48 conv 25] tokens 2088 hash 7df32fede98686e8
+[serve mix48 conv 26] tokens 2088 hash d1071ad3aea588d5
+[serve mix48 conv 27] tokens 2088 hash 84a01f531128c1c1
+[serve mix48 conv 28] tokens 2088 hash 9f8590f763586092
+[serve mix48 conv 29] tokens 2088 hash 9fcabb9f4ad7a01c
+[serve mix48 conv 30] tokens 2088 hash 6ea4f04a7c5cd21d
+[serve mix48 conv 31] tokens 2088 hash 095120239a46c152
+[serve mix48 conv 32] tokens 2088 hash c6590f38c2392b6b
+[serve mix48 conv 33] tokens 2088 hash dc3c4709764008b9
+[serve mix48 conv 34] tokens 2088 hash 74f9882835542d56
+[serve mix48 conv 35] tokens 2088 hash 7f60e16c7962346f
+[serve mix48 conv 36] tokens 2088 hash 520befaabbc768c6
+[serve mix48 conv 37] tokens 2088 hash 6482f6d302f94455
+[serve mix48 conv 38] tokens 2088 hash 246478f28e7d38d4
+[serve mix48 conv 39] tokens 2088 hash 9b0be681a99a16d3
+[serve mix48 conv 40] tokens 2088 hash fd71d2eab849a0d7
+[serve mix48 conv 41] tokens 2088 hash edda16d49acffd8c
+[serve mix48 conv 42] tokens 2088 hash cc5111d377fff473
+[serve mix48 conv 43] tokens 2088 hash f0685afe54c780e9
+[serve mix48 conv 44] tokens 2088 hash 91f7add356c3f833
+[serve mix48 conv 45] tokens 2088 hash 49593e1ea1a277c2
+[serve mix48 conv 46] tokens 2088 hash 33d479e49b7ae9e8
+[serve mix48 conv 47] tokens 2088 hash 8b39f464c2edc733

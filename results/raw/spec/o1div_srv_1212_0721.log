@@ -1,0 +1,39 @@
+# node: node2
+# commit: 330f0189c
+# start: 2026-12-12T07:21:01+00:00
+# governor: performance 
+# mem: used=675M cache=554M avail=31006M swap_used=0M 
+# cmd: OMP_WAIT_POLICY=ACTIVE taskset -c 0,1,6-11 /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server -m models/gemma-4-31B-it-Q4_0-embq4.gguf -np 1 -c 4096 -fa on -lm dio -t 8 --host 192.168.137.31 --port 8080 --no-webui > results/o1div_srv_1212_0721.out
+0.00.001.004 I srv  llama_server: initializing ...
+0.00.002.729 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.002.849 I srv  init_listene: The UI is disabled
+0.00.002.852 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.002.951 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.004.566 I srv    load_model: loading model 'models/gemma-4-31B-it-Q4_0-embq4.gguf'
+0.01.413.318 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.413.405 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.422.738 W load: '</s>' is a normal token here, removing it from EOG list
+8.26.523.797 I cmn          init: llama threadpool init, n_threads = 8
+8.28.052.682 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+8.28.061.483 I srv  server_run_i: model loaded
+8.28.061.530 I srv  server_on_li: listening on http://192.168.137.31:8080
+8.40.442.829 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+8.40.442.872 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+8.55.390.326 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    228, progress = 0.98, t =  14.95 s / 15.25 tokens per second
+8.55.903.687 I slot print_timing: id  0 | task 0 | prompt eval time =   15458.52 ms /   232 tokens (   66.63 ms per token,    15.01 tokens per second)
+8.55.903.704 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+8.55.903.706 I slot print_timing: id  0 | task 0 |       total time =   15458.52 ms /   233 tokens
+8.55.903.712 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+8.55.903.713 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+8.55.903.781 I slot      release: id  0 | task 0 | stop processing: n_tokens = 232, truncated = 0
+8.55.910.559 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.996 (> 0.100 thold), f_keep = 1.000
+8.55.910.708 I slot launch_slot_: id  0 | task 3 | processing task, is_child = 0
+9.11.050.605 I slot print_timing: id  0 | task 3 | prompt processing, n_tokens =    229, progress = 0.98, t =  15.14 s / 15.13 tokens per second
+9.11.561.914 I slot print_timing: id  0 | task 3 | prompt eval time =   15648.93 ms /   233 tokens (   67.16 ms per token,    14.89 tokens per second)
+9.11.562.002 I slot print_timing: id  0 | task 3 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+9.11.562.025 I slot print_timing: id  0 | task 3 |       total time =   15648.93 ms /   234 tokens
+9.11.562.044 I slot print_timing: id  0 | task 3 |    graphs reused =          1
+9.11.562.061 I slot print_timing: id  0 | task 3 |   graph reallocs =          0    /     0        (same size) / (changed size)
+9.11.562.469 I slot      release: id  0 | task 3 | stop processing: n_tokens = 233, truncated = 0
+9.20.481.855 I srv    operator(): operator(): cleaning up before exit...
+# exit=0 end: 2026-12-12T07:30:22+00:00

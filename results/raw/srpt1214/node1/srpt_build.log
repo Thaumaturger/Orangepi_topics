@@ -1,0 +1,8 @@
+[ 11%] Built target ggml-base
+[ 17%] Built target ggml-rpc
+[ 35%] Built target ggml-cpu
+[ 41%] Built target ggml
+[100%] Built target llama
+[100%] Building CXX object tools/pp-stage/CMakeFiles/llama-pp-stage.dir/pp-stage.cpp.o
+[100%] Linking CXX executable ../../bin/llama-pp-stage
+[100%] Built target llama-pp-stage

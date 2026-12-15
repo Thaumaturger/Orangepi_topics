@@ -1,0 +1,726 @@
+[rc2] ===== E4 48, DP + admission, 22 slots (04:59:26 UTC)
+[dp] === e4dpadm22_c48: np 22 ctx/slot 2304 swap 0 admit 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_conv48.csv (04:59:29 UTC)
+[dp] node1: {"status":"ok"} avail MiB 1824
+[dp] node2: {"status":"ok"} avail MiB 1811
+[dp] 288 turns in 48 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 48 conversations still running
+[dp] t 120 s, 48 conversations still running
+[dp] t 180 s, 48 conversations still running
+[dp] t 240 s, 48 conversations still running
+[dp] t 300 s, 48 conversations still running
+[dp] t 360 s, 48 conversations still running
+[dp] t 420 s, 48 conversations still running
+[dp] t 480 s, 48 conversations still running
+[dp] t 540 s, 48 conversations still running
+[dp] t 600 s, 48 conversations still running
+[dp] t 660 s, 48 conversations still running
+[dp] t 720 s, 48 conversations still running
+[dp] t 780 s, 48 conversations still running
+[dp] t 840 s, 48 conversations still running
+[dp] t 900 s, 48 conversations still running
+[dp] t 960 s, 48 conversations still running
+[dp] t 1020 s, 48 conversations still running
+[dp] t 1080 s, 48 conversations still running
+[dp] t 1140 s, 48 conversations still running
+[dp] t 1200 s, 48 conversations still running
+[dp] t 1260 s, 48 conversations still running
+[dp] t 1320 s, 48 conversations still running
+[dp] t 1380 s, 48 conversations still running
+[dp] t 1440 s, 48 conversations still running
+[dp] t 1500 s, 48 conversations still running
+[dp] t 1560 s, 48 conversations still running
+[dp] t 1620 s, 48 conversations still running
+[dp] t 1680 s, 48 conversations still running
+[dp] t 1740 s, 48 conversations still running
+[dp] t 1801 s, 48 conversations still running
+[dp] t 1861 s, 48 conversations still running
+[dp] t 1921 s, 48 conversations still running
+[dp] t 1981 s, 48 conversations still running
+[dp] t 2041 s, 48 conversations still running
+[dp] t 2101 s, 48 conversations still running
+[dp] t 2161 s, 48 conversations still running
+[dp] t 2221 s, 48 conversations still running
+[dp] t 2281 s, 48 conversations still running
+[dp] t 2341 s, 48 conversations still running
+[dp] t 2401 s, 48 conversations still running
+[dp] t 2461 s, 48 conversations still running
+[dp] t 2521 s, 48 conversations still running
+[dp] t 2581 s, 48 conversations still running
+[dp] t 2641 s, 48 conversations still running
+[dp] t 2701 s, 48 conversations still running
+[dp] t 2761 s, 48 conversations still running
+[dp] t 2821 s, 48 conversations still running
+[dp] t 2881 s, 48 conversations still running
+[dp] t 2941 s, 48 conversations still running
+[dp] t 3001 s, 48 conversations still running
+[dp] t 3061 s, 48 conversations still running
+[dp] t 3121 s, 48 conversations still running
+[dp] t 3181 s, 48 conversations still running
+[dp] t 3241 s, 48 conversations still running
+[dp] t 3301 s, 48 conversations still running
+[dp] t 3361 s, 48 conversations still running
+[dp] t 3421 s, 48 conversations still running
+[dp] t 3481 s, 48 conversations still running
+[dp] t 3541 s, 48 conversations still running
+[dp] t 3601 s, 48 conversations still running
+[dp] t 3661 s, 48 conversations still running
+[dp] t 3721 s, 48 conversations still running
+[dp] t 3781 s, 48 conversations still running
+[dp] t 3841 s, 48 conversations still running
+[dp] t 3901 s, 48 conversations still running
+[dp] t 3961 s, 48 conversations still running
+[dp] t 4021 s, 48 conversations still running
+[dp] t 4081 s, 48 conversations still running
+[dp] t 4141 s, 48 conversations still running
+[dp] t 4201 s, 48 conversations still running
+[dp] t 4261 s, 48 conversations still running
+[dp] t 4321 s, 48 conversations still running
+[dp] t 4381 s, 48 conversations still running
+[dp] t 4441 s, 48 conversations still running
+[dp] t 4501 s, 47 conversations still running
+[dp] t 4561 s, 46 conversations still running
+[dp] t 4621 s, 45 conversations still running
+[dp] t 4681 s, 45 conversations still running
+[dp] t 4741 s, 44 conversations still running
+[dp] t 4801 s, 44 conversations still running
+[dp] t 4861 s, 44 conversations still running
+[dp] t 4921 s, 43 conversations still running
+[dp] t 4981 s, 42 conversations still running
+[dp] t 5041 s, 42 conversations still running
+[dp] t 5101 s, 41 conversations still running
+[dp] t 5161 s, 36 conversations still running
+[dp] t 5221 s, 35 conversations still running
+[dp] t 5281 s, 35 conversations still running
+[dp] t 5341 s, 34 conversations still running
+[dp] t 5401 s, 33 conversations still running
+[dp] t 5461 s, 29 conversations still running
+[dp] t 5521 s, 29 conversations still running
+[dp] t 5581 s, 28 conversations still running
+[dp] t 5641 s, 25 conversations still running
+[dp] t 5701 s, 22 conversations still running
+[dp] t 5761 s, 19 conversations still running
+[dp] t 5821 s, 19 conversations still running
+[dp] t 5881 s, 19 conversations still running
+[dp] t 5941 s, 14 conversations still running
+[dp] t 6001 s, 11 conversations still running
+[dp] t 6061 s, 11 conversations still running
+[dp] t 6121 s, 11 conversations still running
+[dp] t 6181 s, 11 conversations still running
+[dp] t 6241 s, 11 conversations still running
+[dp] t 6301 s, 11 conversations still running
+[dp] t 6361 s, 10 conversations still running
+[dp] t 6421 s, 7 conversations still running
+[dp] t 6481 s, 4 conversations still running
+[dp] t 6541 s, 4 conversations still running
+[dp] t 6601 s, 4 conversations still running
+[dp] t 6661 s, 3 conversations still running
+[dp] t 6721 s, 3 conversations still running
+[dp] t 6781 s, 2 conversations still running
+[dp] t 6841 s, 2 conversations still running
+[dp] t 6901 s, 2 conversations still running
+[dp] t 6961 s, 2 conversations still running
+[dp] t 7021 s, 2 conversations still running
+[dp] t 7081 s, 2 conversations still running
+[dp] t 7141 s, 2 conversations still running
+[dp] t 7201 s, 2 conversations still running
+[dp] t 7262 s, 1 conversations still running
+[dp] t 7322 s, 1 conversations still running
+[dp] t 7382 s, 1 conversations still running
+[dp] t 7442 s, 1 conversations still running
+[dp] t 7502 s, 1 conversations still running
+[dp] t 7562 s, 1 conversations still running
+[dp] t 7622 s, 1 conversations still running
+[dp] t 7682 s, 1 conversations still running
+[dp] t 7742 s, 1 conversations still running
+[dp] t 7802 s, 1 conversations still running
+[dp] t 7862 s, 1 conversations still running
+[dp] done in 7911.6 s, 0 errors
+== node1 e4dpadm22_c48_srv_1212_0730.log
+# start: 2026-12-12T07:30:32+00:00
+0.00.003.152 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 22 * 2304 = 50688
+8.48.707.956 I srv    load_model: initializing, n_slots = 22, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-12T09:51:18+00:00
+min avail MiB 1500 tmax 77000 swap_kb max 0
+== node2 e4dpadm22_c48_srv_1212_0730.log
+# start: 2026-12-12T07:30:32+00:00
+0.00.002.779 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 22 * 2304 = 50688
+8.30.510.175 I srv    load_model: initializing, n_slots = 22, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-12T09:51:18+00:00
+min avail MiB 1496 tmax 78000 swap_kb max 0
+== ../raw/serve/e4dpadm22_c48_ev.csv: 288 turns arrived, 288 finished, run 7911.2 s, generated 36864 tok (4.66 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 48  mean 517.62  p50 323.50  p90 520.60  p95 2916.02  p99 3043.66  max 3043.66
+  first-token wait s, later, cache kept : n 240  mean 15.07  p50 10.89  p90 19.42  p95 29.82  p99 106.09  max 224.00
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 240  mean 15.07  p50 10.89  p90 19.42  p95 29.82  p99 106.09  max 224.00
+  turn time s (arrival to last token), later: n 240  mean 356.94  p50 353.39  p90 520.42  p95 601.14  p99 646.87  max 2059.84
+  token interval s                      : n 36576  mean 3.65  p50 2.19  p90 2.95  p95 9.24  p99 17.08  max 169.80
+  TPOT s/token per turn (first->last)   : n 288  mean 3.65  p50 2.80  p90 6.68  p95 11.82  p99 14.46  max 16.33
+  makespan (last turn finished) 7911.2 s; unfinished turns 0
+  turns in progress every 600 s: 0:0 600:21 1200:31 1800:48 2400:18 3000:27 3600:29 4200:30 4800:34 5400:27 6000:0 6600:1 7200:1 7800:0
+[dp] e4dpadm22_c48 done rc 0 (07:20:23 UTC)
+[rc2] ===== E4 64, DP + admission, 22 slots (07:20:23 UTC)
+[dp] === e4dpadm22_c64: np 22 ctx/slot 2304 swap 0 admit 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_conv64.csv (07:20:26 UTC)
+[dp] node1: {"status":"ok"} avail MiB 1820
+[dp] node2: {"status":"ok"} avail MiB 1822
+[dp] 384 turns in 64 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 64 conversations still running
+[dp] t 120 s, 64 conversations still running
+[dp] t 180 s, 64 conversations still running
+[dp] t 240 s, 64 conversations still running
+[dp] t 300 s, 64 conversations still running
+[dp] t 360 s, 64 conversations still running
+[dp] t 420 s, 64 conversations still running
+[dp] t 480 s, 64 conversations still running
+[dp] t 540 s, 64 conversations still running
+[dp] t 600 s, 64 conversations still running
+[dp] t 660 s, 64 conversations still running
+[dp] t 720 s, 64 conversations still running
+[dp] t 780 s, 64 conversations still running
+[dp] t 840 s, 64 conversations still running
+[dp] t 900 s, 64 conversations still running
+[dp] t 960 s, 64 conversations still running
+[dp] t 1020 s, 64 conversations still running
+[dp] t 1080 s, 64 conversations still running
+[dp] t 1140 s, 64 conversations still running
+[dp] t 1200 s, 64 conversations still running
+[dp] t 1260 s, 64 conversations still running
+[dp] t 1320 s, 64 conversations still running
+[dp] t 1380 s, 64 conversations still running
+[dp] t 1440 s, 64 conversations still running
+[dp] t 1500 s, 64 conversations still running
+[dp] t 1560 s, 64 conversations still running
+[dp] t 1620 s, 64 conversations still running
+[dp] t 1680 s, 64 conversations still running
+[dp] t 1740 s, 64 conversations still running
+[dp] t 1800 s, 64 conversations still running
+[dp] t 1860 s, 64 conversations still running
+[dp] t 1920 s, 64 conversations still running
+[dp] t 1980 s, 64 conversations still running
+[dp] t 2040 s, 64 conversations still running
+[dp] t 2101 s, 64 conversations still running
+[dp] t 2161 s, 64 conversations still running
+[dp] t 2221 s, 64 conversations still running
+[dp] t 2281 s, 64 conversations still running
+[dp] t 2341 s, 64 conversations still running
+[dp] t 2401 s, 64 conversations still running
+[dp] t 2461 s, 64 conversations still running
+[dp] t 2521 s, 64 conversations still running
+[dp] t 2581 s, 64 conversations still running
+[dp] t 2641 s, 64 conversations still running
+[dp] t 2701 s, 64 conversations still running
+[dp] t 2761 s, 64 conversations still running
+[dp] t 2821 s, 64 conversations still running
+[dp] t 2881 s, 64 conversations still running
+[dp] t 2941 s, 64 conversations still running
+[dp] t 3001 s, 64 conversations still running
+[dp] t 3061 s, 64 conversations still running
+[dp] t 3121 s, 64 conversations still running
+[dp] t 3181 s, 64 conversations still running
+[dp] t 3241 s, 64 conversations still running
+[dp] t 3301 s, 64 conversations still running
+[dp] t 3361 s, 64 conversations still running
+[dp] t 3421 s, 64 conversations still running
+[dp] t 3481 s, 64 conversations still running
+[dp] t 3541 s, 64 conversations still running
+[dp] t 3601 s, 64 conversations still running
+[dp] t 3661 s, 64 conversations still running
+[dp] t 3721 s, 64 conversations still running
+[dp] t 3781 s, 64 conversations still running
+[dp] t 3841 s, 64 conversations still running
+[dp] t 3901 s, 64 conversations still running
+[dp] t 3961 s, 64 conversations still running
+[dp] t 4021 s, 64 conversations still running
+[dp] t 4081 s, 64 conversations still running
+[dp] t 4141 s, 64 conversations still running
+[dp] t 4201 s, 64 conversations still running
+[dp] t 4261 s, 64 conversations still running
+[dp] t 4321 s, 64 conversations still running
+[dp] t 4381 s, 64 conversations still running
+[dp] t 4441 s, 64 conversations still running
+[dp] t 4501 s, 64 conversations still running
+[dp] t 4561 s, 63 conversations still running
+[dp] t 4621 s, 62 conversations still running
+[dp] t 4681 s, 62 conversations still running
+[dp] t 4741 s, 61 conversations still running
+[dp] t 4801 s, 60 conversations still running
+[dp] t 4861 s, 60 conversations still running
+[dp] t 4921 s, 58 conversations still running
+[dp] t 4981 s, 58 conversations still running
+[dp] t 5041 s, 58 conversations still running
+[dp] t 5101 s, 58 conversations still running
+[dp] t 5161 s, 58 conversations still running
+[dp] t 5221 s, 57 conversations still running
+[dp] t 5281 s, 57 conversations still running
+[dp] t 5341 s, 56 conversations still running
+[dp] t 5401 s, 54 conversations still running
+[dp] t 5461 s, 51 conversations still running
+[dp] t 5521 s, 51 conversations still running
+[dp] t 5581 s, 50 conversations still running
+[dp] t 5641 s, 50 conversations still running
+[dp] t 5701 s, 49 conversations still running
+[dp] t 5761 s, 49 conversations still running
+[dp] t 5821 s, 49 conversations still running
+[dp] t 5881 s, 49 conversations still running
+[dp] t 5941 s, 48 conversations still running
+[dp] t 6001 s, 48 conversations still running
+[dp] t 6061 s, 47 conversations still running
+[dp] t 6121 s, 46 conversations still running
+[dp] t 6181 s, 46 conversations still running
+[dp] t 6241 s, 45 conversations still running
+[dp] t 6301 s, 44 conversations still running
+[dp] t 6361 s, 44 conversations still running
+[dp] t 6421 s, 41 conversations still running
+[dp] t 6481 s, 38 conversations still running
+[dp] t 6541 s, 38 conversations still running
+[dp] t 6601 s, 37 conversations still running
+[dp] t 6661 s, 36 conversations still running
+[dp] t 6721 s, 35 conversations still running
+[dp] t 6781 s, 31 conversations still running
+[dp] t 6841 s, 29 conversations still running
+[dp] t 6901 s, 29 conversations still running
+[dp] t 6961 s, 28 conversations still running
+[dp] t 7021 s, 27 conversations still running
+[dp] t 7081 s, 25 conversations still running
+[dp] t 7141 s, 23 conversations still running
+[dp] t 7201 s, 21 conversations still running
+[dp] t 7261 s, 21 conversations still running
+[dp] t 7321 s, 20 conversations still running
+[dp] t 7381 s, 20 conversations still running
+[dp] t 7441 s, 20 conversations still running
+[dp] t 7501 s, 20 conversations still running
+[dp] t 7561 s, 20 conversations still running
+[dp] t 7621 s, 20 conversations still running
+[dp] t 7681 s, 20 conversations still running
+[dp] t 7741 s, 20 conversations still running
+[dp] t 7801 s, 20 conversations still running
+[dp] t 7861 s, 19 conversations still running
+[dp] t 7921 s, 19 conversations still running
+[dp] t 7981 s, 19 conversations still running
+[dp] t 8041 s, 19 conversations still running
+[dp] t 8101 s, 18 conversations still running
+[dp] t 8161 s, 18 conversations still running
+[dp] t 8221 s, 18 conversations still running
+[dp] t 8281 s, 18 conversations still running
+[dp] t 8341 s, 16 conversations still running
+[dp] t 8401 s, 15 conversations still running
+[dp] t 8461 s, 13 conversations still running
+[dp] t 8521 s, 13 conversations still running
+[dp] t 8581 s, 13 conversations still running
+[dp] t 8642 s, 13 conversations still running
+[dp] t 8702 s, 11 conversations still running
+[dp] t 8762 s, 10 conversations still running
+[dp] t 8822 s, 10 conversations still running
+[dp] t 8882 s, 10 conversations still running
+[dp] t 8942 s, 10 conversations still running
+[dp] t 9002 s, 10 conversations still running
+[dp] t 9062 s, 8 conversations still running
+[dp] t 9122 s, 7 conversations still running
+[dp] t 9182 s, 7 conversations still running
+[dp] t 9242 s, 5 conversations still running
+[dp] t 9302 s, 5 conversations still running
+[dp] t 9362 s, 5 conversations still running
+[dp] t 9422 s, 4 conversations still running
+[dp] t 9482 s, 3 conversations still running
+[dp] t 9542 s, 2 conversations still running
+[dp] t 9602 s, 2 conversations still running
+[dp] t 9662 s, 2 conversations still running
+[dp] t 9722 s, 2 conversations still running
+[dp] t 9782 s, 2 conversations still running
+[dp] t 9842 s, 2 conversations still running
+[dp] t 9902 s, 1 conversations still running
+[dp] t 9962 s, 1 conversations still running
+[dp] done in 9981.7 s, 0 errors
+== node1 e4dpadm22_c64_srv_1212_0951.log
+# start: 2026-12-12T09:51:28+00:00
+0.00.002.777 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 22 * 2304 = 50688
+9.00.805.763 I srv    load_model: initializing, n_slots = 22, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-12T12:46:55+00:00
+min avail MiB 1508 tmax 78000 swap_kb max 0
+== node2 e4dpadm22_c64_srv_1212_0951.log
+# start: 2026-12-12T09:51:28+00:00
+0.00.002.870 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 22 * 2304 = 50688
+8.27.589.252 I srv    load_model: initializing, n_slots = 22, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-12T12:46:55+00:00
+min avail MiB 1517 tmax 79000 swap_kb max 0
+== ../raw/serve/e4dpadm22_c64_ev.csv: 384 turns arrived, 384 finished, run 9976.8 s, generated 49152 tok (4.93 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 64  mean 1555.51  p50 621.08  p90 4141.08  p95 4345.20  p99 4540.65  max 4570.50
+  first-token wait s, later, cache kept : n 320  mean 19.62  p50 10.72  p90 26.81  p95 93.83  p99 120.21  max 223.93
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 320  mean 19.62  p50 10.72  p90 26.81  p95 93.83  p99 120.21  max 223.93
+  turn time s (arrival to last token), later: n 320  mean 411.13  p50 365.68  p90 875.30  p95 995.73  p99 1069.14  max 2060.33
+  token interval s                      : n 48768  mean 3.90  p50 2.36  p90 3.42  p95 9.32  p99 88.81  max 174.78
+  TPOT s/token per turn (first->last)   : n 384  mean 3.90  p50 2.94  p90 7.91  p95 10.52  p99 14.46  max 16.35
+  makespan (last turn finished) 9976.8 s; unfinished turns 0
+  turns in progress every 600 s: 0:0 600:25 1200:41 1800:64 2400:33 3000:44 3600:42 4200:50 4800:51 5400:49 6000:43 6600:24 7200:3 7800:5 8400:3 9000:7 9600:0
+[dp] e4dpadm22_c64 done rc 0 (10:16:00 UTC)
+[rc2] ===== E4 48, pipeline dmix48, repeat (10:16:00 UTC)
+[pp] === e4dmix_c48_r2: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 2304 --kv-type q8_0 --serve --trace results/traces/e4_conv48.csv --policies dmix48 --groups 4 --no-verify --events results/e4dmix_c48_r2_ev (10:16:02 UTC)
+e4dmix_c48_r2_first_1212_1247.log
+# start: 2026-12-12T12:47:08+00:00
+# exit=0 end: 2026-12-12T14:51:23+00:00
+[ctx] n_ctx 147456, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 26438 MiB
+[serve] trace results/traces/e4_conv48.csv: 288 users; warm 0 x 0 tok (own); groups 4; policies dmix48
+[serve dmix48] start: 0 warm users, 288 trace users, groups 4, in flight 4
+[serve dmix48] t 80 s  queued 0  prefill 1  decode 0  done 0/288  gen 0 tok  prompt 1000 tok  rss 26833 MiB
+[serve dmix48] t 126 s  queued 0  prefill 1  decode 1  done 0/288  gen 1 tok  prompt 2000 tok  rss 26833 MiB
+[serve dmix48] t 183 s  queued 0  prefill 1  decode 2  done 0/288  gen 9 tok  prompt 2951 tok  rss 26833 MiB
+[serve dmix48] t 241 s  queued 0  prefill 2  decode 4  done 0/288  gen 27 tok  prompt 4328 tok  rss 26833 MiB
+[serve dmix48] t 301 s  queued 0  prefill 4  decode 5  done 0/288  gen 55 tok  prompt 5690 tok  rss 26833 MiB
+[serve dmix48] t 362 s  queued 0  prefill 5  decode 6  done 0/288  gen 88 tok  prompt 7004 tok  rss 26834 MiB
+[serve dmix48] t 421 s  queued 0  prefill 7  decode 8  done 0/288  gen 130 tok  prompt 8386 tok  rss 26834 MiB
+[serve dmix48] t 483 s  queued 0  prefill 9  decode 9  done 0/288  gen 181 tok  prompt 9727 tok  rss 26834 MiB
+[serve dmix48] t 542 s  queued 0  prefill 9  decode 10  done 0/288  gen 235 tok  prompt 10986 tok  rss 26834 MiB
+[serve dmix48] t 602 s  queued 0  prefill 9  decode 12  done 0/288  gen 302 tok  prompt 12326 tok  rss 26835 MiB
+[serve dmix48] t 662 s  queued 0  prefill 9  decode 13  done 0/288  gen 373 tok  prompt 13632 tok  rss 26835 MiB
+[serve dmix48] t 723 s  queued 0  prefill 8  decode 14  done 0/288  gen 445 tok  prompt 14883 tok  rss 26835 MiB
+[serve dmix48] t 781 s  queued 0  prefill 7  decode 15  done 0/288  gen 530 tok  prompt 16116 tok  rss 26836 MiB
+[serve dmix48] t 842 s  queued 0  prefill 5  decode 17  done 0/288  gen 628 tok  prompt 17437 tok  rss 26836 MiB
+[serve dmix48] t 902 s  queued 0  prefill 5  decode 18  done 0/288  gen 724 tok  prompt 18677 tok  rss 26836 MiB
+[serve dmix48] t 961 s  queued 0  prefill 8  decode 19  done 0/288  gen 826 tok  prompt 19862 tok  rss 26837 MiB
+[serve dmix48] t 1022 s  queued 0  prefill 8  decode 20  done 0/288  gen 945 tok  prompt 21107 tok  rss 26837 MiB
+[serve dmix48] t 1082 s  queued 0  prefill 8  decode 22  done 0/288  gen 1068 tok  prompt 22348 tok  rss 26837 MiB
+[serve dmix48] t 1142 s  queued 0  prefill 7  decode 23  done 0/288  gen 1203 tok  prompt 23558 tok  rss 26837 MiB
+[serve dmix48] t 1200 s  queued 0  prefill 7  decode 24  done 0/288  gen 1333 tok  prompt 24711 tok  rss 26838 MiB
+[serve dmix48] t 1262 s  queued 0  prefill 9  decode 25  done 0/288  gen 1481 tok  prompt 25907 tok  rss 26838 MiB
+[serve dmix48] t 1320 s  queued 0  prefill 8  decode 26  done 0/288  gen 1624 tok  prompt 27000 tok  rss 26838 MiB
+[serve dmix48] t 1382 s  queued 0  prefill 8  decode 28  done 0/288  gen 1787 tok  prompt 28230 tok  rss 26839 MiB
+[serve dmix48] t 1441 s  queued 0  prefill 8  decode 29  done 0/288  gen 1956 tok  prompt 29373 tok  rss 26839 MiB
+[serve dmix48] t 1502 s  queued 0  prefill 10  decode 27  done 3/288  gen 2124 tok  prompt 30564 tok  rss 26839 MiB
+[serve dmix48] t 1561 s  queued 0  prefill 10  decode 27  done 4/288  gen 2275 tok  prompt 31694 tok  rss 26839 MiB
+[serve dmix48] t 1621 s  queued 0  prefill 12  decode 27  done 5/288  gen 2425 tok  prompt 32828 tok  rss 26840 MiB
+[serve dmix48] t 1681 s  queued 0  prefill 14  decode 27  done 6/288  gen 2588 tok  prompt 33962 tok  rss 26840 MiB
+[serve dmix48] t 1741 s  queued 0  prefill 13  decode 27  done 8/288  gen 2751 tok  prompt 35171 tok  rss 26840 MiB
+[serve dmix48] t 1801 s  queued 0  prefill 15  decode 27  done 9/288  gen 2903 tok  prompt 36354 tok  rss 26841 MiB
+[serve dmix48] t 1860 s  queued 0  prefill 15  decode 27  done 10/288  gen 3048 tok  prompt 37490 tok  rss 26841 MiB
+[serve dmix48] t 1920 s  queued 0  prefill 13  decode 27  done 12/288  gen 3211 tok  prompt 38625 tok  rss 26841 MiB
+[serve dmix48] t 1982 s  queued 0  prefill 12  decode 27  done 13/288  gen 3374 tok  prompt 39807 tok  rss 26841 MiB
+[serve dmix48] t 2042 s  queued 0  prefill 14  decode 27  done 14/288  gen 3538 tok  prompt 40937 tok  rss 26842 MiB
+[serve dmix48] t 2101 s  queued 0  prefill 14  decode 26  done 16/288  gen 3688 tok  prompt 42069 tok  rss 26842 MiB
+[serve dmix48] t 2160 s  queued 0  prefill 13  decode 27  done 17/288  gen 3842 tok  prompt 43214 tok  rss 26842 MiB
+[serve dmix48] t 2220 s  queued 0  prefill 13  decode 28  done 18/288  gen 4009 tok  prompt 44394 tok  rss 26843 MiB
+[serve dmix48] t 2281 s  queued 0  prefill 14  decode 28  done 19/288  gen 4174 tok  prompt 45573 tok  rss 26843 MiB
+[serve dmix48] t 2342 s  queued 0  prefill 14  decode 28  done 21/288  gen 4326 tok  prompt 46703 tok  rss 26843 MiB
+[serve dmix48] t 2401 s  queued 0  prefill 15  decode 28  done 22/288  gen 4497 tok  prompt 47829 tok  rss 26843 MiB
+[serve dmix48] t 2465 s  queued 0  prefill 8  decode 35  done 23/288  gen 4649 tok  prompt 48816 tok  rss 26844 MiB
+[serve dmix48] t 2520 s  queued 0  prefill 0  decode 42  done 25/288  gen 5028 tok  prompt 49235 tok  rss 26844 MiB
+[serve dmix48] t 2580 s  queued 0  prefill 0  decode 39  done 29/288  gen 5833 tok  prompt 49300 tok  rss 26844 MiB
+[serve dmix48] t 2641 s  queued 0  prefill 0  decode 35  done 33/288  gen 6704 tok  prompt 49300 tok  rss 26844 MiB
+[serve dmix48] t 2700 s  queued 0  prefill 0  decode 34  done 37/288  gen 7287 tok  prompt 49495 tok  rss 26844 MiB
+[serve dmix48] t 2760 s  queued 0  prefill 1  decode 32  done 41/288  gen 7925 tok  prompt 49690 tok  rss 26845 MiB
+[serve dmix48] t 2820 s  queued 0  prefill 0  decode 31  done 46/288  gen 8471 tok  prompt 49885 tok  rss 26845 MiB
+[serve dmix48] t 2884 s  queued 0  prefill 1  decode 24  done 55/288  gen 9101 tok  prompt 50080 tok  rss 26845 MiB
+[serve dmix48] t 2941 s  queued 0  prefill 2  decode 16  done 68/288  gen 9392 tok  prompt 50470 tok  rss 26845 MiB
+[serve dmix48] t 3000 s  queued 0  prefill 0  decode 24  done 68/288  gen 9643 tok  prompt 50860 tok  rss 26845 MiB
+[serve dmix48] t 3061 s  queued 0  prefill 1  decode 28  done 68/288  gen 10056 tok  prompt 51185 tok  rss 26845 MiB
+[serve dmix48] t 3121 s  queued 0  prefill 1  decode 29  done 71/288  gen 10568 tok  prompt 51445 tok  rss 26845 MiB
+[serve dmix48] t 3182 s  queued 0  prefill 1  decode 32  done 72/288  gen 11028 tok  prompt 51705 tok  rss 26846 MiB
+[serve dmix48] t 3241 s  queued 0  prefill 1  decode 31  done 75/288  gen 11654 tok  prompt 51835 tok  rss 26846 MiB
+[serve dmix48] t 3301 s  queued 0  prefill 0  decode 32  done 78/288  gen 12175 tok  prompt 52030 tok  rss 26846 MiB
+[serve dmix48] t 3365 s  queued 0  prefill 1  decode 31  done 82/288  gen 12764 tok  prompt 52290 tok  rss 26846 MiB
+[serve dmix48] t 3421 s  queued 0  prefill 0  decode 26  done 88/288  gen 13436 tok  prompt 52290 tok  rss 26846 MiB
+[serve dmix48] t 3481 s  queued 0  prefill 0  decode 24  done 94/288  gen 13867 tok  prompt 52550 tok  rss 26846 MiB
+[serve dmix48] t 3542 s  queued 0  prefill 1  decode 22  done 100/288  gen 14189 tok  prompt 52875 tok  rss 26846 MiB
+[serve dmix48] t 3602 s  queued 0  prefill 1  decode 23  done 104/288  gen 14538 tok  prompt 53200 tok  rss 26846 MiB
+[serve dmix48] t 3661 s  queued 0  prefill 0  decode 28  done 105/288  gen 14828 tok  prompt 53525 tok  rss 26847 MiB
+[serve dmix48] t 3721 s  queued 0  prefill 1  decode 32  done 105/288  gen 15150 tok  prompt 53848 tok  rss 26847 MiB
+[serve dmix48] t 3781 s  queued 0  prefill 0  decode 31  done 110/288  gen 15655 tok  prompt 54045 tok  rss 26847 MiB
+[serve dmix48] t 3841 s  queued 0  prefill 0  decode 32  done 113/288  gen 16114 tok  prompt 54305 tok  rss 26847 MiB
+[serve dmix48] t 3900 s  queued 0  prefill 0  decode 34  done 114/288  gen 16697 tok  prompt 54500 tok  rss 26847 MiB
+[serve dmix48] t 3961 s  queued 0  prefill 0  decode 33  done 116/288  gen 17357 tok  prompt 54565 tok  rss 26847 MiB
+[serve dmix48] t 4022 s  queued 0  prefill 1  decode 31  done 120/288  gen 17879 tok  prompt 54760 tok  rss 26847 MiB
+[serve dmix48] t 4087 s  queued 0  prefill 2  decode 27  done 127/288  gen 18388 tok  prompt 54989 tok  rss 26847 MiB
+[serve dmix48] t 4140 s  queued 0  prefill 0  decode 31  done 131/288  gen 18657 tok  prompt 55410 tok  rss 26847 MiB
+[serve dmix48] t 4200 s  queued 0  prefill 0  decode 31  done 134/288  gen 19123 tok  prompt 55605 tok  rss 26847 MiB
+[serve dmix48] t 4262 s  queued 0  prefill 3  decode 27  done 141/288  gen 19497 tok  prompt 55982 tok  rss 26847 MiB
+[serve dmix48] t 4321 s  queued 0  prefill 2  decode 28  done 144/288  gen 19923 tok  prompt 56190 tok  rss 26847 MiB
+[serve dmix48] t 4381 s  queued 0  prefill 0  decode 30  done 148/288  gen 20387 tok  prompt 56450 tok  rss 26847 MiB
+[serve dmix48] t 4442 s  queued 0  prefill 1  decode 33  done 148/288  gen 20795 tok  prompt 56710 tok  rss 26848 MiB
+[serve dmix48] t 4500 s  queued 0  prefill 0  decode 35  done 149/288  gen 21312 tok  prompt 56840 tok  rss 26848 MiB
+[serve dmix48] t 4561 s  queued 0  prefill 0  decode 35  done 151/288  gen 21804 tok  prompt 56970 tok  rss 26848 MiB
+[serve dmix48] t 4621 s  queued 0  prefill 0  decode 33  done 154/288  gen 22458 tok  prompt 57035 tok  rss 26848 MiB
+[serve dmix48] t 4680 s  queued 0  prefill 1  decode 28  done 162/288  gen 22846 tok  prompt 57295 tok  rss 26848 MiB
+[serve dmix48] t 4745 s  queued 0  prefill 1  decode 30  done 165/288  gen 23280 tok  prompt 57620 tok  rss 26848 MiB
+[serve dmix48] t 4801 s  queued 0  prefill 0  decode 26  done 171/288  gen 23722 tok  prompt 57685 tok  rss 26848 MiB
+[serve dmix48] t 4861 s  queued 0  prefill 2  decode 25  done 177/288  gen 23991 tok  prompt 58126 tok  rss 26848 MiB
+[serve dmix48] t 4921 s  queued 0  prefill 0  decode 31  done 178/288  gen 24272 tok  prompt 58465 tok  rss 26848 MiB
+[serve dmix48] t 4981 s  queued 0  prefill 0  decode 31  done 181/288  gen 24671 tok  prompt 58660 tok  rss 26848 MiB
+[serve dmix48] t 5040 s  queued 0  prefill 0  decode 28  done 184/288  gen 25241 tok  prompt 58660 tok  rss 26848 MiB
+[serve dmix48] t 5101 s  queued 0  prefill 0  decode 29  done 187/288  gen 25652 tok  prompt 58920 tok  rss 26848 MiB
+[serve dmix48] t 5161 s  queued 0  prefill 0  decode 32  done 187/288  gen 26161 tok  prompt 59115 tok  rss 26848 MiB
+[serve dmix48] t 5220 s  queued 0  prefill 1  decode 32  done 189/288  gen 26599 tok  prompt 59310 tok  rss 26848 MiB
+[serve dmix48] t 5282 s  queued 0  prefill 1  decode 29  done 195/288  gen 27091 tok  prompt 59505 tok  rss 26848 MiB
+[serve dmix48] t 5341 s  queued 0  prefill 0  decode 30  done 197/288  gen 27493 tok  prompt 59635 tok  rss 26848 MiB
+[serve dmix48] t 5403 s  queued 0  prefill 1  decode 21  done 207/288  gen 27954 tok  prompt 59765 tok  rss 26848 MiB
+[serve dmix48] t 5464 s  queued 0  prefill 1  decode 23  done 209/288  gen 28291 tok  prompt 60025 tok  rss 26849 MiB
+[serve dmix48] t 5521 s  queued 0  prefill 0  decode 27  done 212/288  gen 28520 tok  prompt 60415 tok  rss 26849 MiB
+[serve dmix48] t 5581 s  queued 0  prefill 1  decode 29  done 212/288  gen 28932 tok  prompt 60610 tok  rss 26849 MiB
+[serve dmix48] t 5642 s  queued 0  prefill 1  decode 30  done 216/288  gen 29249 tok  prompt 60935 tok  rss 26849 MiB
+[serve dmix48] t 5700 s  queued 0  prefill 0  decode 32  done 219/288  gen 29618 tok  prompt 61195 tok  rss 26849 MiB
+[serve dmix48] t 5761 s  queued 0  prefill 0  decode 28  done 223/288  gen 30274 tok  prompt 61195 tok  rss 26849 MiB
+[serve dmix48] t 5821 s  queued 0  prefill 0  decode 29  done 225/288  gen 30678 tok  prompt 61390 tok  rss 26849 MiB
+[serve dmix48] t 5883 s  queued 0  prefill 1  decode 28  done 227/288  gen 31187 tok  prompt 61520 tok  rss 26850 MiB
+[serve dmix48] t 5941 s  queued 0  prefill 0  decode 28  done 230/288  gen 31608 tok  prompt 61650 tok  rss 26855 MiB
+[serve dmix48] t 6000 s  queued 0  prefill 0  decode 23  done 235/288  gen 32155 tok  prompt 61650 tok  rss 26855 MiB
+[serve dmix48] t 6061 s  queued 0  prefill 0  decode 15  done 245/288  gen 32556 tok  prompt 61780 tok  rss 26855 MiB
+[serve dmix48] t 6120 s  queued 0  prefill 0  decode 13  done 251/288  gen 32864 tok  prompt 62040 tok  rss 26855 MiB
+[serve dmix48] t 6180 s  queued 0  prefill 0  decode 14  done 253/288  gen 33240 tok  prompt 62235 tok  rss 26855 MiB
+[serve dmix48] t 6241 s  queued 0  prefill 1  decode 11  done 257/288  gen 33603 tok  prompt 62365 tok  rss 26857 MiB
+[serve dmix48] t 6301 s  queued 0  prefill 0  decode 16  done 258/288  gen 33824 tok  prompt 62690 tok  rss 26858 MiB
+[serve dmix48] t 6360 s  queued 0  prefill 0  decode 16  done 260/288  gen 34278 tok  prompt 62820 tok  rss 26858 MiB
+[serve dmix48] t 6421 s  queued 0  prefill 0  decode 11  done 265/288  gen 34806 tok  prompt 62820 tok  rss 26858 MiB
+[serve dmix48] t 6480 s  queued 0  prefill 0  decode 9  done 268/288  gen 35210 tok  prompt 62885 tok  rss 26858 MiB
+[serve dmix48] t 6540 s  queued 0  prefill 0  decode 2  done 276/288  gen 35466 tok  prompt 62950 tok  rss 26858 MiB
+[serve dmix48] t 6600 s  queued 0  prefill 0  decode 3  done 277/288  gen 35629 tok  prompt 63080 tok  rss 26858 MiB
+[serve dmix48] t 6660 s  queued 0  prefill 0  decode 5  done 278/288  gen 35826 tok  prompt 63275 tok  rss 26858 MiB
+[serve dmix48] t 6720 s  queued 0  prefill 0  decode 3  done 280/288  gen 36130 tok  prompt 63275 tok  rss 26858 MiB
+[serve dmix48] t 6780 s  queued 0  prefill 0  decode 1  done 283/288  gen 36251 tok  prompt 63340 tok  rss 26858 MiB
+[serve dmix48] t 6840 s  queued 0  prefill 0  decode 3  done 283/288  gen 36406 tok  prompt 63470 tok  rss 26858 MiB
+[serve dmix48] t 6900 s  queued 0  prefill 0  decode 2  done 285/288  gen 36598 tok  prompt 63535 tok  rss 26858 MiB
+[serve dmix48] t 7107 s  queued 0  prefill 0  decode 1  done 287/288  gen 36737 tok  prompt 63600 tok  rss 26858 MiB
+[serve dmix48] t 7108 s  queued 0  prefill 0  decode 1  done 287/288  gen 36738 tok  prompt 63600 tok  rss 26858 MiB
+[serve dmix48] t 7108 s  queued 0  prefill 0  decode 1  done 287/288  gen 36739 tok  prompt 63600 tok  rss 26858 MiB
+[serve dmix48] t 7140 s  queued 0  prefill 0  decode 1  done 287/288  gen 36797 tok  prompt 63600 tok  rss 26858 MiB
+[serve dmix48] run 7176.8 s | generated 36864 tok, 5.14 t/s | prompt 63600 tok | users done 288/288 | busy A 88%  B 86%
+[serve dmix48] first-token wait s: n 288 mean 89.26 p50 12.74 p90 401.31 p99 603.13 max 655.22
+[serve dmix48] new users' token interval s: n 36576 mean 4.40 p50 2.86 p90 10.06 p99 12.86 max 23.99
+[serve dmix48] conv: 48 conversations, 288 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve dmix48] conv first-token wait s, turn 0:              n 48 mean 357.21 p50 395.41 p90 542.97 p99 655.22 max 655.22
+[serve dmix48] conv first-token wait s, later turns, KV kept: n 240 mean 35.67 p50 11.73 p90 20.90 p99 508.70 max 614.35
+[serve dmix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve dmix48] conv turn time s (arrival to last token), later turns: n 240 mean 487.20 p50 513.63 p90 558.99 p99 1084.36 max 1236.24
+[serve dmix48 conv 0] tokens 2088 hash be107b2d97e8f836
+[serve dmix48 conv 1] tokens 2088 hash 8cefb7a0fd28ba73
+[serve dmix48 conv 2] tokens 2088 hash 095120239a46c152
+[serve dmix48 conv 3] tokens 2088 hash ae3311de3a514da4
+[serve dmix48 conv 4] tokens 2088 hash 1d3b8bbfe2a0e3a5
+[serve dmix48 conv 5] tokens 2088 hash 74f9882835542d56
+[serve dmix48 conv 6] tokens 2088 hash dad69161d78b9a5d
+[serve dmix48 conv 7] tokens 2088 hash a518d12263ae9540
+[serve dmix48 conv 8] tokens 2088 hash 19b58fc708fb729c
+[serve dmix48 conv 9] tokens 2088 hash 246478f28e7d38d4
+[serve dmix48 conv 10] tokens 2088 hash 9b0be681a99a16d3
+[serve dmix48 conv 11] tokens 2088 hash e1f7e210eedc5859
+[serve dmix48 conv 12] tokens 2088 hash edda16d49acffd8c
+[serve dmix48 conv 13] tokens 2088 hash e06921fd7d9fb9d3
+[serve dmix48 conv 14] tokens 2088 hash 0556a2449754cc68
+[serve dmix48 conv 15] tokens 2088 hash 316b712e875e1e65
+[serve dmix48 conv 16] tokens 2088 hash 49593e1ea1a277c2
+[serve dmix48 conv 17] tokens 2088 hash 33d479e49b7ae9e8
+[serve dmix48 conv 18] tokens 2088 hash 300a0aa1d07b81b8
+[serve dmix48 conv 19] tokens 2088 hash 4e6237873cf1cb67
+[serve dmix48 conv 20] tokens 2088 hash fd946edd7696da8e
+[serve dmix48 conv 21] tokens 2088 hash d529b4871e27c28b
+[serve dmix48 conv 22] tokens 2088 hash e7aa4f919a596609
+[serve dmix48 conv 23] tokens 2088 hash d15621d2f5f48f4e
+[serve dmix48 conv 24] tokens 2088 hash f530a0aec668eaa3
+[serve dmix48 conv 25] tokens 2088 hash 47c9b52126bf9f1d
+[serve dmix48 conv 26] tokens 2088 hash de009539babfb520
+[serve dmix48 conv 27] tokens 2088 hash 84a01f531128c1c1
+[serve dmix48 conv 28] tokens 2088 hash 9f8590f763586092
+[serve dmix48 conv 29] tokens 2088 hash be107b2d97e8f836
+[serve dmix48 conv 30] tokens 2088 hash d5c8184f04955c67
+[serve dmix48 conv 31] tokens 2088 hash 095120239a46c152
+[serve dmix48 conv 32] tokens 2088 hash ae3311de3a514da4
+[serve dmix48 conv 33] tokens 2088 hash 1d3b8bbfe2a0e3a5
+[serve dmix48 conv 34] tokens 2088 hash 74f9882835542d56
+[serve dmix48 conv 35] tokens 2088 hash dad69161d78b9a5d
+[serve dmix48 conv 36] tokens 2088 hash 1709d5969447e6ce
+[serve dmix48 conv 37] tokens 2088 hash 19b58fc708fb729c
+[serve dmix48 conv 38] tokens 2088 hash 246478f28e7d38d4
+[serve dmix48 conv 39] tokens 2088 hash 9b0be681a99a16d3
+[serve dmix48 conv 40] tokens 2088 hash e1f7e210eedc5859
+[serve dmix48 conv 41] tokens 2088 hash edda16d49acffd8c
+[serve dmix48 conv 42] tokens 2088 hash b86ddd6834929424
+[serve dmix48 conv 43] tokens 2088 hash 2cf3b30effcdf65e
+[serve dmix48 conv 44] tokens 2088 hash 316b712e875e1e65
+[serve dmix48 conv 45] tokens 2088 hash 49593e1ea1a277c2
+[serve dmix48 conv 46] tokens 2088 hash 33d479e49b7ae9e8
+[serve dmix48 conv 47] tokens 2088 hash 300a0aa1d07b81b8
+min avail MiB 4037 tmax 76000
+e4dmix_c48_r2_last_1212_1247.log
+# start: 2026-12-12T12:47:05+00:00
+# exit=143 end: 2026-12-12T14:51:27+00:00
+min avail MiB 5773 tmax 76000
+[pp] e4dmix_c48_r2 done (12:20:32 UTC)
+== ../raw/serve/e4dmix_c48_r2_ev_dmix48.csv: 288 turns arrived, 288 finished, run 7176.8 s, generated 36864 tok (5.14 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 48  mean 357.21  p50 395.41  p90 542.97  p95 603.13  p99 655.22  max 655.22
+  first-token wait s, later, cache kept : n 240  mean 35.67  p50 11.73  p90 20.90  p95 204.38  p99 508.70  max 614.35
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 240  mean 35.67  p50 11.73  p90 20.90  p95 204.38  p99 508.70  max 614.35
+  turn time s (arrival to last token), later: n 240  mean 487.20  p50 513.63  p90 558.99  p95 623.83  p99 1084.36  max 1236.24
+  token interval s                      : n 36576  mean 4.40  p50 2.86  p90 10.06  p95 11.02  p99 12.86  max 23.99
+  TPOT s/token per turn (first->last)   : n 288  mean 4.40  p50 3.97  p90 8.75  p95 10.37  p99 10.42  max 10.45
+  makespan (last turn finished) 7176.8 s; unfinished turns 0
+  turns in progress every 600 s: 0:0 600:21 1200:31 1800:42 2400:43 3000:24 3600:24 4200:31 4800:26 5400:23 6000:23 6600:3
+[rc2] ===== E4 48, DP + admission 20 slots, repeat (12:20:32 UTC)
+[dp] === e4dpadm_c48_r2: np 20 ctx/slot 2304 swap 0 admit 1 server /home/orangepi/llama.cpp-srv/build-srv/bin/llama-server trace traces/e4_conv48.csv (12:20:35 UTC)
+[dp] node1: {"status":"ok"} avail MiB 2860
+[dp] node2: {"status":"ok"} avail MiB 2861
+[dp] 288 turns in 48 conversations, 2 servers, token pool 7444
+[dp] t 60 s, 48 conversations still running
+[dp] t 120 s, 48 conversations still running
+[dp] t 180 s, 48 conversations still running
+[dp] t 240 s, 48 conversations still running
+[dp] t 300 s, 48 conversations still running
+[dp] t 360 s, 48 conversations still running
+[dp] t 420 s, 48 conversations still running
+[dp] t 480 s, 48 conversations still running
+[dp] t 540 s, 48 conversations still running
+[dp] t 600 s, 48 conversations still running
+[dp] t 660 s, 48 conversations still running
+[dp] t 720 s, 48 conversations still running
+[dp] t 780 s, 48 conversations still running
+[dp] t 840 s, 48 conversations still running
+[dp] t 900 s, 48 conversations still running
+[dp] t 960 s, 48 conversations still running
+[dp] t 1020 s, 48 conversations still running
+[dp] t 1080 s, 48 conversations still running
+[dp] t 1140 s, 48 conversations still running
+[dp] t 1200 s, 48 conversations still running
+[dp] t 1260 s, 48 conversations still running
+[dp] t 1320 s, 48 conversations still running
+[dp] t 1380 s, 48 conversations still running
+[dp] t 1440 s, 48 conversations still running
+[dp] t 1500 s, 48 conversations still running
+[dp] t 1560 s, 48 conversations still running
+[dp] t 1620 s, 48 conversations still running
+[dp] t 1680 s, 48 conversations still running
+[dp] t 1740 s, 48 conversations still running
+[dp] t 1800 s, 48 conversations still running
+[dp] t 1860 s, 48 conversations still running
+[dp] t 1920 s, 48 conversations still running
+[dp] t 1980 s, 48 conversations still running
+[dp] t 2040 s, 48 conversations still running
+[dp] t 2100 s, 48 conversations still running
+[dp] t 2160 s, 48 conversations still running
+[dp] t 2220 s, 48 conversations still running
+[dp] t 2280 s, 48 conversations still running
+[dp] t 2340 s, 48 conversations still running
+[dp] t 2400 s, 48 conversations still running
+[dp] t 2460 s, 48 conversations still running
+[dp] t 2520 s, 48 conversations still running
+[dp] t 2580 s, 48 conversations still running
+[dp] t 2640 s, 48 conversations still running
+[dp] t 2700 s, 48 conversations still running
+[dp] t 2760 s, 48 conversations still running
+[dp] t 2820 s, 48 conversations still running
+[dp] t 2880 s, 48 conversations still running
+[dp] t 2940 s, 48 conversations still running
+[dp] t 3000 s, 48 conversations still running
+[dp] t 3060 s, 48 conversations still running
+[dp] t 3120 s, 48 conversations still running
+[dp] t 3181 s, 48 conversations still running
+[dp] t 3241 s, 48 conversations still running
+[dp] t 3301 s, 48 conversations still running
+[dp] t 3361 s, 48 conversations still running
+[dp] t 3421 s, 48 conversations still running
+[dp] t 3481 s, 48 conversations still running
+[dp] t 3541 s, 48 conversations still running
+[dp] t 3601 s, 48 conversations still running
+[dp] t 3661 s, 48 conversations still running
+[dp] t 3721 s, 48 conversations still running
+[dp] t 3781 s, 48 conversations still running
+[dp] t 3841 s, 48 conversations still running
+[dp] t 3901 s, 48 conversations still running
+[dp] t 3961 s, 48 conversations still running
+[dp] t 4021 s, 48 conversations still running
+[dp] t 4081 s, 47 conversations still running
+[dp] t 4141 s, 46 conversations still running
+[dp] t 4201 s, 46 conversations still running
+[dp] t 4261 s, 45 conversations still running
+[dp] t 4321 s, 44 conversations still running
+[dp] t 4381 s, 44 conversations still running
+[dp] t 4441 s, 44 conversations still running
+[dp] t 4501 s, 43 conversations still running
+[dp] t 4561 s, 43 conversations still running
+[dp] t 4621 s, 43 conversations still running
+[dp] t 4681 s, 43 conversations still running
+[dp] t 4741 s, 40 conversations still running
+[dp] t 4801 s, 40 conversations still running
+[dp] t 4861 s, 40 conversations still running
+[dp] t 4921 s, 38 conversations still running
+[dp] t 4981 s, 36 conversations still running
+[dp] t 5041 s, 36 conversations still running
+[dp] t 5101 s, 36 conversations still running
+[dp] t 5161 s, 32 conversations still running
+[dp] t 5221 s, 31 conversations still running
+[dp] t 5281 s, 29 conversations still running
+[dp] t 5341 s, 28 conversations still running
+[dp] t 5401 s, 27 conversations still running
+[dp] t 5461 s, 24 conversations still running
+[dp] t 5521 s, 22 conversations still running
+[dp] t 5581 s, 22 conversations still running
+[dp] t 5641 s, 22 conversations still running
+[dp] t 5701 s, 22 conversations still running
+[dp] t 5761 s, 19 conversations still running
+[dp] t 5821 s, 15 conversations still running
+[dp] t 5881 s, 15 conversations still running
+[dp] t 5941 s, 14 conversations still running
+[dp] t 6001 s, 14 conversations still running
+[dp] t 6061 s, 14 conversations still running
+[dp] t 6121 s, 13 conversations still running
+[dp] t 6181 s, 11 conversations still running
+[dp] t 6241 s, 10 conversations still running
+[dp] t 6301 s, 8 conversations still running
+[dp] t 6361 s, 8 conversations still running
+[dp] t 6421 s, 8 conversations still running
+[dp] t 6481 s, 8 conversations still running
+[dp] t 6541 s, 8 conversations still running
+[dp] t 6601 s, 8 conversations still running
+[dp] t 6661 s, 7 conversations still running
+[dp] t 6721 s, 7 conversations still running
+[dp] t 6781 s, 7 conversations still running
+[dp] t 6841 s, 6 conversations still running
+[dp] t 6901 s, 6 conversations still running
+[dp] t 6961 s, 6 conversations still running
+[dp] t 7021 s, 6 conversations still running
+[dp] t 7081 s, 5 conversations still running
+[dp] t 7141 s, 5 conversations still running
+[dp] t 7201 s, 4 conversations still running
+[dp] t 7261 s, 4 conversations still running
+[dp] t 7321 s, 3 conversations still running
+[dp] t 7381 s, 3 conversations still running
+[dp] t 7441 s, 3 conversations still running
+[dp] t 7501 s, 3 conversations still running
+[dp] t 7561 s, 3 conversations still running
+[dp] t 7621 s, 2 conversations still running
+[dp] t 7681 s, 2 conversations still running
+[dp] t 7741 s, 2 conversations still running
+[dp] t 7802 s, 2 conversations still running
+[dp] t 7862 s, 1 conversations still running
+[dp] t 7922 s, 1 conversations still running
+[dp] t 7982 s, 1 conversations still running
+[dp] t 8042 s, 1 conversations still running
+[dp] t 8102 s, 1 conversations still running
+[dp] t 8162 s, 1 conversations still running
+[dp] t 8222 s, 1 conversations still running
+[dp] t 8282 s, 0 conversations still running
+[dp] done in 8281.6 s, 0 errors
+== node1 e4dpadm_c48_r2_srv_1212_1451.log
+# start: 2026-12-12T14:51:37+00:00
+0.00.002.782 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+9.09.544.359 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-12T17:18:55+00:00
+min avail MiB 2566 tmax 77000 swap_kb max 0
+== node2 e4dpadm_c48_r2_srv_1212_1451.log
+# start: 2026-12-12T14:51:38+00:00
+0.00.002.753 I srv  server_prepa: --kv-unified-per-slot: sizing KV pool to n_parallel * kv_unified_per_slot = 20 * 2304 = 46080
+8.29.955.342 I srv    load_model: initializing, n_slots = 20, n_ctx_slot = 2304, kv_unified = 'true'
+# exit=0 end: 2026-12-12T17:18:55+00:00
+min avail MiB 2547 tmax 78000 swap_kb max 0
+== ../raw/serve/e4dpadm_c48_r2_ev.csv: 288 turns arrived, 288 finished, run 8281.4 s, generated 36864 tok (4.45 t/s)
+  re-prefills: 0 later turns (0 tok); evictions logged: 0
+  first-token wait s, turn 0            : n 48  mean 719.48  p50 353.45  p90 2733.40  p95 3044.14  p99 3120.11  max 3120.11
+  first-token wait s, later, cache kept : n 240  mean 15.08  p50 10.29  p90 21.53  p95 30.92  p99 110.23  max 223.96
+  first-token wait s, later, re-prefill : n 0
+  first-token wait s, all later turns   : n 240  mean 15.08  p50 10.29  p90 21.53  p95 30.92  p99 110.23  max 223.96
+  turn time s (arrival to last token), later: n 240  mean 337.20  p50 299.20  p90 606.16  p95 686.88  p99 816.65  max 1830.37
+  token interval s                      : n 36576  mean 3.31  p50 1.95  p90 3.01  p95 8.64  p99 18.75  max 169.41
+  TPOT s/token per turn (first->last)   : n 288  mean 3.31  p50 2.40  p90 6.15  p95 10.04  p99 12.67  max 14.58
+  makespan (last turn finished) 8281.4 s; unfinished turns 0
+  turns in progress every 600 s: 0:0 600:21 1200:31 1800:48 2400:30 3000:27 3600:34 4200:31 4800:36 5400:13 6000:6 6600:2 7200:1 7800:1
+[dp] e4dpadm_c48_r2 done rc 0 (14:48:00 UTC)
+[rc2] all done (14:48:00 UTC)

@@ -815,6 +815,7 @@ static void config_pass(first_t & F, const ref_t & r, int R, int M) {
 //                     pauses; the behaviour of --configs and of a server without chunked prefill)
 //             mix<C>: every batch holds the ready decode users of one group plus up to C prompt tokens, rounded so
 //                     that the batch is a multiple of 16 rows (6.23); with no decode user anywhere, chunks of 512
+//             <policy>-srpt: any of the above, but prompt chunks go to the shortest remaining prompt first
 //             dmix<C>: as mix<C>, but without fixed groups (O4): each batch takes the ready decode users that have
 //                     waited longest, up to a size chosen from the 6.23 cost model (dyn_target) so that one round
 //                     of all decode users is shortest; --groups is then unused, --inflight D caps the batches
@@ -867,7 +868,10 @@ static std::vector<arrival_t> load_trace(const std::string & path) {
     return v;
 }
 
-struct policy_t { std::string name; bool stw = false, dyn = false; int chunk = 0; };
+// srpt (policy suffix "-srpt", e.g. dmix48-srpt): prompt chunks go to the user with the fewest prompt tokens left to
+// send first (shortest remaining prompt), not in arrival order; a later conversation turn (its new message, ~65 tok)
+// then does not wait behind other conversations' 1000-token first turns
+struct policy_t { std::string name; bool stw = false, dyn = false, srpt = false; int chunk = 0; };
 
 // O4 (dmix<C>): cost of one decode batch of s rows on the whole model, the 6.23 model in seconds: a 16-row gemm group
 // 1.27, a 4-row group 0.39, a leftover row (one gemv each) 0.25, plus about 0.1 per batch (B=8 0.875 s, B=12 1.254 s)
@@ -913,10 +917,15 @@ static std::vector<policy_t> parse_policies(const std::string & s) {
     while (std::getline(ss, it, ',')) {
         policy_t p;
         p.name = it;
+        const std::string suf = "-srpt";
+        if (it.size() > suf.size() && it.compare(it.size() - suf.size(), suf.size(), suf) == 0) {
+            p.srpt = true;
+            it.resize(it.size() - suf.size());
+        }
         if (it == "stw") p.stw = true;
         else if (it.rfind("mix", 0) == 0 && std::atoi(it.c_str() + 3) > 0) p.chunk = std::min(512, std::atoi(it.c_str() + 3));
         else if (it.rfind("dmix", 0) == 0 && std::atoi(it.c_str() + 4) > 0) { p.dyn = true; p.chunk = std::min(512, std::atoi(it.c_str() + 4)); }
-        else die("--policies: use stw, mix<C> or dmix<C>");
+        else die("--policies: use stw, mix<C> or dmix<C>, optionally with the suffix -srpt");
         v.push_back(p);
     }
     if (v.empty()) die("--policies is empty");
@@ -1204,9 +1213,16 @@ static void serve_run(first_t & F, const ref_t & r, const std::vector<arrival_t>
                     budget = std::min(budget, 512 - f.n_dec);
                 }
             }
-            for (size_t i = 0; i < us.size() && budget > 0; ++i) {
+            std::vector<int> pord; // users with prompt tokens left: arrival order, or shortest remaining first (srpt)
+            for (size_t i = 0; i < us.size(); ++i) if (us[i].state == U_PREFILL) pord.push_back((int) i);
+            if (pol.srpt) {
+                std::stable_sort(pord.begin(), pord.end(), [&](int a, int b) {
+                    return us[a].plen - us[a].sent < us[b].plen - us[b].sent;
+                });
+            }
+            for (int i : pord) {
+                if (budget <= 0) break;
                 user_t & u = us[i];
-                if (u.state != U_PREFILL) continue;
                 const int k = std::min(budget, u.plen - u.sent);
                 for (int j = 0; j < k; ++j) {
                     const int p = u.sent + j;

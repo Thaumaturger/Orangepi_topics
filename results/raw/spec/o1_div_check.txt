@@ -1,0 +1,12 @@
+context ends with 't.\n\nBy August, the balcony was a riot of'  (prompt tokens 232)
+   ' emerald'     logprob -0.6821  p 0.5055
+   ' green'       logprob -0.7982  p 0.4501
+   ' tangled'     logprob -3.6764  p 0.0253
+   ' deep'        logprob -5.1922  p 0.0056
+   ' crimson'     logprob -5.3815  p 0.0046
+context ends with 'ugust, the balcony was a riot of emerald'  (prompt tokens 233)
+   ' green'       logprob -0.0778  p 0.9252
+   ' vines'       logprob -2.6002  p 0.0743
+   ' greens'      logprob -8.5365  p 0.0002
+   ' greenery'    logprob -8.9263  p 0.0001
+   ' v'           logprob -10.0798  p 0.0000

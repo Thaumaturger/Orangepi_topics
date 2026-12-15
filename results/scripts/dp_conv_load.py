@@ -20,6 +20,10 @@ given away, its conversation's KV is saved to the server's disk (POST /slots/<id
 --slot-save-path), and a conversation that was saved is restored into its new slot (action=restore) before its
 turn is sent, so it does not re-prefill. After a restore the file is deleted (--swap-ssh host list, ssh rm), so a
 board holds at most (its conversations - NP) files. Events "save" / "restore": pos = tokens, plen = time in ms.
+
+--admit NP (admission control): at most NP conversations per server are open at a time. A conversation waits for a
+free slot before its turn 0 (event "adm" when it gets one; the wait counts in its first-token wait), keeps that slot
+(id_slot) for all its turns, and frees it after its last turn. So no turn re-prefills; the cost is the queue.
 """
 import argparse
 import http.client
@@ -36,6 +40,7 @@ ap.add_argument("--events", required=True)
 ap.add_argument("--duration", type=float, default=0.0, help="stop starting turns after this many seconds")
 ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--swap", type=int, default=0, help="O2: slots per server; save/restore evicted conversations")
+ap.add_argument("--admit", type=int, default=0, help="slots per server; conversations wait for a free one, keep it")
 ap.add_argument("--swap-ssh", default="", help="ssh host of every server (comma separated), to delete restored files")
 ap.add_argument("--swap-dir", default="/home/orangepi/kvswap", help="--slot-save-path of the servers")
 a = ap.parse_args()
@@ -149,6 +154,34 @@ class Board:
 
 
 boards = [Board(i, a.swap) for i in range(len(servers))] if a.swap > 0 else []
+if a.admit > 0 and a.swap > 0:
+    sys.exit("--admit and --swap are exclusive")
+
+
+class Admit:
+    """admission control of one server: a fixed pool of slots, first come first served"""
+
+    def __init__(self, n):
+        self.free, self.cv, self.queue = list(range(n)), threading.Condition(), []
+
+    def acquire(self, c):
+        with self.cv:
+            self.queue.append(c)
+            while not self.free or self.queue[0] != c:
+                self.cv.wait()
+            self.queue.pop(0)
+            s = self.free.pop(0)
+            self.cv.notify_all()
+            return s
+
+    def release(self, s):
+        with self.cv:
+            self.free.append(s)
+            self.free.sort()
+            self.cv.notify_all()
+
+
+admits = [Admit(a.admit) for _ in servers] if a.admit > 0 else []
 ssh_hosts = [h for h in a.swap_ssh.split(",") if h]
 # Git Bash rewrites a POSIX path argument into "C:/Program Files/Git/..." before Python sees it; undo that.
 swap_dir = a.swap_dir.replace("\\", "/")
@@ -180,21 +213,31 @@ def rm_file(seat, fname):
 def run_conv(c, turns):
     seat = c % len(servers)
     server = servers[seat]
-    hist = []
-    due = 0.0
+    _run_turns(c, turns, seat, server, [], 0.0)
+
+
+def _run_turns(c, turns, seat, server, hist, due):
+    pin = -1
     for (uid, _c, k, t, m, g) in turns:
         due = t if k == 0 else due + t
         wait = due - now()
         if wait > 0:
             time.sleep(wait)
         if a.duration > 0 and now() > a.duration:
+            if pin >= 0:
+                admits[seat].release(pin)
             return
         msg = [pool[(j + 131 * c + 17 * k + 3) % len(pool)] for j in range(m)]
         prompt = hist + msg
         event(due, "arr", uid, seat, 0, c, k, len(prompt), 0)
+        if admits and pin < 0:
+            pin = admits[seat].acquire(c)
+            event(now(), "adm", uid, seat, 0, c, k, len(prompt), pin)
         body = {"prompt": prompt, "n_predict": g, "stream": True, "cache_prompt": True, "ignore_eos": True,
                 "temperature": 0.0, "top_k": 1, "return_tokens": True, "n_probs": 0}
         slot = -1
+        if pin >= 0:
+            body["id_slot"] = pin
         if boards:
             B = boards[seat]
             slot, victim, restore = B.acquire(c)
@@ -255,6 +298,8 @@ def run_conv(c, turns):
                 errors.append(f"conv {c} turn {k}: {e}")
             if slot >= 0:
                 boards[seat].release(slot)
+            if pin >= 0:
+                admits[seat].release(pin)
             return
         if slot >= 0:
             boards[seat].release(slot)
@@ -266,6 +311,8 @@ def run_conv(c, turns):
         event(te, "fin", uid, seat, len(prompt) + len(gen), c, k, pn, len(prompt) - pn if pn >= 0 else -1)
         hist = prompt + gen
         due = te
+    if pin >= 0:
+        admits[seat].release(pin)
 
 
 threads = [threading.Thread(target=run_conv, args=(c, t), daemon=True) for c, t in sorted(convs.items())]
