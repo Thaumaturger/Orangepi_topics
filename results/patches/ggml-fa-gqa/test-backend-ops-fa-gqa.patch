@@ -1,0 +1,33 @@
+--- a/tests/test-backend-ops.cpp
++++ b/tests/test-backend-ops.cpp
+@@ -12462,6 +12462,11 @@
+             test_cases.emplace_back(new test_flash_attn_ext_kv_rows( 64, 4, 2, 3000, 768,  nb, n_slices, GGML_TYPE_Q8_0));
+             test_cases.emplace_back(new test_flash_attn_ext_kv_rows(512, 2, 8, 4096, 1024, nb, n_slices));
+             test_cases.emplace_back(new test_flash_attn_ext_kv_rows(256, 8, 2, 4096, 1280, nb, n_slices));
++            // pp-layer-range: quantized K/V with the Gemma 4 31B shapes (GQA-grouped CPU path)
++            for (ggml_type type_KV : {GGML_TYPE_Q8_0, GGML_TYPE_Q4_0, GGML_TYPE_F16}) {
++                test_cases.emplace_back(new test_flash_attn_ext_kv_rows(512, 4, 8, 4096, 1024, nb, n_slices, type_KV));
++                test_cases.emplace_back(new test_flash_attn_ext_kv_rows(256, 16, 2, 4096, 1280, nb, n_slices, type_KV));
++            }
+         }
+     }
+ 
+@@ -12811,6 +12816,18 @@
+ static std::vector<std::unique_ptr<test_case>> make_test_cases_perf() {
+     std::vector<std::unique_ptr<test_case>> test_cases;
+ 
++    // pp-layer-range: Gemma 4 31B decode attention with a unified KV cache (kv_rows), 16 sequences per micro-batch
++    //   full attention: head dim 512, 4 KV heads, GQA 8; sliding window: head dim 256, 16 KV heads, GQA 2, window 1024
++    for (ggml_type type_KV : {GGML_TYPE_F16, GGML_TYPE_Q8_0, GGML_TYPE_Q4_0}) {
++        for (int64_t kv : {4096, 8192, 16384}) {
++            test_cases.emplace_back(new test_flash_attn_ext_kv_rows(512, 4, 8, 16*kv, kv, 1, 16, type_KV));
++        }
++        test_cases.emplace_back(new test_flash_attn_ext_kv_rows(256, 16, 2, 16*1280, 1280, 1, 16, type_KV));
++        // chunked prefill: 64 prompt tokens of one sequence against 4096 cached rows
++        test_cases.emplace_back(new test_flash_attn_ext_kv_rows(512, 4, 8, 4096, 4096, 64, 1, type_KV));
++        test_cases.emplace_back(new test_flash_attn_ext_kv_rows(256, 16, 2, 4096, 1280, 64, 1, type_KV));
++    }
++
+     for (float n : {128.0f, 4096.0f, 32768.0f, 1048576.0f}) {
+         test_cases.emplace_back(new test_arange(GGML_TYPE_F32, 0.0f, n, 1.0f));
+     }

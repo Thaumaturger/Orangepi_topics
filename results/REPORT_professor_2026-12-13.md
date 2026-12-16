@@ -19,6 +19,8 @@
 5. **Speculative decoding**（Gemma 4 官方 MTP draft model）放進 PP 後，1 / 2 / 4 users 快 1.73 / 1.55 / 1.21 倍，8 users 打平。DP 也能用，所以不改變 PP 與 DP 的關係。
 6. **Per-layer profiling model** 用一次量測就能預測其他 split point：throughput 誤差 < 1%，capacity 與實測完全相同。
 7. 我們請外部審閱（以 Gemini 模擬系統會議審稿）檢查方法，**更正了兩個舊結論**（第 10 節）。
+8. **PP 的 prefill 排程改為剩餘 prompt 最短優先**（`-srpt`）：multi-turn 之後各輪 TTFT p99 縮短 11–48 倍，throughput 少 1–2%（第 11 節）。
+9. **Grouped-query CPU attention kernel**：quantized KV 的 attention 每列 KV 只讀一次，輸出逐位元相同。4K long context decode throughput PP / DP 都 +23%（16.70 / 17.08 t/s），PP / DP 比不變（第 12 節）。
 
 ## 2. 停用 NPU driver（11/21 – 11/23）
 
@@ -206,18 +208,49 @@ PP 原本依到達順序分配 prefill。之後各輪的新訊息只有約 65 to
   - PP：throughput 高約 9%，所有對話同時開始，之後各輪 TTFT p99 22–26 s。
   - DP：已開始的對話每輪回覆較快（中位數約 355 vs 507–711 s），但 8–31% 的對話要排隊 47–75 分鐘。
 
-## 12. 結論（修正後的主張範圍）
+## 12. Long context：grouped-query CPU attention kernel（`6.37`、`6.38`）
+
+**問題**：
+- KV cache 是 q8_0 時，llama.cpp 的 CPU flash attention 一律走逐 (query, head) 的路徑。
+- Full attention layer 是 GQA 8（32 個 query head 共用 4 個 KV head），同一段 KV 被讀、反量化 8 次。
+- 4K context 時，attention 約佔 decode 時間一半（`--prof` 每層計時：full attention layer 每步 92 ms，短 context 時只有 19 ms）。
+
+**改法**：
+- 同一個 KV head 的 query head 一起算，每列 K/V 只讀、反量化一次，再分給 G 個 query head。
+- 每個 head 的運算順序與原本相同，**輸出逐位元相同**：
+  - `test-backend-ops` 5499/5499；
+  - 端到端 E4 smoke test 的 conversation hash 相同。
+- 只改 `ggml-cpu/ops.cpp`（約 290 行），不改記憶體用量。
+
+| Long context（q8_0、每人各自 4K、32 users） | 舊 kernel | 新 kernel | 變化 |
+| --- | --- | --- | --- |
+| PP 32x2（split 31）decode throughput | 13.58 t/s | **16.70 t/s** | +23.0% |
+| DP 2 × 16 decode throughput（同 binary A/B） | 13.87 t/s | **17.08 t/s** | +23.1% |
+| PP / DP | 0.98 | 0.978 | 不變 |
+| 4K prefill（32 users）PP / DP | 7,648 / 7,039 s | 6,590 / 6,153 s | −14% / −13% |
+| Full attention layer 每步（PP） | 92 ms | 57 ms | 1.61× |
+| PP E4 64 個對話（`dmix48-srpt`）makespan / throughput | 9,116 s / 5.39 t/s | 8,168 s / 6.02 t/s | +12% |
+| PP q4_0 KV decode throughput（q8_0 為 16.70） | — | 16.20 t/s | 0.97× |
+
+- **Kernel 的改進 PP 和 DP 同樣受益，不改變 PP vs DP 的結論**（throughput 0.98×，優勢仍在 capacity）。
+- q4_0 KV 的速度代價從約 5% 降到 3%。同 64 users × 4K 時，first stage 可用記憶體從 1.7 GB 增為 10.9 GB。q4_0 的 capacity（每人 1K / 4K / 8K / 32K）：PP 159 / 126 / 99 / 43、DP 98 / 76 / 60 / 26 users（q8_0 的 1.9–2.2×，PP / DP 1.62–1.66×）；perplexity 尚未實測。
+- 每人 context 越長收益越大（microbenchmark：8K / 16K 時 full attention layer 快 3.1–3.4×）。
+- Sliding-window layer（GQA 2）只快約 1.26×，所以整體收益比預估（+30–35%）小。
+- 尚未確認 upstream llama.cpp 新版是否已有同樣的 CPU 路徑。
+
+## 13. 結論（修正後的主張範圍）
 
 1. 在**權重佔可用記憶體一半以上**的 edge 板上（32 GB 跑 31B Q4），兩板 PP 的 KV cache capacity 是 DP 的 1.6–1.8 倍，throughput 低 0–3%。
 2. 這個 capacity 在「同時開著很多對話」的 multi-turn 工作中，讓所有對話能同時進行。DP 沒有 admission control 會崩潰；有 admission control 時 throughput 低 9–13%，且部分對話要排隊近一小時。PP 加上 `-srpt` 後，之後各輪 TTFT p99 也比 DP 短（22–26 vs 106–120 s）。
 3. Speculative decoding 與 PP 的適用區間互斥：前者幫低 concurrency，後者幫高 capacity。
 
-## 13. 限制與下一步
+## 14. 限制與下一步
 
 **限制**：
 - 只有兩板實測，3–4 stages 都是推算。4 stages 時 10 層 full attention layer 會分成 2 / 3 / 2 / 3，long context 時會不平衡。
 - PP 任一板失效就整體停擺。node1 已三次在滿載時突然斷線或重開機（12/03、12/05、12/13），原因待查。
 - 系統碟為 USB 2.0，對 KV 存檔類方法不利。
+- 本報告第 12 節之前的 throughput 數字都是舊 kernel 的；新 kernel 只重測了 long context（PP、DP）與 PP E4 64 個對話。
 - Quantization 品質只檢查了 61 個位置的 top-1 與 32 個生成 token，只能說「切分不改變數值」，不能說 quantization 無損。
 - E4 只有一種負載形狀（prompt 長、回覆短）。PP `dmix48` 的 48 / 64 個對話與 DP + admission 20 slots 的 48 個對話各重複 1 次，差 0.1–0.5%；其他組態只跑 1 次。
 

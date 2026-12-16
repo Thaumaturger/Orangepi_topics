@@ -1,0 +1,12 @@
+[load] layers [0, 60) of 60  571.1 s  rss 17325 MiB  rssfile 6 MiB  avail before 30968 / after 13594 MiB  reserve 1024 MiB
+[cap] L   1024  users   1  n_ctx     1024  rss  17633 MiB  rssfile     7 MiB  avail  13280 MiB  ok  (0.5 s)
+[cap] L   1024  users   2  n_ctx     2048  rss  17893 MiB  rssfile     7 MiB  avail  13022 MiB  ok  (0.8 s)
+[cap] L   1024  users   4  n_ctx     4096  rss  18384 MiB  rssfile     7 MiB  avail  12533 MiB  ok  (0.6 s)
+[cap] L   1024  users   8  n_ctx     8192  rss  19384 MiB  rssfile     7 MiB  avail  11531 MiB  ok  (1.0 s)
+[cap] L   1024  users  16  n_ctx    16384  rss  21390 MiB  rssfile     7 MiB  avail   9514 MiB  ok  (1.5 s)
+[cap] L   1024  users  32  n_ctx    32768  rss  25392 MiB  rssfile     7 MiB  avail   5504 MiB  ok  (2.9 s)
+[cap] L   1024  users  48  n_ctx    49152  rss  29400 MiB  rssfile     7 MiB  avail   1490 MiB  ok  (4.1 s)
+[cap] L   1024  users  56  skipped: predicted avail -517 MiB < reserve
+[cap] L   1024  users  49  n_ctx    50176  rss  29642 MiB  rssfile     7 MiB  avail   1241 MiB  ok  (4.4 s)
+[cap] L   1024  per user 251 MiB
+[result] L   1024  max users  49

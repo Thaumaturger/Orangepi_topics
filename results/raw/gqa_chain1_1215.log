@@ -1,0 +1,49 @@
+[gq1] waiting for test-backend-ops on node1 (14:44:50 UTC)
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+8f21245220f3db80a3e6d3a2d26065d0  /home/orangepi/llama.cpp-pp/build-pp/bin/libggml-cpu.so.0.29.0
+8f21245220f3db80a3e6d3a2d26065d0  /home/orangepi/llama.cpp-pp/build-pp/bin/libggml-cpu.so.0.29.0
+[gq1] ===== smoke (14:44:54 UTC)
+[pp] === gqa_smoke: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 8 --ctx-seq 2304 --kv-type q8_0 --serve --trace results/traces/e4_smoke.csv --policies dmix48 --groups 4 --no-verify --events results/gqa_smoke_ev (14:44:56 UTC)
+gqa_smoke_first_1213_1716.log
+# start: 2026-12-13T17:16:03+00:00
+# exit=0 end: 2026-12-13T17:23:24+00:00
+[ctx] n_ctx 18432, n_batch 8192, n_seq_max 8, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 11318 MiB
+[serve] trace results/traces/e4_smoke.csv: 12 users; warm 0 x 0 tok (own); groups 4; policies dmix48
+[serve dmix48] start: 0 warm users, 12 trace users, groups 4, in flight 4
+[serve dmix48] t 60 s  queued 0  prefill 0  decode 4  done 0/12  gen 38 tok  prompt 1200 tok  rss 11470 MiB
+[serve dmix48] t 127 s  queued 0  prefill 0  decode 1  done 9/12  gen 145 tok  prompt 1398 tok  rss 11470 MiB
+[serve dmix48] run 152.2 s | generated 192 tok, 1.26 t/s | prompt 1464 tok | users done 12/12 | busy A 56%  B 55%
+[serve dmix48] first-token wait s: n 12 mean 10.49 p50 3.38 p90 28.22 p99 33.10 max 33.10
+[serve dmix48] new users' token interval s: n 180 mean 0.90 p50 0.50 p90 0.91 p99 7.87 max 8.43
+[serve dmix48] conv: 4 conversations, 12 turns, 0 evictions, 0 re-prefills (0 tok)
+[serve dmix48] conv first-token wait s, turn 0:              n 4 mean 25.26 p50 28.22 p90 33.10 p99 33.10 max 33.10
+[serve dmix48] conv first-token wait s, later turns, KV kept: n 8 mean 3.11 p50 2.63 p90 3.38 p99 5.23 max 5.23
+[serve dmix48] conv first-token wait s, later turns, re-prefill: n 0
+[serve dmix48] conv turn time s (arrival to last token), later turns: n 8 mean 12.63 p50 12.22 p90 16.18 p99 17.40 max 17.40
+[serve dmix48 conv 0] tokens 412 hash f34061936bd13e6e
+[serve dmix48 conv 1] tokens 412 hash 215171e6dab92a05
+[serve dmix48 conv 2] tokens 412 hash 0ffba5db42529bbe
+[serve dmix48 conv 3] tokens 412 hash 8e403d9cc016ff31
+min avail MiB 19462 tmax 71000
+gqa_smoke_last_1213_1716.log
+# start: 2026-12-13T17:16:00+00:00
+# exit=143 end: 2026-12-13T17:23:27+00:00
+min avail MiB 20126 tmax 70000
+[pp] gqa_smoke done (14:52:31 UTC)
+[gq1] smoke hashes: f34061936bd13e6e 215171e6dab92a05 0ffba5db42529bbe 8e403d9cc016ff31
+[gq1] smoke hashes identical
+[gq1] ===== long (14:52:31 UTC)
+[pp] === gqa_long: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 4096 --kv-type q8_0 --prof --no-verify --prefix 4000 --distinct --configs 32x2 (14:52:34 UTC)
+gqa_long_first_1213_1723.log
+# start: 2026-12-13T17:23:40+00:00
+# exit=0 end: 2026-12-13T19:20:58+00:00
+[ctx] n_ctx 262144, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q8_0, load dio, rss 28824 MiB
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 61.31 s  -> 16.70 t/s total, 0.522 t/s per seq  | busy A 97%  B 98%  | prefix 4000 tok own (32 new seq) 6589.8 s | prefill 102.4 s | seq0 vs ref 0/0
+min avail MiB 1633 tmax 74000
+gqa_long_last_1213_1723.log
+# start: 2026-12-13T17:23:38+00:00
+# exit=143 end: 2026-12-13T19:21:18+00:00
+min avail MiB 3359 tmax 74000
+[pp] gqa_long done (16:50:21 UTC)
+[gq1] all done (16:50:22 UTC)

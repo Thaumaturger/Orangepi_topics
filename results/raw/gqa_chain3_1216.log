@@ -1,0 +1,52 @@
+[gq3] === gqadp16 GGML_FA_GQA=1 (03:49:58 UTC)
+===== node1
+gqadp16_node1_1214_0621.log
+# start: 2026-12-14T06:21:01+00:00
+# cmd: OMP_WAIT_POLICY=ACTIVE GGML_FA_GQA=1 taskset -c 0,1,6-11 ../llama.cpp-pp/build-pp/bin/llama-batched-bench -m models/gemma-4-31B-it-Q4_0-embq4.gguf -c 65536 -npp 4000 -ntg 32 -npl 16 -kvu -ctk q8_0 -ctv q8_0 -fa on -lm dio -t 8 > results/gqadp16_node1_1214_0621.out
+# exit=0 end: 2026-12-14T08:13:30+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   16 |  64512 | 6152.672 |    10.40 |   59.979 |     8.54 | 6212.651 |    10.38 |
+min avail MiB: 3542 tmax 75000
+===== node2
+gqadp16_node2_1214_0621.log
+# start: 2026-12-14T06:21:01+00:00
+# cmd: OMP_WAIT_POLICY=ACTIVE GGML_FA_GQA=1 taskset -c 0,1,6-11 ../llama.cpp-pp/build-pp/bin/llama-batched-bench -m models/gemma-4-31B-it-Q4_0-embq4.gguf -c 65536 -npp 4000 -ntg 32 -npl 16 -kvu -ctk q8_0 -ctv q8_0 -fa on -lm dio -t 8 > results/gqadp16_node2_1214_0621.out
+# exit=0 end: 2026-12-14T08:13:07+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   16 |  64512 | 6151.795 |    10.40 |   59.983 |     8.54 | 6211.777 |    10.39 |
+min avail MiB: 3588 tmax 76000
+[gq3] === gqadp16off GGML_FA_GQA=0 (05:42:51 UTC)
+===== node1
+gqadp16off_node1_1214_0813.log
+# start: 2026-12-14T08:13:53+00:00
+# cmd: OMP_WAIT_POLICY=ACTIVE GGML_FA_GQA=0 taskset -c 0,1,6-11 ../llama.cpp-pp/build-pp/bin/llama-batched-bench -m models/gemma-4-31B-it-Q4_0-embq4.gguf -c 65536 -npp 4000 -ntg 32 -npl 16 -kvu -ctk q8_0 -ctv q8_0 -fa on -lm dio -t 8 > results/gqadp16off_node1_1214_0813.out
+# exit=0 end: 2026-12-14T10:21:55+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   16 |  64512 | 7038.818 |     9.09 |   73.902 |     6.93 | 7112.720 |     9.07 |
+min avail MiB: 3550 tmax 78000
+===== node2
+gqadp16off_node2_1214_0813.log
+# start: 2026-12-14T08:13:54+00:00
+# cmd: OMP_WAIT_POLICY=ACTIVE GGML_FA_GQA=0 taskset -c 0,1,6-11 ../llama.cpp-pp/build-pp/bin/llama-batched-bench -m models/gemma-4-31B-it-Q4_0-embq4.gguf -c 65536 -npp 4000 -ntg 32 -npl 16 -kvu -ctk q8_0 -ctv q8_0 -fa on -lm dio -t 8 > results/gqadp16off_node2_1214_0813.out
+# exit=0 end: 2026-12-14T10:20:53+00:00
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|  4000 |     32 |   16 |  64512 | 7038.355 |     9.09 |   73.759 |     6.94 | 7112.114 |     9.07 |
+min avail MiB: 3584 tmax 78000
+[gq3] ===== gqa_long_q4 (07:51:00 UTC)
+[pp] === gqa_long_q4: env OMP_WAIT_POLICY=ACTIVE -s 31 --n-seq 64 --ctx-seq 4096 --kv-type q4_0 --prof --no-verify --prefix 4000 --distinct --configs 32x2 (07:51:02 UTC)
+gqa_long_q4_first_1214_1022.log
+# start: 2026-12-14T10:22:08+00:00
+# exit=0 end: 2026-12-14T12:23:34+00:00
+[ctx] n_ctx 262144, n_batch 8192, n_seq_max 64, kv_unified 1, swa_full 0, kv q4_0, load dio, rss 19556 MiB
+[config 32x2] R 32  M 2  per-mb 16  gen 32 tok/seq  time 63.19 s  -> 16.20 t/s total, 0.506 t/s per seq  | busy A 97%  B 98%  | prefix 4000 tok own (32 new seq) 6830.9 s | prefill 106.7 s | seq0 vs ref 0/0
+min avail MiB 10939 tmax 75000
+gqa_long_q4_last_1214_1022.log
+# start: 2026-12-14T10:22:06+00:00
+# exit=143 end: 2026-12-14T12:23:53+00:00
+min avail MiB 12132 tmax 75000
+[pp] gqa_long_q4 done (09:52:57 UTC)
+[gq3] all done (09:52:57 UTC)
